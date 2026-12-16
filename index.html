@@ -715,6 +715,35 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
 .sum span { font-size: 21px; color: var(--text-2); display: block; margin-top: 4px; }
 
 /* =====================================================================
+   판 5 — 협업 기록(GitHub)
+   ===================================================================== */
+.gflow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-top: 40px; position: relative; }
+.gf { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; padding: 0 8px; }
+.gf__box { width: 100%; padding: 20px 12px 18px; }
+.gf__box b { display: block; font-size: 54px; font-weight: 700; color: var(--accent); line-height: 1; font-feature-settings: "tnum" 1; }
+.gf__box b small { font-size: 22px; color: var(--text-2); margin-left: 4px; }
+.gf__box span { display: block; font-size: 22px; font-weight: 700; margin-top: 10px; }
+.gf__box em { display: block; font-style: normal; font-size: 17px; color: var(--text-3); margin-top: 6px; }
+.gf__arr { position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--ink-7); width: 28px; height: 20px; z-index: 1; }
+.wk { margin-top: 34px; padding: 22px 30px 18px; display: grid; grid-template-columns: 1fr 380px; gap: 30px; }
+.wk__plot { position: relative; height: 250px; display: flex; align-items: flex-end; gap: 14px; border-bottom: 1px solid var(--line-strong); padding: 0 6px; }
+.wk__plot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line); }
+.wk__b { flex: 1; position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.wk__b i { display: block; width: 100%; max-width: 44px; background: var(--accent); border-radius: 4px 4px 0 0; transform-origin: bottom; }
+.wk__b.is-merge i { background: var(--ktl-11); }
+.wk__b .v { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 6px; font-feature-settings: "tnum" 1; }
+.wk__b .tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--ink-12); color: #fff; font-size: 16px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 3; }
+.wk__b:hover .tip { opacity: 1; }
+.wk__b:hover i { filter: brightness(1.15); }
+.wk__x { display: flex; gap: 14px; padding: 8px 6px 0; }
+.wk__x span { flex: 1; text-align: center; font-size: 15px; color: var(--text-3); font-feature-settings: "tnum" 1; }
+.wk__t { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+.wk__t small { font-size: 17px; color: var(--text-3); font-weight: 400; margin-left: 10px; }
+.wk__mark { position: absolute; top: 4px; font-size: 15px; color: var(--ktl-11); font-weight: 700; white-space: nowrap; transform: translateX(-60%); }
+.wk__side { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.wk__side .chip { height: 50px; font-size: 21px; justify-content: flex-start; }
+
+/* =====================================================================
    장 안 단계 — data-step 묶음은 차례가 오기 전엔 숨기고 움직임도 멈춘다
    ===================================================================== */
 .slide [data-step]:not(.step-on) { visibility: hidden; }
@@ -755,7 +784,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
     <nav class="rail" id="rail">
       <div class="rail__step" data-sec="0"><span class="rail__dot">1</span>배경 · 설계</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="1"><span class="rail__dot">2</span>PART 1 시료 · 먼지</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="2"><span class="rail__dot">3</span>PART 2 유속계</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="3"><span class="rail__dot">4</span>결과 · 정리</div>
     </nav>
-    <div class="steps" id="steps" aria-label="이 장의 단계"></div><div class="head__page" id="page"><b>01</b> / 26</div>
+    <div class="steps" id="steps" aria-label="이 장의 단계"></div><div class="head__page" id="page"><b>01</b> / 27</div>
     <div class="progress" id="progress"></div>
   </header>
 
@@ -887,6 +916,35 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
         <div data-step="2" class="sheet pr a-up" style="--d:320"><i>방식 2</i><b>실자료는 저장소 밖</b><span>접수번호 · 업체 · 측정값은 넣지 않고, 지어낸 자료로 개발 · 시연</span></div>
         <div data-step="2" class="sheet pr a-up" style="--d:440"><i>방식 3</i><b>자동 시험을 통과해야 전달</b><span>엔진 742개 · 화면 317개 시험을 돌린 뒤 내보내요</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="0" data-notes="GitHub 협업 기록입니다. 10월 3일부터 12월 15일까지 팀 저장소 아홉 곳에서 커밋 468번, PR 113개, 이슈 124개를 썼습니다. 일은 이슈를 열고, 브랜치에서 커밋하고, PR 을 올려 리뷰를 받은 뒤 합치는 순서로 했습니다. 아래 그래프는 주마다 커밋한 횟수이고, 12월 11일 미팅 뒤에 저장소를 하나로 합치고 다시 속도를 냈습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">협업 기록 · GitHub</div>
+      <h2 class="a-up" style="--d:80">이슈로 나누고 <em>리뷰를 거쳐 합쳤어요</em></h2>
+      <div data-step="1" class="gflow">
+        <div class="gf a-up" style="--d:200"><div class="sheet gf__box"><b data-count="124" data-delay="300">0</b><span>이슈</span><em>할 일 · 요구사항 (닫힘 110)</em></div><svg class="gf__arr" viewBox="0 0 28 20"><path d="M2 10h20M15 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="gf a-up" style="--d:300"><div class="sheet gf__box"><b data-count="76" data-delay="400">0</b><span>브랜치</span><em>기능마다 따로 작업</em></div><svg class="gf__arr" viewBox="0 0 28 20"><path d="M2 10h20M15 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="gf a-up" style="--d:400"><div class="sheet gf__box"><b data-count="468" data-delay="500">0</b><span>커밋</span><em>모든 브랜치 · 병합 제외</em></div><svg class="gf__arr" viewBox="0 0 28 20"><path d="M2 10h20M15 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="gf a-up" style="--d:500"><div class="sheet gf__box"><b data-count="113" data-delay="600">0</b><span>PR</span><em>합치기 전 검토 요청</em></div><svg class="gf__arr" viewBox="0 0 28 20"><path d="M2 10h20M15 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="gf a-up" style="--d:600"><div class="sheet gf__box"><b data-count="105" data-delay="700">0</b><span>리뷰 · 댓글</span><em>리뷰 37 · 댓글 68</em></div><svg class="gf__arr" viewBox="0 0 28 20"><path d="M2 10h20M15 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="gf a-up" style="--d:700"><div class="sheet gf__box"><b data-count="46" data-delay="800">0</b><span>병합</span><em>리뷰 중 15개</em></div></div>
+      </div>
+      <div data-step="2" class="sheet wk a-up" style="--d:200">
+        <div>
+          <div class="wk__t">주마다 커밋한 횟수<small>주 시작일(월) 기준 · 마지막 주는 12/14 ~ 15</small></div>
+          <div class="wk__plot"><div class="wk__b"><span class="tip">9/28 주 · 커밋 3번</span><i class="a-y" style="height:6px; --d:300"></i></div><div class="wk__b"><span class="tip">10/5 주 · 커밋 0번</span><i class="a-y" style="height:2px; --d:360"></i></div><div class="wk__b"><span class="tip">10/12 주 · 커밋 0번</span><i class="a-y" style="height:2px; --d:420"></i></div><div class="wk__b"><span class="tip">10/19 주 · 커밋 97번</span><span class="v">97</span><i class="a-y" style="height:204px; --d:480"></i></div><div class="wk__b"><span class="tip">10/26 주 · 커밋 29번</span><i class="a-y" style="height:61px; --d:540"></i></div><div class="wk__b"><span class="tip">11/2 주 · 커밋 88번</span><span class="v">88</span><i class="a-y" style="height:185px; --d:600"></i></div><div class="wk__b"><span class="tip">11/9 주 · 커밋 10번</span><i class="a-y" style="height:21px; --d:660"></i></div><div class="wk__b"><span class="tip">11/16 주 · 커밋 33번</span><i class="a-y" style="height:69px; --d:720"></i></div><div class="wk__b"><span class="tip">11/23 주 · 커밋 50번</span><i class="a-y" style="height:105px; --d:780"></i></div><div class="wk__b"><span class="tip">11/30 주 · 커밋 37번</span><i class="a-y" style="height:78px; --d:840"></i></div><div class="wk__b is-merge"><span class="tip">12/7 주 · 커밋 60번</span><i class="a-y" style="height:126px; --d:900"></i></div><div class="wk__b"><span class="tip">12/14 주 · 커밋 61번</span><span class="v">61</span><i class="a-y" style="height:128px; --d:960"></i></div><span class="wk__mark" style="left:88%">12/11 저장소 통합</span></div>
+          <div class="wk__x"><span>9/28</span><span>10/5</span><span>10/12</span><span>10/19</span><span>10/26</span><span>11/2</span><span>11/9</span><span>11/16</span><span>11/23</span><span>11/30</span><span>12/7</span><span>12/14</span></div>
+        </div>
+        <div class="wk__side">
+          <span class="chip chip--accent">기간 10주 · 커밋한 날 35일</span>
+          <span class="chip chip--accent">저장소 9개 → 12/11 하나로 통합</span>
+          <span class="chip chip--accent">참여 GitHub 계정 8개</span>
+          <span class="chip chip--accent">PR 로 더한 코드 110,234줄</span>
+        </div>
+      </div>
+      <div class="foot a-fade" style="--d:600"><span>YC-Dr-link 조직 저장소 9개 · 2026-10-03 ~ 12-15 · 커밋은 모든 브랜치의 병합 제외 고유 커밋, 그 밖은 GitHub 집계(12/16 기준)</span></div>
     </div>
   </section>
 
@@ -1419,7 +1477,7 @@ const deck = new SlidePresentation();
    ===================================================================== */
 const editor = {
   isActive: false,
-  key: 'jeongdo-deck-edits-v4',
+  key: 'jeongdo-deck-edits-v5',
   targets() { return [...document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide li, .slide b, .slide .lede, .slide .card, .slide span.chip')]; },
   toggleEditMode() {
     this.isActive = !this.isActive;
