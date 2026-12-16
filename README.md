@@ -17,7 +17,7 @@
 ## 구성
 
 - `index.html`: 슬라이드 24장(1920×1080 화면 비율에 맞춰 크기 조절)
-- `videos/`: 시연 영상 — 시료채취(실제 설치 파일 · 실제 현장 사진, 1:27), 기기 · 기록부 등록(실제 기록부 9쪽, 0:52)
+- `videos/`: 시연 영상 — 시료채취(실제 설치 파일 · 실제 현장 사진, 1:27), 기기 · 기록부 등록(실제 기록부 8쪽, 0:52)
 - `assets/ui/`: 실제 프로그램 화면 캡처 · `assets/real/`: 현장 사진 · `assets/docs/`: 연구원님 요청 자료
 - `assets/`, `fonts/`: 앱 아이콘 · KTL CI(공공누리 제4유형, 출처 www.ktl.re.kr) · Pretendard(SIL OFL 1.1)
 - `jeongdo-slides.pptx`: 같은 내용의 PowerPoint 24장(시연 영상 포함)
