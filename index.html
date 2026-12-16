@@ -309,6 +309,34 @@ html.still .g27 i { background: #ffe2c6; border-color: var(--acc); }
 .end h1 { margin-top: 30px; font-size: 128px; font-weight: 700; letter-spacing: -.02em; }
 .end__s { margin-top: 30px; font-size: 26px; color: var(--t3); }
 
+
+/* 왜 만들었나 */
+.field { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; }
+.field img { width: 100%; height: 330px; object-fit: cover; border-radius: 14px; display: block; }
+.field__b { position: absolute; right: 36px; bottom: -40px; background: var(--acc); color: #10263b; border-radius: 20px; padding: 26px 40px; display: flex; align-items: baseline; gap: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
+.field__b b { font-size: 32px; }
+.field__b em { font-size: 64px; font-weight: 700; color: #10263b; }
+.type { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; vertical-align: middle; }
+@keyframes typing { to { width: 6ch; } }
+.slide.visible .type { animation: typing 1.8s steps(6, end) 1.2s forwards; }
+html.still .type { width: 6ch; }
+.xl__c.cur { gap: 2px; }
+.tally { position: absolute; right: 110px; bottom: 56px; display: flex; align-items: baseline; gap: 22px; }
+.tally b { font-size: 96px; color: var(--acc); line-height: 1; }
+.tally span { font-size: 30px; font-weight: 600; }
+.xl__c, .xl__h { position: relative; }
+.ring { position: absolute; inset: 4px; border: 5px solid var(--acc); border-radius: 8px; background: rgba(255, 143, 46, .16); }
+.rows__g { display: grid; grid-template-columns: 90px repeat(27, 1fr); gap: 6px; background: #fff; padding: 22px 26px; border-radius: 14px; box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
+.rows__g p { font: 600 22px/40px var(--font); color: #4b5665; }
+.rows__g i { height: 40px; border: 2px solid #d5dce5; border-radius: 4px; }
+.slide.visible .rows__g i { animation: cellon .2s ease forwards; animation-delay: calc(700ms + var(--k) * 18ms); }
+html.still .rows__g i { background: #ffe2c6; border-color: var(--acc); }
+.whys { justify-content: center; }
+.why__k { font-size: 34px; color: var(--t3); font-weight: 600; }
+.why h1 { margin-top: 36px; font-size: 120px; font-weight: 700; display: flex; align-items: center; gap: 30px; line-height: 1; }
+.why h1 img { width: 112px; height: 112px; border-radius: 26px; }
+.why__t { margin-top: 56px; font-size: 92px; font-weight: 700; line-height: 1.22; letter-spacing: -.02em; }
+
 /* 발표자 노트(N) · 고치기(E) */
 .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(6, 20, 33, .96); color: #e6f0f8; font-size: 20px; line-height: 1.6; padding: 22px 34px; border-top: 2px solid var(--acc); display: none; z-index: 50; }
 .notes.open { display: block; }
@@ -329,36 +357,49 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
       <div class="cv__r a" style="--d:380"><img src="assets/ui/x05_read.jpg" alt="정도현장 판독 화면"></div>
     </div>
   </section>
-  <section class="slide open" data-loc="" data-notes="먼저 사진 한 장을 보겠습니다. 시료채취 현장에서 찍은 Defender 510 화면입니다. 이 화면의 평균 유량을 결과 엑셀 칸에 넣어야 하는데, 장비마다 이런 사진이 여섯 장씩 있습니다. 지금은 이 숫자를 사람이 사진을 보면서 한 칸씩 옮겨 적고 있습니다.">
-<div class="hd a" style="--d:0"><h2>이 숫자,<br><em>지금은 누가 옮겨 적나요?</em></h2></div>
+  <section class="slide tocs" data-loc="" data-notes="오늘 순서입니다. 먼저 이 프로그램을 왜 만들었는지, 그래서 무엇을 만들었는지, 가장 어려웠던 OCR을 어떻게 연구했는지, 그리고 시연과 결과 숫자 순서로 말씀드리겠습니다.">
+<div class="hd a" style="--d:0"><h2>목차</h2></div>
+    <div class="toc"><div class="toc__c a" style="--d:150"><i>01</i><b>왜 만들었나</b><span>현장에서 옮겨 적는 일</span></div><div class="toc__c a" style="--d:260"><i>02</i><b>만든 것</b><span>정도현장의 구조와 기능</span></div><div class="toc__c a" style="--d:370"><i>03</i><b>OCR</b><span>사진 속 숫자를 읽는 방법</span></div><div class="toc__c a" style="--d:480"><i>04</i><b>결과</b><span>시연과 숫자</span></div></div>
+  </section>
+  <section class="slide fields" data-loc="01  왜 만들었나" data-notes="먼저 정도검사 현장입니다. 연구원님은 현장에서 장비마다 형식승인표, 증명서, 그리고 측정 중인 장비 화면을 사진으로 남깁니다. 시료채취 장비 한 대에 사진이 여덟 장씩 나옵니다. 모두 실제 현장 사진입니다.">
+<div class="hd a" style="--d:0"><h2>현장에서는,<br><em>장비 화면을 사진으로 남깁니다</em></h2></div>
+    <div class="field"><img class="a" style="--d:120" src="assets/raw/p1.jpg" alt=""><img class="a" style="--d:190" src="assets/raw/p3.jpg" alt=""><img class="a" style="--d:260" src="assets/real/a3.jpg" alt=""><img class="a" style="--d:330" src="assets/real/d2.jpg" alt=""><img class="a" style="--d:400" src="assets/raw/p2.jpg" alt=""><img class="a" style="--d:470" src="assets/real/d5.jpg" alt=""><img class="a" style="--d:540" src="assets/raw/p6.jpg" alt=""><img class="a" style="--d:610" src="assets/real/a1.jpg" alt=""><div class="field__b" data-step="1"><b>장비 한 대</b><em>사진 8장</em></div></div>
+  </section>
+  <section class="slide open" data-loc="01  왜 만들었나" data-notes="사무실로 돌아오면, 이 사진을 한 장씩 열어 보면서 숫자를 결과 엑셀과 Claydox에 옮겨 적습니다. 이 Defender 화면의 평균 유량 1.0306을 측정 1 칸에 적고, 다음 사진을 열어 측정 2 칸에 적는 식입니다. 장비 한 대에 한 줄, 27칸입니다.">
+<div class="hd a" style="--d:0"><h2>돌아와서는,<br><em>사진을 한 장씩 보며 옮겨 적습니다</em></h2></div>
     <div class="be">
-      <div class="be__ph a" style="--d:100"><img src="assets/raw/p3.jpg" alt="Defender 510 장비 화면 사진"><span>현장 사진 · Defender 510</span></div>
+      <div class="be__ph a" style="--d:100"><img src="assets/raw/p3.jpg" alt="장비 화면 사진"><span>현장 사진 · Defender 510</span></div>
       <div class="be__r">
         <div class="xl a" style="--d:250">
           <div class="xl__bar"><i></i><i></i><i></i><span>결과 엑셀</span></div>
-          <div class="xl__grid"><div class="xl__h xl__rn"></div><div class="xl__h"><img src="assets/raw/p3.jpg" alt=""><span>측정 1</span></div><div class="xl__h"><img src="assets/raw/p4.jpg" alt=""><span>측정 2</span></div><div class="xl__h"><img src="assets/raw/p5.jpg" alt=""><span>측정 3</span></div><div class="xl__h"><img src="assets/raw/p6.jpg" alt=""><span>측정 4</span></div><div class="xl__h"><img src="assets/raw/p7.jpg" alt=""><span>측정 5</span></div><div class="xl__h"><img src="assets/raw/p8.jpg" alt=""><span>측정 6</span></div><div class="xl__rn">26-037969-01-1</div><div class="xl__c cur"><span class="caret"></span></div><div class="xl__c"></div><div class="xl__c"></div><div class="xl__c"></div><div class="xl__c"></div><div class="xl__c"></div></div>
+          <div class="xl__grid"><div class="xl__h xl__rn"></div><div class="xl__h"><img src="assets/raw/p3.jpg" alt=""><span>측정 1</span></div><div class="xl__h"><img src="assets/raw/p4.jpg" alt=""><span>측정 2</span></div><div class="xl__h"><img src="assets/raw/p5.jpg" alt=""><span>측정 3</span></div><div class="xl__h"><img src="assets/raw/p6.jpg" alt=""><span>측정 4</span></div><div class="xl__h"><img src="assets/raw/p7.jpg" alt=""><span>측정 5</span></div><div class="xl__h"><img src="assets/raw/p8.jpg" alt=""><span>측정 6</span></div><div class="xl__rn">26-037969-01-1</div><div class="xl__c cur"><span class="type">1.0306</span><span class="caret"></span></div><div class="xl__c"></div><div class="xl__c"></div><div class="xl__c"></div><div class="xl__c"></div><div class="xl__c"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tally" data-step="1"><b>27칸</b><span>장비 한 대마다, 엑셀 한 줄</span></div>
+  </section>
+  <section class="slide repeat" data-loc="01  왜 만들었나" data-notes="그리고 이 일은 장비 한 대로 끝나지 않습니다. 한 접수에 장비가 여러 대면 세부번호가 -1, -2, -3으로 늘어나고, 줄마다 같은 27칸을 사진을 보며 다시 채웁니다. 장비 수만큼 같은 일을 반복합니다.">
+<div class="hd a" style="--d:0"><h2>장비가 늘면,<br><em>같은 일을 그만큼 반복합니다</em></h2></div>
+    <div class="rows a" style="--d:150"><div class="rows__g"><p>-1</p><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><p>-2</p><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i><i style="--k:30"></i><i style="--k:31"></i><i style="--k:32"></i><i style="--k:33"></i><i style="--k:34"></i><i style="--k:35"></i><i style="--k:36"></i><i style="--k:37"></i><i style="--k:38"></i><i style="--k:39"></i><i style="--k:40"></i><i style="--k:41"></i><i style="--k:42"></i><i style="--k:43"></i><i style="--k:44"></i><i style="--k:45"></i><i style="--k:46"></i><i style="--k:47"></i><i style="--k:48"></i><i style="--k:49"></i><i style="--k:50"></i><i style="--k:51"></i><i style="--k:52"></i><i style="--k:53"></i><p>-3</p><i style="--k:54"></i><i style="--k:55"></i><i style="--k:56"></i><i style="--k:57"></i><i style="--k:58"></i><i style="--k:59"></i><i style="--k:60"></i><i style="--k:61"></i><i style="--k:62"></i><i style="--k:63"></i><i style="--k:64"></i><i style="--k:65"></i><i style="--k:66"></i><i style="--k:67"></i><i style="--k:68"></i><i style="--k:69"></i><i style="--k:70"></i><i style="--k:71"></i><i style="--k:72"></i><i style="--k:73"></i><i style="--k:74"></i><i style="--k:75"></i><i style="--k:76"></i><i style="--k:77"></i><i style="--k:78"></i><i style="--k:79"></i><i style="--k:80"></i><p>-4</p><i style="--k:81"></i><i style="--k:82"></i><i style="--k:83"></i><i style="--k:84"></i><i style="--k:85"></i><i style="--k:86"></i><i style="--k:87"></i><i style="--k:88"></i><i style="--k:89"></i><i style="--k:90"></i><i style="--k:91"></i><i style="--k:92"></i><i style="--k:93"></i><i style="--k:94"></i><i style="--k:95"></i><i style="--k:96"></i><i style="--k:97"></i><i style="--k:98"></i><i style="--k:99"></i><i style="--k:100"></i><i style="--k:101"></i><i style="--k:102"></i><i style="--k:103"></i><i style="--k:104"></i><i style="--k:105"></i><i style="--k:106"></i><i style="--k:107"></i><p>-5</p><i style="--k:108"></i><i style="--k:109"></i><i style="--k:110"></i><i style="--k:111"></i><i style="--k:112"></i><i style="--k:113"></i><i style="--k:114"></i><i style="--k:115"></i><i style="--k:116"></i><i style="--k:117"></i><i style="--k:118"></i><i style="--k:119"></i><i style="--k:120"></i><i style="--k:121"></i><i style="--k:122"></i><i style="--k:123"></i><i style="--k:124"></i><i style="--k:125"></i><i style="--k:126"></i><i style="--k:127"></i><i style="--k:128"></i><i style="--k:129"></i><i style="--k:130"></i><i style="--k:131"></i><i style="--k:132"></i><i style="--k:133"></i><i style="--k:134"></i><p>-6</p><i style="--k:135"></i><i style="--k:136"></i><i style="--k:137"></i><i style="--k:138"></i><i style="--k:139"></i><i style="--k:140"></i><i style="--k:141"></i><i style="--k:142"></i><i style="--k:143"></i><i style="--k:144"></i><i style="--k:145"></i><i style="--k:146"></i><i style="--k:147"></i><i style="--k:148"></i><i style="--k:149"></i><i style="--k:150"></i><i style="--k:151"></i><i style="--k:152"></i><i style="--k:153"></i><i style="--k:154"></i><i style="--k:155"></i><i style="--k:156"></i><i style="--k:157"></i><i style="--k:158"></i><i style="--k:159"></i><i style="--k:160"></i><i style="--k:161"></i><p>-7</p><i style="--k:162"></i><i style="--k:163"></i><i style="--k:164"></i><i style="--k:165"></i><i style="--k:166"></i><i style="--k:167"></i><i style="--k:168"></i><i style="--k:169"></i><i style="--k:170"></i><i style="--k:171"></i><i style="--k:172"></i><i style="--k:173"></i><i style="--k:174"></i><i style="--k:175"></i><i style="--k:176"></i><i style="--k:177"></i><i style="--k:178"></i><i style="--k:179"></i><i style="--k:180"></i><i style="--k:181"></i><i style="--k:182"></i><i style="--k:183"></i><i style="--k:184"></i><i style="--k:185"></i><i style="--k:186"></i><i style="--k:187"></i><i style="--k:188"></i><p>-8</p><i style="--k:189"></i><i style="--k:190"></i><i style="--k:191"></i><i style="--k:192"></i><i style="--k:193"></i><i style="--k:194"></i><i style="--k:195"></i><i style="--k:196"></i><i style="--k:197"></i><i style="--k:198"></i><i style="--k:199"></i><i style="--k:200"></i><i style="--k:201"></i><i style="--k:202"></i><i style="--k:203"></i><i style="--k:204"></i><i style="--k:205"></i><i style="--k:206"></i><i style="--k:207"></i><i style="--k:208"></i><i style="--k:209"></i><i style="--k:210"></i><i style="--k:211"></i><i style="--k:212"></i><i style="--k:213"></i><i style="--k:214"></i><i style="--k:215"></i></div></div>
+    <div class="rep__x" data-step="1"><b>27칸 × 세부번호 수</b><span>사진을 보며, 한 칸씩</span></div>
+  </section>
+  <section class="slide open wrongs" data-loc="01  왜 만들었나" data-notes="이렇게 옮겨 적다 보면 한 칸쯤 잘못 적을 수 있습니다. 왼쪽은 측정 4 사진으로 1.0317입니다. 그런데 엑셀에는 1.0371로 두 자리가 바뀌어 들어가 있습니다. 숫자만 놓고 보면 그럴듯해서, 사진과 하나하나 다시 맞춰 보기 전에는 알기 어렵습니다.">
+<div class="hd a" style="--d:0"><h2>한 칸을 잘못 옮기면,<br><em>어디서 알 수 있을까요?</em></h2></div>
+    <div class="be">
+      <div class="be__ph a" style="--d:100"><img src="assets/raw/p6.jpg" alt="장비 화면 사진"><span>측정 4 사진 · 1.0317</span></div>
+      <div class="be__r">
+        <div class="xl a" style="--d:250">
+          <div class="xl__bar"><i></i><i></i><i></i><span>결과 엑셀</span></div>
+          <div class="xl__grid"><div class="xl__h xl__rn"></div><div class="xl__h"><img src="assets/raw/p3.jpg" alt=""><span>측정 1</span></div><div class="xl__h"><img src="assets/raw/p4.jpg" alt=""><span>측정 2</span></div><div class="xl__h"><img src="assets/raw/p5.jpg" alt=""><span>측정 3</span></div><div class="xl__h"><img src="assets/raw/p6.jpg" alt=""><span>측정 4</span><span class="ring" data-step="1"></span></div><div class="xl__h"><img src="assets/raw/p7.jpg" alt=""><span>측정 5</span></div><div class="xl__h"><img src="assets/raw/p8.jpg" alt=""><span>측정 6</span></div><div class="xl__rn">26-037969-01-1</div><div class="xl__c">1.0306</div><div class="xl__c">1.0285</div><div class="xl__c">1.0302</div><div class="xl__c">1.0371<span class="ring" data-step="1"></span></div><div class="xl__c">1.0328</div><div class="xl__c">1.0334</div></div>
         </div>
       </div>
     </div>
   </section>
-  <section class="slide tocs" data-loc="" data-notes="오늘 순서입니다. 어떤 문제가 있었는지, 그래서 무엇을 만들었는지, 가장 어려웠던 OCR을 어떻게 연구했는지, 그리고 시연과 결과 숫자 순서로 말씀드리겠습니다.">
-<div class="hd a" style="--d:0"><h2>목차</h2></div>
-    <div class="toc"><div class="toc__c a" style="--d:150"><i>01</i><b>문제</b><span>옮겨 적는 일</span></div><div class="toc__c a" style="--d:260"><i>02</i><b>만든 것</b><span>정도현장의 구조와 기능</span></div><div class="toc__c a" style="--d:370"><i>03</i><b>OCR</b><span>사진 속 숫자를 읽는 방법</span></div><div class="toc__c a" style="--d:480"><i>04</i><b>결과</b><span>시연과 숫자</span></div></div>
-  </section>
-  <section class="slide repeat" data-loc="01  문제" data-notes="시료채취 장비 한 대를 검사하면 사진이 여덟 장 나옵니다. 형식승인표, 증명서, 정밀오차 세 장, 유량변동 세 장입니다. 이 사진을 보고 결과 엑셀 한 줄, 27칸을 채웁니다. 장비가 한 대가 아니라 세부번호 수만큼 있으니, 이 일을 장비 수만큼 반복합니다.">
-<div class="hd a" style="--d:0"><h2>장비 한 대마다,<br><em>사진 8장 · 엑셀 27칸</em></h2></div>
-    <div class="rep">
-      <div class="rep__ph"><img src="assets/raw/p1.jpg" alt="" style="--d:200" class="a"><img src="assets/raw/p2.jpg" alt="" style="--d:250" class="a"><img src="assets/raw/p3.jpg" alt="" style="--d:300" class="a"><img src="assets/raw/p4.jpg" alt="" style="--d:350" class="a"><img src="assets/raw/p5.jpg" alt="" style="--d:400" class="a"><img src="assets/raw/p6.jpg" alt="" style="--d:450" class="a"><img src="assets/raw/p7.jpg" alt="" style="--d:500" class="a"><img src="assets/raw/p8.jpg" alt="" style="--d:550" class="a"><span class="cap a" style="--d:600">사진 8장</span></div>
-      <div class="arw a" style="--d:650"><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg></div>
-      <div class="rep__xl a" style="--d:700"><div class="g27"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i></div><span class="cap">엑셀 한 줄 · 27칸</span></div>
-    </div>
-    <div class="rep__x" data-step="1"><b>× 세부번호 수</b><span>장비가 늘면, 같은 일을 그만큼 반복합니다</span></div>
-  </section>
-  <section class="slide reqs" data-loc="01  문제" data-notes="연구원님께서 주신 help 자료입니다. 시료채취와 먼지는 지금 장비 화면 사진을 보고 Claydox에 손으로 값을 넣고 있어서, 사진 속 결과값을 OCR로 읽고, 형식승인표와 증명서에서 번호를 가져오고, 엑셀 수식까지 처리해 달라고 하셨습니다.">
-<div class="hd a" style="--d:0"><h2>연구원님의 요청</h2></div>
-    <div class="req">
-      <div class="req__doc a" style="--d:150"><img src="assets/docs/help3.jpg" alt="help 자료"><span>help 자료 원본</span></div>
-      <div class="req__r"><div class="rq" data-step="1" style="--d:0"><i>1</i><b>사진 속 결과값</b><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><em>OCR로 읽기</em></div><div class="rq" data-step="1" style="--d:140"><i>2</i><b>형식승인표 · 증명서</b><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><em>승인번호 · 제조사 · 제조번호</em></div><div class="rq" data-step="1" style="--d:280"><i>3</i><b>엑셀 · CSV 출력</b><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><em>연구원님 수식 그대로</em></div></div>
+  <section class="slide whys" data-loc="01  왜 만들었나" data-notes="그래서 정도현장을 만들었습니다. 목표는 하나입니다. 사진을 넣으면, 사람이 옮겨 적지 않아도 기록이 끝나게 하는 것. 사람은 옮겨 적는 대신 확인만 하도록요.">
+    <div class="why">
+      <p class="why__k a" style="--d:0">그래서 만들었습니다</p>
+      <h1 class="a" style="--d:150"><img src="assets/icon.svg" alt="">정도현장</h1>
+      <p class="why__t a" style="--d:320">사진을 넣으면,<br><em>기록이 끝나게</em></p>
     </div>
   </section>
   <section class="slide prin" data-loc="02  만든 것" data-notes="만들면서 세 가지를 지켰습니다. 첫째, 모든 처리는 이 PC 안에서 인터넷 없이 합니다. 둘째, 확실하지 않으면 값을 넣지 않고 멈춥니다. 틀린 값이 들어가는 것보다 빈칸이 낫기 때문입니다. 셋째, 기록부와 사진에서 실제로 쓰는 칸만 읽습니다.">
@@ -459,10 +500,10 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
 <div class="hd a" style="--d:0"><h2>현장에서 달라지는,<br><em>세 가지</em></h2></div>
     <div class="chs"><div class="ch" data-step="1"><div class="pr__i"><svg viewBox="0 0 48 48"><rect x="14" y="14" width="26" height="28" rx="3"/><path d="M34 14V8a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v26a2 2 0 0 0 2 2h4"/><path d="M20 24h14M20 31h10"/></svg></div><s>옮겨 적기</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>확인만</b></div><div class="ch" data-step="2"><div class="pr__i"><svg viewBox="0 0 48 48"><path d="M3 24s8-14 21-14 21 14 21 14-8 14-21 14S3 24 3 24z"/><circle cx="24" cy="24" r="6"/></svg></div><s>숨어 있던 실수</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>빈칸으로 드러남</b></div><div class="ch" data-step="3"><div class="pr__i"><svg viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z"/><path d="M30 4v10h10M22 10h4M22 16h4M22 22h4M21 28h6v7h-6z"/></svg></div><s>사진 정리</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>세부번호별 자동 압축</b></div></div>
   </section>
-  <section class="slide open close" data-loc="" data-notes="처음에 보여 드린 그 사진입니다. 같은 사진, 같은 칸입니다. 이제는 사진 폴더를 넣으면 이 여섯 칸이 사진과 같은 값으로 채워지고, 사람은 확인만 하면 됩니다.">
+  <section class="slide open close" data-loc="" data-notes="앞에서 사람이 한 칸씩 옮겨 적던 그 사진, 그 칸입니다. 이제는 사진 폴더를 넣으면 여섯 칸이 사진과 같은 값으로 채워지고, 사람은 확인만 하면 됩니다.">
 <div class="hd a" style="--d:0"><h2>이제는,<br><em>사진을 넣으면 끝납니다</em></h2></div>
-    <div class="be">
-      <div class="be__ph a" style="--d:100"><img src="assets/raw/p3.jpg" alt="Defender 510 장비 화면 사진"><span>현장 사진 · Defender 510</span></div>
+ <div class="be">
+      <div class="be__ph a" style="--d:100"><img src="assets/raw/p3.jpg" alt="장비 화면 사진"><span>현장 사진 · Defender 510</span></div>
       <div class="be__r">
         <div class="xl a" style="--d:250">
           <div class="xl__bar"><i></i><i></i><i></i><span>결과 엑셀</span></div>
