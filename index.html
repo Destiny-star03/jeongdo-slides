@@ -1103,6 +1103,9 @@ h2 { margin-top: 0; font-size: 54px; }
 .ds__p b { font-size: 25px; }
 .ds__p span { font-size: 19px; }
 
+.ms__xl span { display: block; margin-top: 18px; }
+.ms__ok { font-size: 22px; font-weight: 700; color: var(--done); }
+.rt--1 { grid-template-columns: 1fr; font-size: 20px; }
 .thx { margin-top: 60px; font-size: 54px; font-weight: 700; color: var(--accent); }
 
 </style>
@@ -1157,7 +1160,7 @@ h2 { margin-top: 0; font-size: 54px; }
   <section class="slide" data-sec="0" data-loc="목차" data-notes="오늘 순서입니다. 먼저 연구원님이 주신 자료와 프로그램 구조, 그다음 처음 만든 판과 미팅 뒤 바꾼 방향을 말씀드리고, 시료채취 · 먼지 프로그램을 실제 화면과 시연으로 보여 드리겠습니다. 이어서 OCR 판독 연구와 실측 결과, 마지막으로 협업 기록과 정리입니다.">
     <div class="body">
       <h2 class="a-up" style="--d:0">목차</h2>
-      <div class="toc2 a-fade" style="--d:150"><div class="toc2__i"><b>01</b><div><span>요청하신 과제</span><small>연구원님이 주신 자료와 프로그램 구조</small></div><em>p.03</em></div><div class="toc2__i"><b>02</b><div><span>처음 만든 것과 방향 전환</span><small>0.1.8 → 12/11 미팅 → 다시 잡은 방향</small></div><em>p.05</em></div><div class="toc2__i"><b>03</b><div><span>시료채취 · 먼지</span><small>실제 화면 · 시연 · 반영</small></div><em>p.08</em></div><div class="toc2__i"><b>04</b><div><span>OCR 판독 연구</span><small>실제 사진으로 모델을 비교하고 잰 결과</small></div><em>p.19</em></div><div class="toc2__i"><b>05</b><div><span>협업과 정리</span><small>GitHub 협업 기록 · 정리</small></div><em>p.23</em></div></div>
+      <div class="toc2 a-fade" style="--d:150"><div class="toc2__i"><b>01</b><div><span>요청하신 과제</span><small>연구원님이 주신 자료와 프로그램 구조</small></div><em>p.03</em></div><div class="toc2__i"><b>02</b><div><span>처음 만든 것과 방향 전환</span><small>0.1.8 → 실제 업무와 다른 점 → 다시 잡은 방향</small></div><em>p.05</em></div><div class="toc2__i"><b>03</b><div><span>시료채취 · 먼지</span><small>실제 화면 · 시연 · 반영</small></div><em>p.08</em></div><div class="toc2__i"><b>04</b><div><span>OCR 판독 연구</span><small>실제 사진으로 모델을 비교하고 잰 결과</small></div><em>p.19</em></div><div class="toc2__i"><b>05</b><div><span>협업과 정리</span><small>GitHub 협업 기록 · 정리</small></div><em>p.23</em></div></div>
     </div>
   </section>
 
@@ -1196,17 +1199,15 @@ h2 { margin-top: 0; font-size: 54px; }
       <h2 class="a-up" style="--d:60">처음엔 <em>장비 한 대씩</em> 끝까지 처리하는 프로그램을 만들었어요</h2>
       <div class="old6">
         <div class="ux a-up" data-step="1" style="--d:200"><div class="ux__lab">0.1.8 의 흐름 — 장비 한 대마다</div><div class="ux__row"><div class="ux__b"><em>1</em>접수번호</div><i class="ux__to">›</i><div class="ux__b"><em>2</em>기록부</div><i class="ux__to">›</i><div class="ux__b"><em>3</em>장비 사진</div><i class="ux__to">›</i><div class="ux__b"><em>4</em>확인</div></div><div class="ux__loop"><svg viewBox="0 0 640 60"><path d="M620 8 v22 a14 14 0 0 1 -14 14 H34 a14 14 0 0 1 -14 -14 V14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 7"/><path d="M12 22l8-10 8 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>[+ 다음 장비] — 세부번호가 10개면 10번 반복</span></div><div class="ux__menu"><small>한 프로그램에 모든 메뉴</small><span>시료 · 먼지</span><span>기기</span><span>성적서 검증</span><span>유속계</span><span>설정</span></div></div>
-        <div class="old6__shots"><div class="scr  a-up" data-step="2" style="--d:150;width:640px;height:360px"><img src="assets/ui/o03_first.jpg" alt=""><span class="scr__box" data-step="2" style="left:92px;top:22px;width:548px;height:21px"><i>1</i></span></div><div class="scr  a-up" data-step="2" style="--d:300;width:640px;height:360px"><img src="assets/ui/o05b.jpg" alt=""><span class="scr__box" data-step="2" style="left:490px;top:339px;width:46px;height:17px"><i>2</i></span></div></div>
+        <div class="old6__shots"><div class="scr  a-up" data-step="2" style="--d:150;width:640px;height:360px"><img src="assets/ui/o03_first.jpg" alt=""></div><div class="scr  a-up" data-step="2" style="--d:300;width:640px;height:360px"><img src="assets/ui/o05b.jpg" alt=""></div></div>
       </div>
-      <div class="cap6 a-fade" data-step="2" style="--d:500"><span><b>1</b> 장비마다 접수번호 → 기록부 → 장비 사진 → 확인 네 단계</span><span><b>2</b> 끝나면 [+ 다음 장비]로 같은 과정을 다시</span><span class="cap6__ver">실제 0.1.8 화면</span></div>
     </div>
   </section>
 
   <section class="slide" data-sec="0" data-loc="02 처음 만든 것과 방향 전환" data-notes="12월 11일 미팅에서 연구원님께서 0.1.8을 직접 써 보시고 짚어 주신 점입니다. 장비를 한 대씩 더하는 방식, 사진 자동 짝짓기, 쓰지 않는 메뉴, 기록부에서 실제로 필요한 칸이었습니다. 저희가 기능을 많이 넣는 데 집중했지, 실제 일하는 순서를 따라가지 못했다는 것을 알게 됐습니다.">
     <div class="body">
-      <h2 class="a-up" style="--d:60">12/11 미팅에서 <em>실제 일하는 순서와 다르다</em>는 걸 알았어요</h2>
+      <h2 class="a-up" style="--d:60">실제 업무와 <em>프로세스가 달랐습니다</em></h2>
       <div class="meet"><div class="meet__i sheet a-up" data-step="1" style="--d:200"><i>1</i><b>장비를 한 대씩 더해야 했어요</b><span>세부번호가 10개면 [+ 다음 장비]를 10번</span></div><div class="meet__i sheet a-up" data-step="1" style="--d:310"><i>2</i><b>사진이 다른 장비에 붙을 수 있었어요</b><span>폴더 이름으로 자동 짝짓기 — 틀리면 측정소가 바뀜</span></div><div class="meet__i sheet a-up" data-step="2" style="--d:200"><i>3</i><b>쓰지 않는 판독 · 메뉴가 많았어요</b><span>QR 조회 · 증명서 OCR · 성적서 검증은 시료 · 먼지에서 안 씀</span></div><div class="meet__i sheet a-up" data-step="2" style="--d:310"><i>4</i><b>기록부는 일부만 필요했어요</b><span>위쪽 기본 정보 + 최초 · 직전 검사일</span></div></div>
-      <div class="meet__note a-fade" data-step="2" style="--d:500">연구원님께서 0.1.8을 직접 써 보시고 짚어 주신 점이에요</div>
     </div>
   </section>
 
@@ -1240,7 +1241,7 @@ h2 { margin-top: 0; font-size: 54px; }
 
   <section class="slide vid" data-sec="0" data-loc="03 시료채취 · 먼지" data-notes="시연 영상입니다. 실제 설치 파일을 실행하고, 실제 현장 사진 8장으로 처음부터 끝까지 진행했습니다. 접수번호와 수량으로 시험을 만들고, 세부번호 -1에 사진 폴더를 넣으면 바로 이 PC에서 읽습니다. 장비 화면 숫자 여섯 칸은 사진과 같은 값으로 들어갔고, 기록부가 없어 멈춘 직전 검사일은 증명서 사진을 보고 직접 넣었습니다. 두 번호를 확인하고 최종 출력을 누르면 엑셀, CSV, 사진 압축이 만들어집니다.">
     <div class="body">
-      <div class="vtop a-up"><h2>시연 — 실제 현장 사진 8장으로 <em>처음부터 출력까지</em></h2><span>실제 설치 파일 · 1분 27초</span></div>
+      <div class="vtop a-up"><h2>시연 — 실제 현장 사진 8장으로 <em>처음부터 출력까지</em></h2></div>
       <div class="vidwrap a-up" style="--d:150">
         <video src="videos/sampling.webm" data-autoplay muted playsinline controls preload="auto"></video>
       </div>
@@ -1299,7 +1300,7 @@ h2 { margin-top: 0; font-size: 54px; }
 
   <section class="slide vid" data-sec="0" data-loc="03 시료채취 · 먼지" data-notes="두 번째 시연은 기기 메뉴입니다. 실제 기록부 스캔 PDF 8쪽, 장비 여덟 대 분량을 넣었습니다. 이 PC 안에서 쪽마다 제조번호, 형식, 제작사, 형식승인번호, 검사일을 읽고, 확실하지 않은 칸은 비워 둡니다. 번호를 확인하고 한 번에 등록하면 기기 여덟 대가 직전 정도검사일과 함께 목록에 들어가고, 기기를 누르면 정도검사 이력과 기록부 원본 쪽을 바로 볼 수 있습니다.">
     <div class="body">
-      <div class="vtop a-up"><h2>시연 — 기기 메뉴에 <em>실제 기록부 8쪽</em>을 넣어 등록</h2><span>실제 설치 파일 · 52초</span></div>
+      <div class="vtop a-up"><h2>시연 — 기기 메뉴에 <em>실제 기록부 8쪽</em>을 넣어 등록</h2></div>
       <div class="vidwrap a-up" style="--d:150">
         <video src="videos/kiki.webm" data-autoplay muted playsinline controls preload="auto"></video>
       </div>
@@ -1369,7 +1370,6 @@ h2 { margin-top: 0; font-size: 54px; }
           <div class="swap__r"><span>Qwen3-VL 2B (처음)</span><span>1.55 GB</span><span>435칸</span><span>165칸</span><span class="bad">4칸</span><span>2.93초</span></div>
           <div class="swap__r"><span>PP-OCRv6 Tiny</span><span>15 MB</span><span>359칸</span><span>241칸</span><span class="bad">2칸</span><span>0.64초</span></div>
           <div class="swap__r swap__r--on"><span>PP-OCRv6 Small (지금)</span><span>32 MB</span><span>449칸</span><span>151칸</span><span class="ok">0칸</span><span>0.82초</span></div>
-          <div class="swap__f">실사진 LCD 648장 · 채점 600칸 · CPU(Ryzen 7 7800X3D)</div>
         </div>
         <div class="swap__k">
           <div class="kpi sheet a-up" data-step="2" style="--d:200"><small>자동 오답</small><b>4 <i>→</i> <em data-count="0" data-from="4" data-delay="500">4</em></b><span>칸</span></div>
@@ -1387,15 +1387,15 @@ h2 { margin-top: 0; font-size: 54px; }
       <div class="ms">
         <div class="ms__c sheet a-up" data-step="1" style="--d:150"><div class="ms__h"><b>장비 화면(LCD)</b><span>실사진 648장 · 600칸</span></div>
           <div class="ms__lcd"><img src="assets/ui/lcd_crop.jpg" alt=""><div class="ms__read"><small>이번 시연 사진 6장</small><b>1.0306 · 1.0285 · 1.0302<br>1.0317 · 1.0328 · 1.0334</b><span>6칸 모두 사진과 같은 값</span></div></div>
-          <div class="stack"><i class="stack__ok" style="width:74.8%"><b>자동 449</b></i><i class="stack__hold" style="width:25.2%"><b>보류 151</b></i></div><div class="ms__f">자동으로 넣은 값 중 <b>틀린 값 0칸</b> · Defender 함정 화면 21장 오답 6 → 0</div></div>
+          <div class="stack"><i class="stack__ok" style="width:74.8%"><b>자동 449</b></i><i class="stack__hold" style="width:25.2%"><b>보류 151</b></i></div><div class="ms__ok">자동으로 넣은 값 중 틀린 값 0칸</div></div>
         <div class="ms__c sheet a-up" data-step="2" style="--d:150"><div class="ms__h"><b>기록부</b><span>실스캔 9쪽 · 63칸</span></div>
           <div class="big3"><div><em data-count="56" data-delay="400">0</em><span>맞음</span></div><div><em class="hold" data-count="7" data-delay="500">0</em><span>보류</span></div><div><em class="ok" data-count="0" data-delay="600">0</em><span>틀림</span></div></div>
-          <div class="rt"><div><span>형식승인번호</span><b>6 / 3 / 0</b></div><div><span>형식</span><b>6 / 3 / 0</b></div><div><span>직전검사일</span><b>8 / 1 / 0</b></div><div><span>나머지 칸</span><b>9 / 0 / 0</b></div><small>맞음 / 보류 / 틀림</small></div>
-          <div class="ms__f">보류한 칸은 “맞음”에 넣지 않고 셌어요</div></div>
+          <div class="rt rt--1"><div><span>형식승인번호</span><b>맞음 6 · 보류 3 · 틀림 0</b></div><div><span>형식</span><b>맞음 6 · 보류 3 · 틀림 0</b></div><div><span>직전검사일</span><b>맞음 8 · 보류 1 · 틀림 0</b></div><div><span>나머지 칸</span><b>맞음 9 · 보류 0 · 틀림 0</b></div></div>
+          </div>
         <div class="ms__c sheet a-up" data-step="3" style="--d:150"><div class="ms__h"><b>허용 오차 · 적부 계산</b><span>실제 Excel ↔ 엔진</span></div>
           <div class="ms__xl"><em data-count="1703" data-delay="400">0</em><span>줄 모두 일치</span></div>
           <div class="spl"><div style="flex:503"><b>시료 503</b><small>경계값 157 포함</small></div><div style="flex:1200"><b>먼지 1,200</b><small>스팬 · 반복성 · 직선성 · 유량 · 공시험</small></div></div>
-          <div class="ms__f">연구원님 결과 엑셀 수식을 그대로 옮기고, 실제 Excel 로 계산해 대조</div></div>
+          </div>
       </div>
     </div>
   </section>
@@ -1413,7 +1413,7 @@ h2 { margin-top: 0; font-size: 54px; }
       </div>
       <div data-step="2" class="sheet wk a-up" style="--d:200">
         <div>
-          <div class="wk__t">주마다 커밋한 횟수<small>주 시작일(월) 기준 · 마지막 주는 12/14 ~ 15</small></div>
+          <div class="wk__t">주마다 커밋한 횟수</div>
           <div class="wk__plot"><div class="wk__b"><span class="tip">9/28 주 · 커밋 3번</span><i class="a-y" style="height:6px; --d:300"></i></div><div class="wk__b"><span class="tip">10/5 주 · 커밋 0번</span><i class="a-y" style="height:2px; --d:360"></i></div><div class="wk__b"><span class="tip">10/12 주 · 커밋 0번</span><i class="a-y" style="height:2px; --d:420"></i></div><div class="wk__b"><span class="tip">10/19 주 · 커밋 97번</span><span class="v">97</span><i class="a-y" style="height:204px; --d:480"></i></div><div class="wk__b"><span class="tip">10/26 주 · 커밋 29번</span><i class="a-y" style="height:61px; --d:540"></i></div><div class="wk__b"><span class="tip">11/2 주 · 커밋 88번</span><span class="v">88</span><i class="a-y" style="height:185px; --d:600"></i></div><div class="wk__b"><span class="tip">11/9 주 · 커밋 10번</span><i class="a-y" style="height:21px; --d:660"></i></div><div class="wk__b"><span class="tip">11/16 주 · 커밋 33번</span><i class="a-y" style="height:69px; --d:720"></i></div><div class="wk__b"><span class="tip">11/23 주 · 커밋 50번</span><i class="a-y" style="height:105px; --d:780"></i></div><div class="wk__b"><span class="tip">11/30 주 · 커밋 37번</span><i class="a-y" style="height:78px; --d:840"></i></div><div class="wk__b is-merge"><span class="tip">12/7 주 · 커밋 60번</span><i class="a-y" style="height:126px; --d:900"></i></div><div class="wk__b"><span class="tip">12/14 주 · 커밋 61번</span><span class="v">61</span><i class="a-y" style="height:128px; --d:960"></i></div><span class="wk__mark" style="left:88%">12/11 저장소 통합</span></div>
           <div class="wk__x"><span>9/28</span><span>10/5</span><span>10/12</span><span>10/19</span><span>10/26</span><span>11/2</span><span>11/9</span><span>11/16</span><span>11/23</span><span>11/30</span><span>12/7</span><span>12/14</span></div>
         </div>
