@@ -632,6 +632,18 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
 .ag li { font-size: 24px; display: flex; gap: 14px; align-items: center; }
 .ag li i { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft-2); color: var(--accent); display: grid; place-items: center; font-style: normal; font-size: 16px; font-weight: 700; flex: none; }
 .ag__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); }
+
+/* =====================================================================
+   장 안 단계 — data-step 묶음은 차례가 오기 전엔 숨기고 움직임도 멈춘다
+   ===================================================================== */
+.slide [data-step]:not(.step-on) { visibility: hidden; }
+.slide [data-step]:not(.step-on), .slide [data-step]:not(.step-on)::before, .slide [data-step]:not(.step-on)::after,
+.slide [data-step]:not(.step-on) *, .slide [data-step]:not(.step-on) *::before, .slide [data-step]:not(.step-on) *::after { animation: none !important; }
+.steps { display: flex; gap: 7px; align-items: center; padding-left: 40px; }
+.steps i { width: 10px; height: 10px; border-radius: 50%; background: var(--head-line); display: block; transition: background var(--t-base) var(--ease-std); }
+.steps i.on { background: var(--head-done); }
+.steps i.next { box-shadow: 0 0 0 2px var(--head-mark); }
+.deck-viewport { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -662,7 +674,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
     <nav class="rail" id="rail">
       <div class="rail__step" data-sec="0"><span class="rail__dot">1</span>시작</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="1"><span class="rail__dot">2</span>PART 1 시료 · 먼지</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="2"><span class="rail__dot">3</span>PART 2 유속계</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="3"><span class="rail__dot">4</span>마무리</div>
     </nav>
-    <div class="head__page" id="page"><b>01</b> / 21</div>
+    <div class="steps" id="steps" aria-label="이 장의 단계"></div><div class="head__page" id="page"><b>01</b> / 21</div>
     <div class="progress" id="progress"></div>
   </header>
 
@@ -690,9 +702,9 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">순서</div>
       <h2 class="a-up" style="--d:80">연구원님마다 일이 달라, <em>두 파트</em>로 나눴어요</h2>
       <div class="agenda">
-        <div class="sheet ag a-up" style="--d:250"><div class="ag__no">PART 1</div><h3>연구원 B · 시료채취 · 먼지</h3><p>12/11 미팅 · 12/15 6단계 정리 기준</p>
+        <div data-step="1" class="sheet ag a-up" style="--d:250"><div class="ag__no">PART 1</div><h3>연구원 B · 시료채취 · 먼지</h3><p>12/11 미팅 · 12/15 6단계 정리 기준</p>
           <ul><li><i>1</i>요구사항 9개</li><li><i>2</i>6단계 흐름 · 시연 영상 2분 10초</li><li><i>3</i>요구사항별 반영 · 반영표</li></ul><div class="ag__bar a-x" style="--d:800"></div></div>
-        <div class="sheet ag a-up" style="--d:400"><div class="ag__no">PART 2</div><h3>연구원 A · 유속계</h3><p>12/8 요청서 · 12/11 미팅 기준</p>
+        <div data-step="2" class="sheet ag a-up" style="--d:400"><div class="ag__no">PART 2</div><h3>연구원 A · 유속계</h3><p>12/8 요청서 · 12/11 미팅 기준</p>
           <ul><li><i>1</i>요구사항 9개</li><li><i>2</i>요청서 단계 흐름 · 시연 영상 1분 33초</li><li><i>3</i>요구사항별 반영 · 반영표</li></ul><div class="ag__bar a-x" style="--d:1000; background:var(--ktl-7)"></div></div>
       </div>
     </div>
@@ -713,15 +725,15 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 1 · 요구사항</div>
       <h2 class="a-up" style="--d:80">연구원 B님이 말씀하신 <em>아홉 가지</em></h2>
       <div class="reqs ">
-<div class="sheet rq a-up" style="--d:250"><div class="rq__n">1</div><div><b>접수번호 + 수량으로 세부번호를 한 번에</b><span>대표 접수번호와 대수만 넣으면 -1 ~ -N</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:340"><div class="rq__n">2</div><div><b>기록부가 기준</b><span>장비 표기보다 기록부 정보가 우선</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:430"><div class="rq__n">3</div><div><b>기록부는 필요한 칸만</b><span>위쪽 기본 정보 + 최초 · 직전 검사일</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:520"><div class="rq__n">4</div><div><b>사진은 사람이 세부번호마다</b><span>자동 짝짓기 없이 넣은 대로</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:610"><div class="rq__n">5</div><div><b>QR · 형식승인표 · 증명서 판독 빼기</b><span>시료 · 먼지에서는 쓰지 않음</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:700"><div class="rq__n">6</div><div><b>완전 자동화하지 않기</b><span>사람이 확인 · 입력할 자리를 남김</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:790"><div class="rq__n">7</div><div><b>잘못 넣은 것은 지우기</b><span>사진 · 기록부 스캔 · 세부번호</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:880"><div class="rq__n">8</div><div><b>허용 오차 · 적부까지 출력</b><span>시료 30열 · 먼지항목 시트 기준</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:970"><div class="rq__n">9</div><div><b>세부번호별 사진 압축</b><span>엑셀 + 300KB · 500KB 사진 zip</span><small>12/15 6단계</small></div></div>
+<div data-step="1" class="sheet rq a-up" style="--d:250"><div class="rq__n">1</div><div><b>접수번호 + 수량으로 세부번호를 한 번에</b><span>대표 접수번호와 대수만 넣으면 -1 ~ -N</span><small>12/11 미팅</small></div></div>
+<div data-step="1" class="sheet rq a-up" style="--d:340"><div class="rq__n">2</div><div><b>기록부가 기준</b><span>장비 표기보다 기록부 정보가 우선</span><small>12/11 미팅</small></div></div>
+<div data-step="1" class="sheet rq a-up" style="--d:430"><div class="rq__n">3</div><div><b>기록부는 필요한 칸만</b><span>위쪽 기본 정보 + 최초 · 직전 검사일</span><small>12/11 미팅</small></div></div>
+<div data-step="2" class="sheet rq a-up" style="--d:520"><div class="rq__n">4</div><div><b>사진은 사람이 세부번호마다</b><span>자동 짝짓기 없이 넣은 대로</span><small>12/11 미팅</small></div></div>
+<div data-step="2" class="sheet rq a-up" style="--d:610"><div class="rq__n">5</div><div><b>QR · 형식승인표 · 증명서 판독 빼기</b><span>시료 · 먼지에서는 쓰지 않음</span><small>12/11 미팅</small></div></div>
+<div data-step="2" class="sheet rq a-up" style="--d:700"><div class="rq__n">6</div><div><b>완전 자동화하지 않기</b><span>사람이 확인 · 입력할 자리를 남김</span><small>12/11 미팅</small></div></div>
+<div data-step="3" class="sheet rq a-up" style="--d:790"><div class="rq__n">7</div><div><b>잘못 넣은 것은 지우기</b><span>사진 · 기록부 스캔 · 세부번호</span><small>12/11 미팅</small></div></div>
+<div data-step="3" class="sheet rq a-up" style="--d:880"><div class="rq__n">8</div><div><b>허용 오차 · 적부까지 출력</b><span>시료 30열 · 먼지항목 시트 기준</span><small>12/11 미팅</small></div></div>
+<div data-step="3" class="sheet rq a-up" style="--d:970"><div class="rq__n">9</div><div><b>세부번호별 사진 압축</b><span>엑셀 + 300KB · 500KB 사진 zip</span><small>12/15 6단계</small></div></div>
 </div>
     </div>
   </section>
@@ -731,15 +743,15 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 1 · 흐름</div>
       <h2 class="a-up" style="--d:80">연구원 B님이 정리한 <em>6단계 그대로</em> 화면을 만들었어요</h2>
       <div class="steps6" style="margin-top:70px">
-        <div class="steps6__track"><i class="a-x" style="--d:900"></i></div>
-        <div class="st6 a-up" style="--d:300"><div class="st6__dot">1</div><h4>프로그램 실행</h4><div class="sheet card">시험 목록이 첫 화면</div></div>
-        <div class="st6 a-up" style="--d:420"><div class="st6__dot">2</div><h4>접수번호 + 수량</h4><div class="sheet card">대표 접수번호와 대수만 넣으면 세부번호 방이 생겨요</div></div>
-        <div class="st6 a-up" style="--d:540"><div class="st6__dot">3</div><h4>세부번호마다 사진</h4><div class="sheet card">-1 ~ -N 방에 사진 폴더 넣기 · 기록부 PDF 는 쪽 차례대로</div></div>
-        <div class="st6 a-up" style="--d:660"><div class="st6__dot">4</div><h4>OCR + 승인정보</h4><div class="sheet card">넣자마자 이 PC 에서 읽고, 형식 · 승인일은 승인정보 엑셀로 제안</div></div>
-        <div class="st6 a-up" style="--d:780"><div class="st6__dot">5</div><h4>육안 검토 · 수정</h4><div class="sheet card">멈춘 칸만 사진 보고 넣기, 두 번호 확인 후 [이 장비 맞음]</div></div>
-        <div class="st6 a-up" style="--d:900"><div class="st6__dot">6</div><h4>출력</h4><div class="sheet card">결과 엑셀 · CSV + 세부번호별 사진 zip</div></div>
+        <div data-step="1" class="steps6__track"><i class="a-x" style="--d:900"></i></div>
+        <div data-step="1" class="st6 a-up" style="--d:300"><div class="st6__dot">1</div><h4>프로그램 실행</h4><div class="sheet card">시험 목록이 첫 화면</div></div>
+        <div data-step="1" class="st6 a-up" style="--d:420"><div class="st6__dot">2</div><h4>접수번호 + 수량</h4><div class="sheet card">대표 접수번호와 대수만 넣으면 세부번호 방이 생겨요</div></div>
+        <div data-step="2" class="st6 a-up" style="--d:540"><div class="st6__dot">3</div><h4>세부번호마다 사진</h4><div class="sheet card">-1 ~ -N 방에 사진 폴더 넣기 · 기록부 PDF 는 쪽 차례대로</div></div>
+        <div data-step="2" class="st6 a-up" style="--d:660"><div class="st6__dot">4</div><h4>OCR + 승인정보</h4><div class="sheet card">넣자마자 이 PC 에서 읽고, 형식 · 승인일은 승인정보 엑셀로 제안</div></div>
+        <div data-step="3" class="st6 a-up" style="--d:780"><div class="st6__dot">5</div><h4>육안 검토 · 수정</h4><div class="sheet card">멈춘 칸만 사진 보고 넣기, 두 번호 확인 후 [이 장비 맞음]</div></div>
+        <div data-step="3" class="st6 a-up" style="--d:900"><div class="st6__dot">6</div><h4>출력</h4><div class="sheet card">결과 엑셀 · CSV + 세부번호별 사진 zip</div></div>
       </div>
-      <div class="quote a-up" style="--d:1400; margin-top:56px; width:1100px">“군더더기 없이 이렇게 깔끔한 구성이 좋겠다” <small>연구원 B · 6단계 흐름 정리(12/15)</small></div>
+      <div data-step="4" class="quote a-up" style="--d:1400; margin-top:56px; width:1100px">“군더더기 없이 이렇게 깔끔한 구성이 좋겠다” <small>연구원 B · 6단계 흐름 정리(12/15)</small></div>
     </div>
   </section>
 
@@ -758,7 +770,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 1 · 2</div>
       <h2 class="a-up" style="--d:80">접수번호 하나 + 수량 = <em>세부번호 방 N개</em>, 기록부는 쪽 차례대로</h2>
       <div class="newtest">
-        <div class="sheet dlg a-up" style="--d:250">
+        <div data-step="1" class="sheet dlg a-up" style="--d:250">
           <h3>새 시험</h3>
           <div class="fld"><span class="label">종류</span><div class="seg"><span class="on">시료채취</span><span>먼지</span></div></div>
           <div class="fld"><span class="label">대표 접수번호</span><div class="inp inp--focus"><span class="a-type" style="--d:600">26-000000-01</span></div></div>
@@ -766,13 +778,13 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
           <div class="dlg__go"><span class="btn btn--ghost">취소</span><span class="btn">시작</span></div>
         </div>
         <div class="rooms">
-          <div class="rooms__head a-fade" style="--d:2800"><b>세부번호 방</b><span class="muted">기록부 PDF 5쪽 → 넣은 순서대로 한 쪽씩</span></div>
-          <div class="room a-pop" style="--d:2950"><span>26-000000-01-1</span><span class="room__pg a-left" style="--d:3700"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 1쪽</span><span class="chip">사진 전</span></div>
-          <div class="room a-pop" style="--d:3050"><span>26-000000-01-2</span><span class="room__pg a-left" style="--d:3850"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 2쪽</span><span class="chip">사진 전</span></div>
-          <div class="room a-pop" style="--d:3150"><span>26-000000-01-3</span><span class="room__pg a-left" style="--d:4000"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 3쪽</span><span class="chip">사진 전</span></div>
-          <div class="room a-pop" style="--d:3250"><span>26-000000-01-4</span><span class="room__pg a-left" style="--d:4150"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 4쪽</span><span class="chip">사진 전</span></div>
-          <div class="room a-pop" style="--d:3350"><span>26-000000-01-5</span><span class="room__pg a-left" style="--d:4300"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 5쪽</span><span class="chip">사진 전</span></div>
-          <div class="pdfpile a-up" style="--d:4600"><span class="chip chip--done">쪽 수와 수량이 다르면 남은 방 · 쪽을 알려요</span><span class="chip chip--accent">제조번호는 기록부 기준</span></div>
+          <div data-step="2" class="rooms__head a-fade" style="--d:2800"><b>세부번호 방</b><span class="muted">기록부 PDF 5쪽 → 넣은 순서대로 한 쪽씩</span></div>
+          <div data-step="2" class="room a-pop" style="--d:2950"><span>26-000000-01-1</span><span data-step="3" class="room__pg a-left" style="--d:3700"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 1쪽</span><span class="chip">사진 전</span></div>
+          <div data-step="2" class="room a-pop" style="--d:3050"><span>26-000000-01-2</span><span data-step="3" class="room__pg a-left" style="--d:3850"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 2쪽</span><span class="chip">사진 전</span></div>
+          <div data-step="2" class="room a-pop" style="--d:3150"><span>26-000000-01-3</span><span data-step="3" class="room__pg a-left" style="--d:4000"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 3쪽</span><span class="chip">사진 전</span></div>
+          <div data-step="2" class="room a-pop" style="--d:3250"><span>26-000000-01-4</span><span data-step="3" class="room__pg a-left" style="--d:4150"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 4쪽</span><span class="chip">사진 전</span></div>
+          <div data-step="2" class="room a-pop" style="--d:3350"><span>26-000000-01-5</span><span data-step="3" class="room__pg a-left" style="--d:4300"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 5쪽</span><span class="chip">사진 전</span></div>
+          <div data-step="3" class="pdfpile a-up" style="--d:4600"><span class="chip chip--done">쪽 수와 수량이 다르면 남은 방 · 쪽을 알려요</span><span class="chip chip--accent">제조번호는 기록부 기준</span></div>
         </div>
       </div>
       <div class="foot a-fade" style="--d:4800"><span>#8 대표 접수번호 + 수량 (PR #23) · #9 기록부 순서대로 · 기록부 제조번호 기준 (PR #24 · #30) · 6단계 화면 (PR #36)</span></div>
@@ -784,7 +796,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 3 · 5</div>
       <h2 class="a-up" style="--d:80">기록부는 <em>필요한 칸만</em>, 쓰지 않는 판독은 껐어요</h2>
       <div class="read">
-        <div class="cut">
+        <div data-step="1" class="cut">
           <div class="sheet cut__i a-left" style="--d:250"><b>QR 조회 (성적서 QR)</b><span>시료 · 먼지에서 끔 — 기능 깃발 qr 기본 꺼짐</span></div>
           <div class="sheet cut__i a-left" style="--d:400"><b>형식승인표 사진 판독</b><span>형식 · 승인일은 승인정보 엑셀에서 제안</span></div>
           <div class="sheet cut__i a-left" style="--d:550"><b>증명서(필증) 사진 판독</b><span>기본 끔 — 사진은 증빙으로만</span></div>
@@ -792,7 +804,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
           <div class="sheet cut__i a-left" style="--d:850"><b>성적서 검증 메뉴</b><span>유속계 프로그램으로 옮김</span></div>
         </div>
         <div>
-          <div class="sheet rec a-up" style="--d:400">
+          <div data-step="2" class="sheet rec a-up" style="--d:400">
             <div class="rec__title">정 도 검 사 기 록 부</div>
             <div class="rec__grid">
               <div>제조번호<i>SN-000000</i><span class="roi a-pop" style="--d:1300"></span></div>
@@ -810,7 +822,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
               <div class="rec__tr"><span>5</span><span>0000. 00. 00.</span><span>직전 정도검사</span><span class="roi a-pop" style="--d:2100"></span></div>
             </div>
           </div>
-          <div class="score">
+          <div data-step="3" class="score">
             <div class="sheet score__c a-up" style="--d:2400"><b class="st-done" data-count="56" data-delay="2500">0</b><span>맞음</span></div>
             <div class="sheet score__c a-up" style="--d:2500"><b style="color:var(--check)" data-count="7" data-delay="2600">0</b><span>보류(빈칸 · 사람 확인)</span></div>
             <div class="sheet score__c a-up" style="--d:2600"><b style="color:var(--retake)">0</b><span>틀림 — 기록부 9쪽 · 63칸</span></div>
@@ -826,7 +838,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 4 · 7</div>
       <h2 class="a-up" style="--d:80">사진은 <em>사람이 고른 세부번호에만</em>, 잘못 넣으면 지워요</h2>
       <div class="ba">
-        <div class="sheet ba__p a-up" style="--d:200">
+        <div data-step="1" class="sheet ba__p a-up" style="--d:200">
           <div class="ba__tag"><span class="chip chip--accent">넣기</span><b>세부번호를 고르고 사진 폴더를 넣어요</b></div>
           <svg class="map" viewBox="0 0 760 330">
             <g font-family="Pretendard" font-size="22" font-weight="600">
@@ -840,11 +852,11 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
           </svg>
           <p class="ba__note a-up" style="--d:1900"><span class="chip chip--done">원칙</span>&nbsp; 사진 ↔ 장비 <b>자동 짝짓기 없음</b> — 넣은 대로 가요</p>
         </div>
-        <div class="sheet ba__p a-up" style="--d:350">
+        <div data-step="2" class="sheet ba__p a-up" style="--d:350">
           <div class="ba__tag"><span class="chip chip--check">확인</span><b>겹치거나 잘못 넣은 사진</b></div>
           <div class="sheet dupe a-pop" style="--d:1300; margin-top:26px; width:100%"><b>이미 넣은 사진이에요</b><p>같은 사진 2장 · 세부접수번호 <strong class="tnum">-1</strong>에 있어요<br>출력한 시험의 사진도 다시 넣지 못하게 막아요</p></div>
-          <div class="sheet dupe a-pop" style="--d:1900; width:100%; border-left-color: var(--retake)"><b>세부번호 -3 을 지울까요?</b><p>사진 · 기록부 쪽이 함께 지워져요 · 뒤 순번만 당기고<br>세부 접수번호는 그대로예요(접수에 등록된 번호)</p></div>
-          <p class="ba__note a-up" style="--d:2400"><span class="chip chip--done">지우기</span>&nbsp; 사진 · 기록부 스캔 · 세부번호 · 출력한 시험까지</p>
+          <div data-step="3" class="sheet dupe a-pop" style="--d:1900; width:100%; border-left-color: var(--retake)"><b>세부번호 -3 을 지울까요?</b><p>사진 · 기록부 쪽이 함께 지워져요 · 뒤 순번만 당기고<br>세부 접수번호는 그대로예요(접수에 등록된 번호)</p></div>
+          <p data-step="3" class="ba__note a-up" style="--d:2400"><span class="chip chip--done">지우기</span>&nbsp; 사진 · 기록부 스캔 · 세부번호 · 출력한 시험까지</p>
         </div>
       </div>
       <div class="foot a-fade" style="--d:2600"><span>#10 고른 방에만 (PR #25) · #11 지우기 API (PR #26) · 중복 사진 창 (PR #36) · 지우기 번호 규칙 12/14 결정 (PR #30)</span></div>
@@ -855,7 +867,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
     <div class="body">
       <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 6</div>
       <h2 class="a-up" style="--d:80">완전 자동화하지 않는다 — <em>틀린 값보다 빈칸</em></h2>
-      <div class="rule a-up" style="--d:250">
+      <div data-step="1" class="rule a-up" style="--d:250">
         <div class="xl">
           <div class="xl__h">제조번호</div><div class="xl__h">형식승인번호</div><div class="xl__h">직전 검사일</div><div class="xl__h">허용정밀오차 1</div><div class="xl__h">허용정밀오차 3</div><div class="xl__h">유량변동률 2</div>
           <div class="xl__v fl" style="--f:600"><span class="lay"><span class="a-fade" style="--d:600">SN-000000</span></span></div>
@@ -867,7 +879,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
         </div>
         <div class="okbar"><span class="btn a-pop" style="--d:3100">이 장비 맞음</span><span class="chip chip--done a-pop" style="--d:3300">두 번호 확인 2/2 · 다음 세부번호로</span><span class="muted a-fade" style="--d:3300; font-size:22px">빈칸에서 Enter → 다음 빈칸</span></div>
       </div>
-      <div class="legend">
+      <div data-step="2" class="legend">
         <div class="sheet lg a-up" style="--d:1500"><div class="lg__cell st-need"></div><div><b>넣을 칸</b><span>못 읽었거나 확신이 없으면 비우고 주황 밑줄</span></div></div>
         <div class="sheet lg a-up" style="--d:1600"><div class="lg__cell st-check">값</div><div><b>맞춰 볼 칸</b><span>읽었지만 사진과 한 번 더 대조</span></div></div>
         <div class="sheet lg a-up" style="--d:1700"><div class="lg__cell">✎</div><div><b>사람이 고친 칸</b><span>다시 읽어도 사람 값이 이겨요</span></div></div>
@@ -881,7 +893,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
     <div class="body">
       <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 8 · 9</div>
       <h2 class="a-up" style="--d:80">허용 오차 · 적부는 <em>엑셀 수식으로</em>, 사진은 세부번호별 압축</h2>
-      <div class="sheet xlwin a-up" style="--d:250">
+      <div data-step="1" class="sheet xlwin a-up" style="--d:250">
         <div class="xlwin__bar"><div class="xlwin__ref">N2</div><div class="xlwin__fx">fx</div><div class="xlwin__f"><span class="a-fade" style="--d:600">=ROUND(ABS(16.67-M2)/16.67*100, 1)</span></div></div>
         <div class="xl">
           <div class="xl__col">A</div><div class="xl__col">L</div><div class="xl__col">M</div><div class="xl__col">N</div><div class="xl__col">O</div><div class="xl__col">P</div><div class="xl__col">Q</div>
@@ -895,7 +907,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
           <div class="xl__v fl fl--bad" style="--f:2950"><span class="lay"><span class="a-outfade st-done" style="--d:2950">적 합</span><span class="a-pop" style="--d:3000; color:var(--retake)">부적합</span></span></div>
         </div>
       </div>
-      <div class="calc__notes">
+      <div data-step="2" class="calc__notes">
         <div class="sheet cn a-up" style="--d:900"><b>연구원님 시트 수식 그대로</b><p>시료 7칸(측정범위 · 최소측정값 · 정밀오차 · 변동률 · 최종) · 먼지 6칸(스팬 · 반복성 · 직선성 · 유량 정확성 · 공시험)</p></div>
         <div class="sheet cn a-up" style="--d:1050"><span class="big" data-count="1703" data-delay="1300">0</span><p>실제 Excel 계산과 엔진 계산이 <b>모두 같았던 줄</b> (시료 503 · 먼지 1,200, 경계값 포함)</p></div>
         <div class="sheet cn a-up" style="--d:1200"><b>출력 = 엑셀 + 사진 묶음</b><p>결과 엑셀 · CSV · 근거 파일 + <b>사진\세부번호.zip</b> (300KB · 500KB · 원본 중 선택, EXIF 유지)</p></div>
@@ -910,15 +922,15 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <h2 class="a-up" style="--d:80">요구사항 9개 → <em>9개 모두 반영</em> <span class="chip chip--check" style="vertical-align:middle; margin-left:12px">PR 리뷰 · 병합 대기(12/16)</span></h2>
       <div class="trace">
 <div class="th"></div><div class="th">#</div><div class="th">요구사항</div><div class="th">이렇게 반영했어요</div><div class="th">이슈 · PR</div>
-<div class="ck"><svg class="a-pop" style="--d:300"><use href="#i-check"/><path class="a-draw" style="--d:400;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>1</span></div><div class="req a-left" style="--d:300">접수번호 + 수량</div><div class="done a-left" style="--d:350">세부번호 방 N개 한 번에, 수량 바꾸기</div><div class="ref a-fade" style="--d:400">#8 · PR #23 · #36</div>
-<div class="ck"><svg class="a-pop" style="--d:390"><use href="#i-check"/><path class="a-draw" style="--d:490;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>2</span></div><div class="req a-left" style="--d:390">기록부가 기준</div><div class="done a-left" style="--d:440">제조번호: 고친 값 → 기록부 → 친 번호</div><div class="ref a-fade" style="--d:490">#9 · PR #24 · #30</div>
-<div class="ck"><svg class="a-pop" style="--d:480"><use href="#i-check"/><path class="a-draw" style="--d:580;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>3</span></div><div class="req a-left" style="--d:480">기록부는 필요한 칸만</div><div class="done a-left" style="--d:530">기본 정보 + 최초 · 직전 검사일</div><div class="ref a-fade" style="--d:580">#4 · PR #33</div>
-<div class="ck"><svg class="a-pop" style="--d:570"><use href="#i-check"/><path class="a-draw" style="--d:670;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>4</span></div><div class="req a-left" style="--d:570">사진은 사람이 세부번호마다</div><div class="done a-left" style="--d:620">고른 세부번호에만, 중복 사진 알림</div><div class="ref a-fade" style="--d:670">#10 · PR #25 · #36</div>
-<div class="ck"><svg class="a-pop" style="--d:660"><use href="#i-check"/><path class="a-draw" style="--d:760;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>5</span></div><div class="req a-left" style="--d:660">QR · 증명서 판독 빼기</div><div class="done a-left" style="--d:710">기능 깃발로 끔, 칸은 기록부 · 승인 DB</div><div class="ref a-fade" style="--d:760">#12 · PR #28 · #36</div>
-<div class="ck"><svg class="a-pop" style="--d:750"><use href="#i-check"/><path class="a-draw" style="--d:850;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>6</span></div><div class="req a-left" style="--d:750">완전 자동화하지 않기</div><div class="done a-left" style="--d:800">불확실하면 빈칸 보류 · 자동 오답 0</div><div class="ref a-fade" style="--d:850">PR #33 · #35</div>
-<div class="ck"><svg class="a-pop" style="--d:840"><use href="#i-check"/><path class="a-draw" style="--d:940;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>7</span></div><div class="req a-left" style="--d:840">잘못 넣은 것 지우기</div><div class="done a-left" style="--d:890">사진 · 기록부 스캔 · 세부번호</div><div class="ref a-fade" style="--d:940">#11 · PR #26</div>
-<div class="ck"><svg class="a-pop" style="--d:930"><use href="#i-check"/><path class="a-draw" style="--d:1030;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>8</span></div><div class="req a-left" style="--d:930">허용 오차 · 적부</div><div class="done a-left" style="--d:980">시료 · 먼지 모두 엑셀 수식으로</div><div class="ref a-fade" style="--d:1030">#13 · PR #29 · #36</div>
-<div class="ck"><svg class="a-pop" style="--d:1020"><use href="#i-check"/><path class="a-draw" style="--d:1120;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>9</span></div><div class="req a-left" style="--d:1020">세부번호별 사진 압축</div><div class="done a-left" style="--d:1070">300KB · 500KB · 원본 중 선택</div><div class="ref a-fade" style="--d:1120">PR #36</div>
+<div data-step="1" class="ck"><svg class="a-pop" style="--d:300"><use href="#i-check"/><path class="a-draw" style="--d:400;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="1" class="who"><span>1</span></div><div data-step="1" class="req a-left" style="--d:300">접수번호 + 수량</div><div data-step="1" class="done a-left" style="--d:350">세부번호 방 N개 한 번에, 수량 바꾸기</div><div data-step="1" class="ref a-fade" style="--d:400">#8 · PR #23 · #36</div>
+<div data-step="1" class="ck"><svg class="a-pop" style="--d:390"><use href="#i-check"/><path class="a-draw" style="--d:490;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="1" class="who"><span>2</span></div><div data-step="1" class="req a-left" style="--d:390">기록부가 기준</div><div data-step="1" class="done a-left" style="--d:440">제조번호: 고친 값 → 기록부 → 친 번호</div><div data-step="1" class="ref a-fade" style="--d:490">#9 · PR #24 · #30</div>
+<div data-step="1" class="ck"><svg class="a-pop" style="--d:480"><use href="#i-check"/><path class="a-draw" style="--d:580;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="1" class="who"><span>3</span></div><div data-step="1" class="req a-left" style="--d:480">기록부는 필요한 칸만</div><div data-step="1" class="done a-left" style="--d:530">기본 정보 + 최초 · 직전 검사일</div><div data-step="1" class="ref a-fade" style="--d:580">#4 · PR #33</div>
+<div data-step="2" class="ck"><svg class="a-pop" style="--d:570"><use href="#i-check"/><path class="a-draw" style="--d:670;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="2" class="who"><span>4</span></div><div data-step="2" class="req a-left" style="--d:570">사진은 사람이 세부번호마다</div><div data-step="2" class="done a-left" style="--d:620">고른 세부번호에만, 중복 사진 알림</div><div data-step="2" class="ref a-fade" style="--d:670">#10 · PR #25 · #36</div>
+<div data-step="2" class="ck"><svg class="a-pop" style="--d:660"><use href="#i-check"/><path class="a-draw" style="--d:760;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="2" class="who"><span>5</span></div><div data-step="2" class="req a-left" style="--d:660">QR · 증명서 판독 빼기</div><div data-step="2" class="done a-left" style="--d:710">기능 깃발로 끔, 칸은 기록부 · 승인 DB</div><div data-step="2" class="ref a-fade" style="--d:760">#12 · PR #28 · #36</div>
+<div data-step="2" class="ck"><svg class="a-pop" style="--d:750"><use href="#i-check"/><path class="a-draw" style="--d:850;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="2" class="who"><span>6</span></div><div data-step="2" class="req a-left" style="--d:750">완전 자동화하지 않기</div><div data-step="2" class="done a-left" style="--d:800">불확실하면 빈칸 보류 · 자동 오답 0</div><div data-step="2" class="ref a-fade" style="--d:850">PR #33 · #35</div>
+<div data-step="3" class="ck"><svg class="a-pop" style="--d:840"><use href="#i-check"/><path class="a-draw" style="--d:940;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="3" class="who"><span>7</span></div><div data-step="3" class="req a-left" style="--d:840">잘못 넣은 것 지우기</div><div data-step="3" class="done a-left" style="--d:890">사진 · 기록부 스캔 · 세부번호</div><div data-step="3" class="ref a-fade" style="--d:940">#11 · PR #26</div>
+<div data-step="3" class="ck"><svg class="a-pop" style="--d:930"><use href="#i-check"/><path class="a-draw" style="--d:1030;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="3" class="who"><span>8</span></div><div data-step="3" class="req a-left" style="--d:930">허용 오차 · 적부</div><div data-step="3" class="done a-left" style="--d:980">시료 · 먼지 모두 엑셀 수식으로</div><div data-step="3" class="ref a-fade" style="--d:1030">#13 · PR #29 · #36</div>
+<div data-step="3" class="ck"><svg class="a-pop" style="--d:1020"><use href="#i-check"/><path class="a-draw" style="--d:1120;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="3" class="who"><span>9</span></div><div data-step="3" class="req a-left" style="--d:1020">세부번호별 사진 압축</div><div data-step="3" class="done a-left" style="--d:1070">300KB · 500KB · 원본 중 선택</div><div data-step="3" class="ref a-fade" style="--d:1120">PR #36</div>
 </div>
     </div>
   </section>
@@ -938,15 +950,15 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 2 · 요구사항</div>
       <h2 class="a-up" style="--d:80">연구원 A님이 말씀하신 <em>아홉 가지</em></h2>
       <div class="reqs reqs--a">
-<div class="sheet rq a-up" style="--d:250"><div class="rq__n">1</div><div><b>노트북 한 대 · 프로그램 하나</b><span>라즈베리파이 접수대 · 여러 모듈 대신</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:340"><div class="rq__n">2</div><div><b>웹캠으로 프로그램 안에서 촬영</b><span>휴대폰으로 찍어 옮기지 않기</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:430"><div class="rq__n">3</div><div><b>현장 점검표 사진 6칸</b><span>유속계 · 형식승인표 · 증명서 · 채취부 1 · 2 · S/W 버전</span><small>12/8 요청서</small></div></div>
-<div class="sheet rq a-up" style="--d:520"><div class="rq__n">4</div><div><b>접수번호로 시험 열기</b><span>접수번호가 풍동 RAWDATA 와 잇는 고리</span><small>12/8 요청서</small></div></div>
-<div class="sheet rq a-up" style="--d:610"><div class="rq__n">5</div><div><b>풍동 CSV 를 엑셀 수식 그대로 판정</b><span>반복성 · 직선성 · 설치방향 민감도</span><small>12/8 요청서</small></div></div>
-<div class="sheet rq a-up" style="--d:700"><div class="rq__n">6</div><div><b>성적서 검증은 유속계 쪽으로</b><span>시료 · 먼지 프로그램에서 옮김</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:790"><div class="rq__n">7</div><div><b>서류 4개 자동 생성</b><span>성적서 · 시험일지 · rawdata.zip · Claydox 한 줄</span><small>12/8 · 12/11</small></div></div>
-<div class="sheet rq a-up" style="--d:880"><div class="rq__n">8</div><div><b>내부 엑셀 2개로 기기 준비</b><span>2024 ~ 2026 세 해를 처음 한 번</span><small>12/11 미팅</small></div></div>
-<div class="sheet rq a-up" style="--d:970"><div class="rq__n">9</div><div><b>발행 후 잠금 · 2차 판</b><span>고칠 때는 사유를 적고 다시</span><small>12/8 요청서</small></div></div>
+<div data-step="1" class="sheet rq a-up" style="--d:250"><div class="rq__n">1</div><div><b>노트북 한 대 · 프로그램 하나</b><span>라즈베리파이 접수대 · 여러 모듈 대신</span><small>12/11 미팅</small></div></div>
+<div data-step="1" class="sheet rq a-up" style="--d:340"><div class="rq__n">2</div><div><b>웹캠으로 프로그램 안에서 촬영</b><span>휴대폰으로 찍어 옮기지 않기</span><small>12/11 미팅</small></div></div>
+<div data-step="1" class="sheet rq a-up" style="--d:430"><div class="rq__n">3</div><div><b>현장 점검표 사진 6칸</b><span>유속계 · 형식승인표 · 증명서 · 채취부 1 · 2 · S/W 버전</span><small>12/8 요청서</small></div></div>
+<div data-step="2" class="sheet rq a-up" style="--d:520"><div class="rq__n">4</div><div><b>접수번호로 시험 열기</b><span>접수번호가 풍동 RAWDATA 와 잇는 고리</span><small>12/8 요청서</small></div></div>
+<div data-step="2" class="sheet rq a-up" style="--d:610"><div class="rq__n">5</div><div><b>풍동 CSV 를 엑셀 수식 그대로 판정</b><span>반복성 · 직선성 · 설치방향 민감도</span><small>12/8 요청서</small></div></div>
+<div data-step="2" class="sheet rq a-up" style="--d:700"><div class="rq__n">6</div><div><b>성적서 검증은 유속계 쪽으로</b><span>시료 · 먼지 프로그램에서 옮김</span><small>12/11 미팅</small></div></div>
+<div data-step="3" class="sheet rq a-up" style="--d:790"><div class="rq__n">7</div><div><b>서류 4개 자동 생성</b><span>성적서 · 시험일지 · rawdata.zip · Claydox 한 줄</span><small>12/8 · 12/11</small></div></div>
+<div data-step="3" class="sheet rq a-up" style="--d:880"><div class="rq__n">8</div><div><b>내부 엑셀 2개로 기기 준비</b><span>2024 ~ 2026 세 해를 처음 한 번</span><small>12/11 미팅</small></div></div>
+<div data-step="3" class="sheet rq a-up" style="--d:970"><div class="rq__n">9</div><div><b>발행 후 잠금 · 2차 판</b><span>고칠 때는 사유를 적고 다시</span><small>12/8 요청서</small></div></div>
 </div>
     </div>
   </section>
@@ -956,16 +968,16 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 2 · 흐름</div>
       <h2 class="a-up" style="--d:80">요청서의 단계를 <em>화면 왼쪽 단계 레일 그대로</em></h2>
       <div class="st7">
-        <div class="st7__track"><i class="a-x" style="--d:900"></i></div>
-        <div class="s7 a-up" style="--d:300"><div class="s7__dot">1</div><h4>기기 준비</h4><div class="sheet">내부 엑셀 2개로 고객 · 기기 목록 만들기</div><span class="chip chip--check">다음 판</span></div>
-        <div class="s7 a-up" style="--d:400"><div class="s7__dot">2</div><h4>기기 찾기</h4><div class="sheet">기기번호로 회사 · 지난 검사 찾기</div><span class="chip chip--check">다음 판</span></div>
-        <div class="s7 is-done a-up" style="--d:500"><div class="s7__dot">3</div><h4>시험 열기</h4><div class="sheet">접수번호 + 회사명 → 시험 폴더 · 같은 번호면 이어서</div><span class="chip chip--done">동작</span></div>
-        <div class="s7 is-done a-up" style="--d:600"><div class="s7__dot">4</div><h4>확인 · 사진</h4><div class="sheet">웹캠 · 두 번째 모니터 촬영 창 · 리모컨 ▶/◀ · 점검표 6칸 + 추가</div><span class="chip chip--done">동작</span></div>
-        <div class="s7 is-done a-up" style="--d:700"><div class="s7__dot">5</div><h4>풍동 결과</h4><div class="sheet">CSV 6개 → 반복성 · 직선성 · 민감도 계산 · 판정</div><span class="chip chip--done">동작</span></div>
-        <div class="s7 a-up" style="--d:800"><div class="s7__dot">6</div><h4>서류 만들기</h4><div class="sheet">성적서 · 시험일지 · rawdata.zip · Claydox 한 줄</div><span class="chip chip--check">양식 받은 뒤</span></div>
-        <div class="s7 a-up" style="--d:900"><div class="s7__dot">7</div><h4>발행</h4><div class="sheet">확인 후 잠금 · 사유 적고 2차 판</div><span class="chip chip--check">서류 뒤</span></div>
+        <div data-step="1" class="st7__track"><i class="a-x" style="--d:900"></i></div>
+        <div data-step="1" class="s7 a-up" style="--d:300"><div class="s7__dot">1</div><h4>기기 준비</h4><div class="sheet">내부 엑셀 2개로 고객 · 기기 목록 만들기</div><span class="chip chip--check">다음 판</span></div>
+        <div data-step="1" class="s7 a-up" style="--d:400"><div class="s7__dot">2</div><h4>기기 찾기</h4><div class="sheet">기기번호로 회사 · 지난 검사 찾기</div><span class="chip chip--check">다음 판</span></div>
+        <div data-step="2" class="s7 is-done a-up" style="--d:500"><div class="s7__dot">3</div><h4>시험 열기</h4><div class="sheet">접수번호 + 회사명 → 시험 폴더 · 같은 번호면 이어서</div><span class="chip chip--done">동작</span></div>
+        <div data-step="2" class="s7 is-done a-up" style="--d:600"><div class="s7__dot">4</div><h4>확인 · 사진</h4><div class="sheet">웹캠 · 두 번째 모니터 촬영 창 · 리모컨 ▶/◀ · 점검표 6칸 + 추가</div><span class="chip chip--done">동작</span></div>
+        <div data-step="2" class="s7 is-done a-up" style="--d:700"><div class="s7__dot">5</div><h4>풍동 결과</h4><div class="sheet">CSV 6개 → 반복성 · 직선성 · 민감도 계산 · 판정</div><span class="chip chip--done">동작</span></div>
+        <div data-step="3" class="s7 a-up" style="--d:800"><div class="s7__dot">6</div><h4>서류 만들기</h4><div class="sheet">성적서 · 시험일지 · rawdata.zip · Claydox 한 줄</div><span class="chip chip--check">양식 받은 뒤</span></div>
+        <div data-step="3" class="s7 a-up" style="--d:900"><div class="s7__dot">7</div><h4>발행</h4><div class="sheet">확인 후 잠금 · 사유 적고 2차 판</div><span class="chip chip--check">서류 뒤</span></div>
       </div>
-      <div class="quote a-up" style="--d:1500; margin-top:44px; width:1200px">요청서 6단계: 기기 준비 → 기기 찾기 → 시험 열기 → 확인 · 사진 → 서류 만들기 → 발행 · 잠금 <small>연구원 A · '유속계 자동화 프로그램 요청서'(12/8 메일) — 풍동 결과는 시험 열기의 계산 · 판정을 따로 한 단계로</small></div>
+      <div data-step="4" class="quote a-up" style="--d:1500; margin-top:44px; width:1200px">요청서 6단계: 기기 준비 → 기기 찾기 → 시험 열기 → 확인 · 사진 → 서류 만들기 → 발행 · 잠금 <small>연구원 A · '유속계 자동화 프로그램 요청서'(12/8 메일) — 풍동 결과는 시험 열기의 계산 · 판정을 따로 한 단계로</small></div>
     </div>
   </section>
 
@@ -984,7 +996,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 2 · 반영 · 요구사항 1 · 2 · 3 · 4</div>
       <h2 class="a-up" style="--d:80">노트북 한 대 · 웹캠 · 리모컨 — <em>시험실 안에서 바로 찍어요</em></h2>
       <div class="flow" style="margin-top:44px">
-        <div class="rig">
+        <div data-step="1" class="rig">
           <div class="lap a-up" style="--d:300"><div class="lap__scr"><div class="h"></div><div class="r"></div><div class="r"></div><div class="r" style="width:70%"></div><div class="r"></div></div><div class="lap__base"></div></div>
           <div class="mon a-up" style="--d:400">
             <div class="mon__scr">
@@ -1000,9 +1012,9 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
           <div class="cam a-pop" style="--d:600; color:var(--ink-11)"><svg width="90" height="90"><use href="#i-cam"/></svg></div>
         </div>
         <div class="flow__pts">
-          <div class="sheet fp a-right" style="--d:700"><div class="fp__n"><svg><use href="#i-open"/></svg></div><div><b>접수번호로 시험 열기</b><span>같은 번호면 그 시험을 다시 열어요 · 시험 폴더 자동</span></div></div>
-          <div class="sheet fp a-right" style="--d:850"><div class="fp__n"><svg><use href="#i-cam"/></svg></div><div><b>▶ 찍고 다음 칸 · ◀ 다시 찍기</b><span>점검표 6칸 + 추가 사진 · 앞 사진은 지우지 않고 보관</span></div></div>
-          <div class="sheet fp a-right" style="--d:1000"><div class="fp__n"><svg><use href="#i-sheet"/></svg></div><div><b>사진은 시험 폴더에 바로</b><span>사진\01_유속계.jpg … 추가_01.jpg — 휴대폰 옮기기 없음</span></div></div>
+          <div data-step="2" class="sheet fp a-right" style="--d:700"><div class="fp__n"><svg><use href="#i-open"/></svg></div><div><b>접수번호로 시험 열기</b><span>같은 번호면 그 시험을 다시 열어요 · 시험 폴더 자동</span></div></div>
+          <div data-step="3" class="sheet fp a-right" style="--d:850"><div class="fp__n"><svg><use href="#i-cam"/></svg></div><div><b>▶ 찍고 다음 칸 · ◀ 다시 찍기</b><span>점검표 6칸 + 추가 사진 · 앞 사진은 지우지 않고 보관</span></div></div>
+          <div data-step="4" class="sheet fp a-right" style="--d:1000"><div class="fp__n"><svg><use href="#i-sheet"/></svg></div><div><b>사진은 시험 폴더에 바로</b><span>사진\01_유속계.jpg … 추가_01.jpg — 휴대폰 옮기기 없음</span></div></div>
         </div>
       </div>
       <div class="foot a-fade" style="--d:1200"><span>PR #31 웹캠 촬영 (PM) · 실제 PC(모니터 2대 · USB 웹캠)에서 1920×1080 30fps 확인</span></div>
@@ -1014,17 +1026,17 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <div class="eyebrow a-up">PART 2 · 반영 · 요구사항 5</div>
       <h2 class="a-up" style="--d:80">풍동 CSV 6개 → <em>계산용 엑셀 수식 그대로</em> 판정</h2>
       <div class="gauges">
-        <div class="sheet gg a-up" style="--d:250"><div><b>반복성</b><span class="s">측정 유속 5점 표본표준편차 ÷ 최대 유속 × 100 · ZERO · SPAN 중 큰 값</span></div>
+        <div data-step="1" class="sheet gg a-up" style="--d:250"><div><b>반복성</b><span class="s">측정 유속 5점 표본표준편차 ÷ 최대 유속 × 100 · ZERO · SPAN 중 큰 값</span></div>
           <div class="gg__bar"><i class="gg__fill a-x" style="--d:700; width:13.3%"></i><span class="gg__lim" style="left:66.6%"><i>기준 2.0 %</i></span></div>
           <div class="gg__v"><span data-count="0.4" data-dec="1" data-delay="700">0</span><small>%</small><em>적합</em></div></div>
-        <div class="sheet gg a-up" style="--d:400"><div><b>직선성</b><span class="s">|기준 − 측정| ÷ 기준 × 100 최댓값 · 30 % · 70 % 지점 중 큰 값</span></div>
+        <div data-step="2" class="sheet gg a-up" style="--d:400"><div><b>직선성</b><span class="s">|기준 − 측정| ÷ 기준 × 100 최댓값 · 30 % · 70 % 지점 중 큰 값</span></div>
           <div class="gg__bar"><i class="gg__fill a-x" style="--d:900; width:26.7%"></i><span class="gg__lim" style="left:66.6%"><i>기준 5.0 %</i></span></div>
           <div class="gg__v"><span data-count="2.0" data-dec="1" data-delay="900">0</span><small>%</small><em>적합</em></div></div>
-        <div class="sheet gg a-up" style="--d:550"><div><b>설치방향 민감도</b><span class="s">각도 · 지점마다 3점 오차 평균의 절댓값 · 10곳 중 큰 값</span></div>
+        <div data-step="3" class="sheet gg a-up" style="--d:550"><div><b>설치방향 민감도</b><span class="s">각도 · 지점마다 3점 오차 평균의 절댓값 · 10곳 중 큰 값</span></div>
           <div class="gg__bar"><i class="gg__fill a-x" style="--d:1100; width:16.7%"></i><span class="gg__lim" style="left:66.6%"><i>기준 4.0 %</i></span></div>
           <div class="gg__v"><span data-count="1.0" data-dec="1" data-delay="1100">0</span><small>%</small><em>적합</em></div></div>
       </div>
-      <div class="calc__notes" style="margin-top:30px">
+      <div data-step="4" class="calc__notes" style="margin-top:30px">
         <div class="sheet cn a-up" style="--d:1300"><b>파일 이름은 보지 않아요</b><p>CSV 내용으로 반복성 · 직선성 · 민감도, 요약 · 원자료를 스스로 가려요</p></div>
         <div class="sheet cn a-up" style="--d:1400"><b>다른 기기가 섞이면 막아요</b><p>CSV 1행 의뢰 기관(접수번호 + 회사명)이 다르면 계산하지 않고 알려요</p></div>
         <div class="sheet cn a-up" style="--d:1500"><b>판정은 반올림 전 값</b><p>표시는 소수 첫째 자리 · 실견본 CSV 로 계산식 엑셀과 같은 값을 확인</p></div>
@@ -1037,10 +1049,10 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
     <div class="body">
       <div class="eyebrow a-up">PART 2 · 반영 · 요구사항 1 · 6</div>
       <h2 class="a-up" style="--d:80">연구원 A님 전용 — <em>정도현장 유속계</em> 설치 파일</h2>
-      <div class="inst">
+      <div data-step="1" class="inst">
         <div class="sheet pkg" style="left:500px; width:720px; animation:none"><div class="pkg__i" style="background:var(--ktl-7)"><svg><use href="#i-box"/></svg></div><div><b>정도현장 유속계</b><span>연구원 A · 따로 설치 · 따로 자료 폴더 · 시료 · 먼지와 나란히 설치돼도 섞이지 않아요</span></div></div>
       </div>
-      <div class="sheet itbl a-up" style="--d:600; padding: 8px 0; grid-template-columns: 300px 1fr;">
+      <div data-step="2" class="sheet itbl a-up" style="--d:600; padding: 8px 0; grid-template-columns: 300px 1fr;">
         <div class="hd"></div><div class="hd">유속계 프로그램</div>
         <div class="k">메뉴</div><div>유속계 · 성적서 검증 · 설정 (처음 켜면 유속계)</div>
         <div class="k">성적서 검증</div><div>시료 · 먼지 프로그램에서 옮겨 왔어요 — 연구원 B “저희 쪽 분야는 안 써가지고”</div>
@@ -1057,15 +1069,15 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
       <h2 class="a-up" style="--d:80">요구사항 9개 중 <em>6개 반영</em>, 3개는 다음 판 <span class="chip chip--check" style="vertical-align:middle; margin-left:12px">PR 리뷰 · 병합 대기(12/16)</span></h2>
       <div class="trace">
 <div class="th"></div><div class="th">#</div><div class="th">요구사항</div><div class="th">이렇게 반영했어요</div><div class="th">이슈 · PR</div>
-<div class="ck"><svg class="a-pop" style="--d:300"><use href="#i-check"/><path class="a-draw" style="--d:400;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>1</span></div><div class="req a-left" style="--d:300">노트북 한 대 · 프로그램 하나</div><div class="done a-left" style="--d:350">유속계 전용 설치 파일</div><div class="ref a-fade" style="--d:400">#14 · PR #32</div>
-<div class="ck"><svg class="a-pop" style="--d:390"><use href="#i-check"/><path class="a-draw" style="--d:490;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>2</span></div><div class="req a-left" style="--d:390">웹캠으로 프로그램 안에서 촬영</div><div class="done a-left" style="--d:440">촬영 창 · 리모컨 ▶/◀ · 모니터 2대</div><div class="ref a-fade" style="--d:490">PR #31</div>
-<div class="ck"><svg class="a-pop" style="--d:480"><use href="#i-check"/><path class="a-draw" style="--d:580;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>3</span></div><div class="req a-left" style="--d:480">현장 점검표 사진 6칸</div><div class="done a-left" style="--d:530">6칸 + 추가 사진 · 다시 찍기 · 되돌리기</div><div class="ref a-fade" style="--d:580">PR #31</div>
-<div class="ck"><svg class="a-pop" style="--d:570"><use href="#i-check"/><path class="a-draw" style="--d:670;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>4</span></div><div class="req a-left" style="--d:570">접수번호로 시험 열기</div><div class="done a-left" style="--d:620">시험 폴더 · 같은 번호면 이어서</div><div class="ref a-fade" style="--d:670">PR #31</div>
-<div class="ck"><svg class="a-pop" style="--d:660"><use href="#i-check"/><path class="a-draw" style="--d:760;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>5</span></div><div class="req a-left" style="--d:660">풍동 CSV 를 엑셀 수식 그대로</div><div class="done a-left" style="--d:710">반복성 · 직선성 · 민감도 판정</div><div class="ref a-fade" style="--d:760">PR #20</div>
-<div class="ck"><svg class="a-pop" style="--d:750"><use href="#i-check"/><path class="a-draw" style="--d:850;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>6</span></div><div class="req a-left" style="--d:750">성적서 검증은 유속계로</div><div class="done a-left" style="--d:800">시료 · 먼지 메뉴에서 빼고 유속계에</div><div class="ref a-fade" style="--d:850">PR #32</div>
-<div class="ck"><svg class="a-pop" style="--d:840" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div class="who"><span>7</span></div><div class="req a-left" style="--d:840">서류 4개 자동 생성</div><div class="done a-left later" style="--d:890">성적서 · 시험일지 양식을 받은 뒤</div><div class="ref a-fade" style="--d:940">다음 판</div>
-<div class="ck"><svg class="a-pop" style="--d:930" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div class="who"><span>8</span></div><div class="req a-left" style="--d:930">내부 엑셀 2개로 기기 준비</div><div class="done a-left later" style="--d:980">머리글 구조 파악 · 가져오기는 다음 판</div><div class="ref a-fade" style="--d:1030">다음 판</div>
-<div class="ck"><svg class="a-pop" style="--d:1020" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div class="who"><span>9</span></div><div class="req a-left" style="--d:1020">발행 후 잠금 · 2차 판</div><div class="done a-left later" style="--d:1070">서류 만들기 다음 단계</div><div class="ref a-fade" style="--d:1120">다음 판</div>
+<div data-step="1" class="ck"><svg class="a-pop" style="--d:300"><use href="#i-check"/><path class="a-draw" style="--d:400;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="1" class="who"><span>1</span></div><div data-step="1" class="req a-left" style="--d:300">노트북 한 대 · 프로그램 하나</div><div data-step="1" class="done a-left" style="--d:350">유속계 전용 설치 파일</div><div data-step="1" class="ref a-fade" style="--d:400">#14 · PR #32</div>
+<div data-step="1" class="ck"><svg class="a-pop" style="--d:390"><use href="#i-check"/><path class="a-draw" style="--d:490;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="1" class="who"><span>2</span></div><div data-step="1" class="req a-left" style="--d:390">웹캠으로 프로그램 안에서 촬영</div><div data-step="1" class="done a-left" style="--d:440">촬영 창 · 리모컨 ▶/◀ · 모니터 2대</div><div data-step="1" class="ref a-fade" style="--d:490">PR #31</div>
+<div data-step="1" class="ck"><svg class="a-pop" style="--d:480"><use href="#i-check"/><path class="a-draw" style="--d:580;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="1" class="who"><span>3</span></div><div data-step="1" class="req a-left" style="--d:480">현장 점검표 사진 6칸</div><div data-step="1" class="done a-left" style="--d:530">6칸 + 추가 사진 · 다시 찍기 · 되돌리기</div><div data-step="1" class="ref a-fade" style="--d:580">PR #31</div>
+<div data-step="2" class="ck"><svg class="a-pop" style="--d:570"><use href="#i-check"/><path class="a-draw" style="--d:670;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="2" class="who"><span>4</span></div><div data-step="2" class="req a-left" style="--d:570">접수번호로 시험 열기</div><div data-step="2" class="done a-left" style="--d:620">시험 폴더 · 같은 번호면 이어서</div><div data-step="2" class="ref a-fade" style="--d:670">PR #31</div>
+<div data-step="2" class="ck"><svg class="a-pop" style="--d:660"><use href="#i-check"/><path class="a-draw" style="--d:760;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="2" class="who"><span>5</span></div><div data-step="2" class="req a-left" style="--d:660">풍동 CSV 를 엑셀 수식 그대로</div><div data-step="2" class="done a-left" style="--d:710">반복성 · 직선성 · 민감도 판정</div><div data-step="2" class="ref a-fade" style="--d:760">PR #20</div>
+<div data-step="2" class="ck"><svg class="a-pop" style="--d:750"><use href="#i-check"/><path class="a-draw" style="--d:850;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-step="2" class="who"><span>6</span></div><div data-step="2" class="req a-left" style="--d:750">성적서 검증은 유속계로</div><div data-step="2" class="done a-left" style="--d:800">시료 · 먼지 메뉴에서 빼고 유속계에</div><div data-step="2" class="ref a-fade" style="--d:850">PR #32</div>
+<div data-step="3" class="ck"><svg class="a-pop" style="--d:840" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div data-step="3" class="who"><span>7</span></div><div data-step="3" class="req a-left" style="--d:840">서류 4개 자동 생성</div><div data-step="3" class="done a-left later" style="--d:890">성적서 · 시험일지 양식을 받은 뒤</div><div data-step="3" class="ref a-fade" style="--d:940">다음 판</div>
+<div data-step="3" class="ck"><svg class="a-pop" style="--d:930" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div data-step="3" class="who"><span>8</span></div><div data-step="3" class="req a-left" style="--d:930">내부 엑셀 2개로 기기 준비</div><div data-step="3" class="done a-left later" style="--d:980">머리글 구조 파악 · 가져오기는 다음 판</div><div data-step="3" class="ref a-fade" style="--d:1030">다음 판</div>
+<div data-step="3" class="ck"><svg class="a-pop" style="--d:1020" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div data-step="3" class="who"><span>9</span></div><div data-step="3" class="req a-left" style="--d:1020">발행 후 잠금 · 2차 판</div><div data-step="3" class="done a-left later" style="--d:1070">서류 만들기 다음 단계</div><div data-step="3" class="ref a-fade" style="--d:1120">다음 판</div>
 </div>
     </div>
   </section>
@@ -1083,7 +1095,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
             <span class="chip chip--accent a-up" style="--d:700">감사합니다 · 질문 받겠습니다</span>
           </div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:18px">
+        <div data-step="1" style="display:flex; flex-direction:column; gap:18px">
           <div class="sheet td a-right" style="--d:500"><span class="chip chip--check">PART 1 · 판독</span><b>기관 확정 정답으로 다시 재기</b><p>새로 찍은 사진으로 기록부 · 장비 화면 정확도 재평가</p></div>
           <div class="sheet td a-right" style="--d:650"><span class="chip chip--check">PART 2 · 양식</span><b>성적서 · 시험일지 양식 받기</b><p>받으면 서류 만들기 → rawdata.zip · Claydox 한 줄 · 발행 잠금</p></div>
           <div class="sheet td a-right" style="--d:800"><span class="chip">공통</span><b>PR 순서대로 병합 · 현장 확인</b><p>PM 리뷰 순서에 맞춰 병합, 시험실 촬영 방식은 현장에서 확정</p></div>
@@ -1115,6 +1127,11 @@ class SlidePresentation {
     this.setupScale(); this.setupKeys(); this.setupTouch(); this.setupWheel();
     document.getElementById('prev').onclick = () => this.go(-1);
     document.getElementById('next').onclick = () => this.go(1);
+    this.rebase();
+    document.querySelector('.deck-viewport').addEventListener('click', e => {
+      if (e.target.closest('video, button, a, input') || document.body.classList.contains('editing')) return;
+      this.go(1);
+    });
     const start = parseInt((location.hash || '').replace('#', ''), 10);
     this.show(Number.isFinite(start) ? start - 1 : 0);
   }
@@ -1150,14 +1167,59 @@ class SlidePresentation {
       this.lock = true; this.go(e.deltaY > 0 ? 1 : -1); setTimeout(() => this.lock = false, 700);
     }, { passive: true });
   }
-  go(d) { this.show(this.i + d); }
-  show(n) {
+  /* 다음 · 이전: 이 장에 남은 단계가 있으면 단계부터, 다 보였으면 장을 넘긴다 */
+  go(d) {
+    const s = this.slides[this.i];
+    const n = this.stepsOf(s).length;
+    if (d > 0 && this.step < n) { this.reveal(s, this.step + 1); return; }
+    if (d < 0 && this.step > 0) { this.unreveal(s, this.step); return; }
+    if (d < 0) { if (this.i > 0) this.show(this.i - 1, true); return; }
+    if (this.i < this.slides.length - 1) this.show(this.i + 1);
+  }
+  stepsOf(s) {
+    if (!s._steps) s._steps = [...new Set([...s.querySelectorAll('[data-step]')].map(e => +e.dataset.step))].sort((a, b) => a - b);
+    return s._steps;
+  }
+  reveal(s, k) {
+    const v = this.stepsOf(s)[k - 1];
+    s.querySelectorAll('[data-step="' + v + '"]').forEach(e => { e.classList.add('step-on'); this.counters(e); });
+    this.step = k; this.paintSteps();
+  }
+  unreveal(s, k) {
+    const v = this.stepsOf(s)[k - 1];
+    s.querySelectorAll('[data-step="' + v + '"]').forEach(e => e.classList.remove('step-on'));
+    this.step = k - 1; this.paintSteps();
+  }
+  paintSteps() {
+    const el = document.getElementById('steps'); if (!el) return;
+    const n = this.stepsOf(this.slides[this.i]).length;
+    el.innerHTML = Array.from({ length: n }, (_, j) => '<i class="' + (j < this.step ? 'on' : (j === this.step ? 'next' : '')) + '"></i>').join('');
+  }
+  /* 단계 안의 늦춤(--d · --f · data-delay)을 그 단계가 열린 때부터 세도록 당긴다 */
+  rebase() {
+    document.querySelectorAll('.slide [data-step]').forEach(st => {
+      const els = [st, ...[...st.querySelectorAll('*')].filter(e => e.closest('[data-step]') === st)];
+      const val = (e, p) => { const v = e.style.getPropertyValue(p); return v === '' ? null : parseFloat(v); };
+      let min = Infinity;
+      els.forEach(e => { ['--d', '--f'].forEach(p => { const v = val(e, p); if (v !== null) min = Math.min(min, v); }); if (e.dataset.delay) min = Math.min(min, +e.dataset.delay); });
+      if (!isFinite(min)) return;
+      const shift = Math.max(0, min - 80);
+      els.forEach(e => {
+        ['--d', '--f'].forEach(p => { const v = val(e, p); if (v !== null) e.style.setProperty(p, String(v - shift)); });
+        if (e.dataset.delay) e.dataset.delay = String(+e.dataset.delay - shift);
+      });
+    });
+  }
+  show(n, atEnd) {
     n = Math.max(0, Math.min(n, this.slides.length - 1));
     this.i = n;
     this.slides.forEach((s, j) => { s.classList.remove('active', 'visible'); });
     const s = this.slides[n];
     void s.offsetWidth;                      /* 같은 장을 다시 보여도 움직임이 처음부터 */
     s.classList.add('active', 'visible');
+    s.querySelectorAll('[data-step]').forEach(e => e.classList.remove('step-on'));
+    this.step = 0;
+    if (atEnd || document.documentElement.classList.contains('still')) this.stepsOf(s).forEach((_, j) => this.reveal(s, j + 1));
     /* 머리줄: 쪽 번호 · 진행 막대 · 단계 레일 */
     const total = this.slides.length;
     document.getElementById('page').innerHTML = `<b>${String(n + 1).padStart(2, '0')}</b> / ${total}`;
@@ -1171,13 +1233,15 @@ class SlidePresentation {
     document.getElementById('notesText').textContent = s.dataset.notes || '';
     try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {}
     this.counters(s);
+    this.paintSteps();
     /* 시연 영상: 그 장에 들어오면 처음부터 재생, 나가면 멈춤 */
     document.querySelectorAll('video').forEach(v => { if (!s.contains(v)) { try { v.pause(); } catch (e) {} } });
     s.querySelectorAll('video[data-autoplay]').forEach(v => { try { v.currentTime = 0; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} });
   }
   /* 숫자 올라가기 — data-count(끝) · data-from · data-delay · data-dur · data-dec */
   counters(s) {
-    s.querySelectorAll('[data-count]').forEach(el => {
+    [...(s.matches && s.matches('[data-count]') ? [s] : []), ...s.querySelectorAll('[data-count]')].forEach(el => {
+      if (el.closest('[data-step]:not(.step-on)')) return;
       const to = parseFloat(el.dataset.count), from = parseFloat(el.dataset.from || 0);
       const dec = parseInt(el.dataset.dec || 0, 10), delay = +(el.dataset.delay || 0), dur = +(el.dataset.dur || 1100);
       const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('ko-KR');
