@@ -668,6 +668,10 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
 .pr { padding: 24px 28px; }
 .pr i { font-style: normal; font-size: 18px; font-weight: 700; color: var(--accent-text); letter-spacing: .12em; }
 .pr b { font-size: 26px; display: block; margin-top: 8px; }
+.vgrid .vnums .vn { min-height: 420px; padding: 44px 40px; }
+.vgrid .vnums .vn b { font-size: 88px; white-space: nowrap; }
+.vgrid .vnums .vn b small { font-size: 32px; }
+.vgrid .vnums .vn p { font-size: 25px; margin-top: 22px; }
 .pr span { font-size: 20px; color: var(--text-2); display: block; margin-top: 8px; line-height: 1.5; }
 
 /* =====================================================================
@@ -717,7 +721,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
 
   <section class="slide cover" data-sec="0" data-notes="안녕하세요. 정도현장 팀 최용탁입니다. 오늘은 저희가 만든 정도현장 — 현장 정도검사 자동 기록 프로그램을 소개하겠습니다.">
     <div class="body">
-      <div class="cover__meta a-fade" style="--d:200">캡스톤 디자인 · <b>2026. 12.</b><br>발표 <b>최용탁</b> · 백엔드</div>
+      <div class="cover__meta a-fade" style="--d:200">캡스톤 디자인 · <b>2026. 12.</b><br>발표 <b>최용탁</b></div>
       <h1 class="a-up" style="--d:220">정도현장<br><em>현장 정도검사 자동 기록 프로그램</em></h1>
       <p class="lede a-up" style="--d:340">PART 1 연구원 B · 시료채취 · 먼지 &nbsp;|&nbsp; PART 2 연구원 A · 유속계</p>
       <div class="cover__row a-up" style="--d:520">
@@ -867,7 +871,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
     </div>
   </section>
 
-  <section class="slide" data-sec="1" data-notes="요구사항 1번과 2번입니다. 대표 접수번호와 수량만 넣으면 세부번호 방이 한 번에 생기고, 기록부 PDF를 넣으면 넣은 순서대로 한 쪽씩 붙습니다. 쪽 수와 수량이 다르면 남은 방과 쪽을 알려 줍니다. 이 부분의 엔진 API를 제가 맡았습니다.">
+  <section class="slide" data-sec="1" data-notes="요구사항 1번과 2번입니다. 대표 접수번호와 수량만 넣으면 세부번호 방이 한 번에 생기고, 기록부 PDF를 넣으면 넣은 순서대로 한 쪽씩 붙습니다. 쪽 수와 수량이 다르면 남은 방과 쪽을 알려 줍니다.">
     <div class="body">
       <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 1 · 2</div>
       <h2 class="a-up" style="--d:80">접수번호 하나 + 수량 = <em>세부번호 방 N개</em>, 기록부는 쪽 차례대로</h2>
@@ -915,7 +919,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
         <div class="sheet lg a-up" style="--d:1700"><div class="lg__cell">✎</div><div><b>사람이 고친 칸</b><span>다시 읽어도 사람 값이 이겨요</span></div></div>
         <div class="sheet lg a-up" style="--d:1800"><div class="lg__cell" style="color:var(--done)">0</div><div><b>자동 오답 0칸</b><span>장비 화면 600칸 · 기록부 63칸에서</span></div></div>
       </div>
-      <div class="foot a-fade" style="--d:2000"><span>기록부 판독 (PR #33) · 장비 화면 판독 PP-OCRv6 Small (PR #35, 안지호) · 비공개 LCD 648장 중 채점 600칸, 정답 초안 기준</span></div>
+      <div class="foot a-fade" style="--d:2000"><span>기록부 판독 (PR #33) · 장비 화면 판독 PP-OCRv6 Small (PR #35) · 비공개 LCD 648장 중 채점 600칸, 정답 초안 기준</span></div>
     </div>
   </section>
 
@@ -1047,7 +1051,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
           <div data-step="2" class="sheet fp a-right" style="--d:1000"><div class="fp__n"><svg><use href="#i-sheet"/></svg></div><div><b>사진은 시험 폴더에 바로</b><span>사진\01_유속계.jpg … 추가_01.jpg — 휴대폰 옮기기 없음</span></div></div>
         </div>
       </div>
-      <div class="foot a-fade" style="--d:1200"><span>PR #31 웹캠 촬영 (PM) · 실제 PC(모니터 2대 · USB 웹캠)에서 1920×1080 30fps 확인</span></div>
+      <div class="foot a-fade" style="--d:1200"><span>PR #31 웹캠 촬영 · 실제 PC(모니터 2대 · USB 웹캠)에서 1920×1080 30fps 확인</span></div>
     </div>
   </section>
 
@@ -1071,7 +1075,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
         <div class="sheet cn a-up" style="--d:1400"><b>다른 기기가 섞이면 막아요</b><p>CSV 1행 의뢰 기관(접수번호 + 회사명)이 다르면 계산하지 않고 알려요</p></div>
         <div class="sheet cn a-up" style="--d:1500"><b>판정은 반올림 전 값</b><p>표시는 소수 첫째 자리 · 실견본 CSV 로 계산식 엑셀과 같은 값을 확인</p></div>
       </div>
-      <div class="foot a-fade" style="--d:1700"><span>PR #20 풍동 CSV 판정 (PM) · 영상 · 화면 값은 지어낸 CSV 로 낸 결과 · 현장적용계수는 해당없음</span></div>
+      <div class="foot a-fade" style="--d:1700"><span>PR #20 풍동 CSV 판정 · 영상 · 화면 값은 지어낸 CSV 로 낸 결과 · 현장적용계수는 해당없음</span></div>
     </div>
   </section>
 
@@ -1094,21 +1098,16 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
     </div>
   </section>
 
-  <section class="slide" data-sec="3" data-notes="마지막으로 결과입니다. 장비 화면 600칸과 기록부 63칸에서 틀린 값을 자동으로 넣은 경우는 0건이었고, 허용 오차 계산은 실제 엑셀과 1,703줄이 모두 같았습니다. 판독은 사진 한 장에 약 0.8초입니다. 이 프로그램은 세 명이 나눠 만들었고, 저는 엔진과 API 백엔드를 맡았습니다.">
+  <section class="slide" data-sec="3" data-notes="마지막으로 결과입니다. 장비 화면 600칸과 기록부 63칸에서 틀린 값을 자동으로 넣은 경우는 0건이었고, 허용 오차 계산은 실제 엑셀과 1,703줄이 모두 같았습니다. 판독은 사진 한 장에 약 0.8초이고, 엔진 자동 시험 742개가 모두 통과했습니다.">
     <div class="body">
-      <div class="eyebrow a-up">결과 · 팀</div>
-      <h2 class="a-up" style="--d:80">숫자로 확인했고, <em>셋이 나눠 만들었어요</em></h2>
-      <div class="vgrid">
-        <div class="vnums">
-          <div data-step="1" class="sheet vn a-up" style="--d:200"><b>0<small>건</small></b><p>자동 오답 — 장비 화면 600칸 · 기록부 63칸에서 틀린 값을 자동으로 넣은 칸</p></div>
-          <div data-step="1" class="sheet vn a-up" style="--d:300"><b><span data-count="1703" data-delay="500">0</span><small>줄 일치</small></b><p>허용 오차 · 적부 — 실제 Excel 계산과 프로그램 계산</p></div>
-          <div data-step="1" class="sheet vn a-up" style="--d:400"><b><span data-count="0.82" data-dec="2" data-delay="600">0</span><small>초 / 장</small></b><p>장비 화면 사진 한 장 판독 시간(CPU)</p></div>
-          <div data-step="1" class="sheet vn a-up" style="--d:500"><b><span data-count="742" data-delay="700">0</span><small>개 통과</small></b><p>엔진 자동 시험 — 화면 시험 317개도 통과</p></div>
-        </div>
-        <div class="roles">
-          <div data-step="2" class="sheet role a-right" style="--d:200"><div class="role__av">PM</div><div><b>PM · 화면 · 유속계</b><span>6단계 화면, 웹캠 촬영, 설치 파일, 연구원 소통</span></div></div>
-          <div data-step="2" class="sheet role a-right" style="--d:350"><div class="role__av">안</div><div><b>안지호 · 판독 모델</b><span>기록부 판독, 장비 화면 판독 정확도 · 속도</span></div></div>
-          <div data-step="2" class="sheet role role--me a-right" style="--d:500"><div class="role__av">최</div><div><b>최용탁 · 백엔드(엔진 · API)</b><span>새 시험 · 기록부 순서 · 사진 · 지우기 · 먼지 계산 등 7개 기능</span></div></div>
+      <div class="eyebrow a-up">결과</div>
+      <h2 class="a-up" style="--d:80">만든 것을 <em>숫자로 확인했어요</em></h2>
+      <div class="vgrid" style="grid-template-columns: 1fr; margin-top: 110px">
+        <div class="vnums" style="grid-template-columns: repeat(4, 1fr)">
+          <div class="sheet vn a-up" style="--d:200"><b>0<small>건</small></b><p>자동 오답 — 장비 화면 600칸 · 기록부 63칸에서 틀린 값을 자동으로 넣은 칸</p></div>
+          <div class="sheet vn a-up" style="--d:300"><b><span data-count="1703" data-delay="500">0</span><small>줄</small></b><p>허용 오차 · 적부 — 실제 Excel 계산과 프로그램 계산이 모두 일치</p></div>
+          <div class="sheet vn a-up" style="--d:400"><b><span data-count="0.82" data-dec="2" data-delay="600">0</span><small>초 / 장</small></b><p>장비 화면 사진 한 장 판독 시간(CPU)</p></div>
+          <div class="sheet vn a-up" style="--d:500"><b><span data-count="742" data-delay="700">0</span><small>개 통과</small></b><p>엔진 자동 시험 — 화면 시험 317개도 통과</p></div>
         </div>
       </div>
     </div>
@@ -1130,7 +1129,7 @@ html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !
         <div style="display:flex; flex-direction:column; gap:18px">
           <div data-step="1" class="sheet td a-right" style="--d:500"><span class="chip chip--check">PART 1 · 판독</span><b>기관 확정 정답으로 다시 재기</b><p>새로 찍은 사진으로 기록부 · 장비 화면 정확도 재평가</p></div>
           <div data-step="1" class="sheet td a-right" style="--d:650"><span class="chip chip--check">PART 2 · 양식</span><b>성적서 · 시험일지 양식 받기</b><p>받으면 서류 만들기 → rawdata.zip · Claydox 한 줄 · 발행 잠금</p></div>
-          <div data-step="1" class="sheet td a-right" style="--d:800"><span class="chip">공통</span><b>PR 순서대로 병합 · 현장 확인</b><p>PM 리뷰 순서에 맞춰 병합, 시험실 촬영 방식은 현장에서 확정</p></div>
+          <div data-step="1" class="sheet td a-right" style="--d:800"><span class="chip">공통</span><b>PR 순서대로 병합 · 현장 확인</b><p>리뷰 순서에 맞춰 병합, 시험실 촬영 방식은 현장에서 확정</p></div>
         </div>
       </div>
       <div class="end__src a-fade" style="--d:1000">KTL CI: 한국산업기술시험원(www.ktl.re.kr) · 공공누리 제4유형 · 글꼴 Pretendard(SIL OFL 1.1) · 화면과 영상의 번호 · 값 · 업체는 모두 지어낸 예시예요</div>
