@@ -451,6 +451,17 @@ html.still .rows__g i { background: #ffe2c6; border-color: var(--acc); }
 .otl--acc .otl__h i { background: var(--acc); }
 .otl--acc em { color: #10263b; background: var(--acc); }
 
+/* 로고 */
+.logos { display: inline-flex; align-items: center; gap: 30px; background: #fff; border-radius: 16px; padding: 20px 34px; box-shadow: 0 16px 40px rgba(0, 0, 0, .3); }
+.logos img { height: 46px; width: auto; display: block; }
+.logos i { width: 2px; height: 42px; background: #d5dce5; }
+.cv .logos { margin-top: 64px; padding: 18px 28px; gap: 24px; }
+.cv .logos img { height: 40px; }
+.cv .logos i { height: 36px; }
+.end .logos { margin-top: 44px; padding: 16px 28px; }
+.end .logos img { height: 38px; }
+.end .logos i { height: 34px; }
+
 /* 발표자 노트(N) · 고치기(E) */
 .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(6, 20, 33, .96); color: #e6f0f8; font-size: 20px; line-height: 1.6; padding: 22px 34px; border-top: 2px solid var(--acc); display: none; z-index: 50; }
 .notes.open { display: block; }
@@ -467,6 +478,7 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
         <p class="kick a" style="--d:0">2026 캡스톤디자인 · 한국산업기술시험원 정도검사</p>
         <h1 class="a" style="--d:120"><img src="assets/icon.svg" alt="">정도현장</h1>
         <p class="cv__tag a" style="--d:260">사진을 넣으면,<br><em>기록이 끝납니다</em></p>
+        <div class="logos a" style="--d:420"><img src="assets/logo/ktl.png" alt="한국산업기술시험원"><i></i><img src="assets/logo/yonam.png" alt="연암공과대학교"></div>
       </div>
       <div class="cv__r a" style="--d:380"><img src="assets/ui/x05_read.jpg" alt="정도현장 판독 화면"></div>
     </div>
@@ -658,6 +670,7 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
       <p class="end__m a" style="--d:400">2026 캡스톤디자인 · 한국산업기술시험원 정도검사</p>
       <h1 class="a" style="--d:550">감사합니다</h1>
       <p class="end__s a" style="--d:700">Q&amp;A · 정도현장 팀</p>
+      <div class="logos a" style="--d:850"><img src="assets/logo/ktl.png" alt="한국산업기술시험원"><i></i><img src="assets/logo/yonam.png" alt="연암공과대학교"></div>
     </div>
   </section>
 </div>

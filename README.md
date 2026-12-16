@@ -21,5 +21,5 @@
   - 유속계 화면과 시연 영상은 최종판 실제 설치 파일이고, 화면 속 카메라 그림과 풍동 CSV는 시연용으로 지어낸 자료
 - `videos/`: 시연 영상 — 시료채취(실제 설치 파일 · 실제 현장 사진, 1:29), 유속계 최종판(실제 설치 파일 · 시연용 자료, 1:52)
 - `assets/ui/`: 실제 프로그램 화면 · `assets/raw/`, `assets/real/`: 현장 사진 · `assets/ocr/`: 판독 과정 크롭
-- `fonts/`: Pretendard(SIL OFL 1.1)
+- `fonts/`: Pretendard(SIL OFL 1.1) · `assets/logo/`: 한국산업기술시험원 · 연암공과대학교 로고
 - `jeongdo-slides.pptx`: 같은 내용의 PowerPoint 32장(시연 영상 포함)
