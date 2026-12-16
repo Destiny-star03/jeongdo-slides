@@ -516,13 +516,16 @@ html.still .rows__g i { background: #ffe2c6; border-color: var(--acc); }
 .fours .two--wide .two__c:last-child .cos { margin-top: 26px; gap: 22px; }
 /* 팀원 소개 */
 .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 30px; }
-.tm { background: var(--card); border: 1px solid var(--line2); border-radius: 22px; padding: 50px 36px; min-height: 230px; display: flex; align-items: center; gap: 24px; }
-.tm i { font-style: normal; width: 104px; height: 104px; border-radius: 50%; background: var(--ktl8); color: #fff; font-size: 38px; font-weight: 700; display: grid; place-items: center; flex: none; }
-.tm b { font-size: 48px; }
-.tm span { margin-left: auto; font-size: 24px; color: var(--t3); font-weight: 600; }
+.tm { background: var(--card); border: 1px solid var(--line2); border-radius: 22px; padding: 32px 30px; min-height: 250px; display: flex; align-items: flex-start; gap: 22px; }
+.tm i { font-style: normal; width: 76px; height: 76px; border-radius: 50%; background: var(--ktl8); color: #fff; font-size: 32px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.tm__t { display: flex; flex-direction: column; min-width: 0; }
+.tm b { font-size: 40px; line-height: 1.1; }
+.tm p { margin-top: 12px; font-size: 25px; font-weight: 700; color: var(--blue2); }
+.tm span { margin-top: 8px; font-size: 21px; color: var(--t2); line-height: 1.4; }
+.tm small { margin-top: 12px; font-size: 18px; color: var(--t3); }
 .tm--lead { border-color: rgba(255, 143, 46, .6); background: var(--accbg); }
 .tm--lead i { background: var(--acc); color: #10263b; }
-.tm--lead span { color: var(--acc); }
+.tm--lead p { color: var(--acc); }
 .team__s { margin-top: 44px; font-size: 28px; color: var(--t2); font-weight: 600; }
 
 /* 발표자 노트(N) · 고치기(E) */
@@ -546,9 +549,9 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
       <div class="cv__r a" style="--d:380"><img src="assets/ui/x05_read.jpg" alt="정도현장 판독 화면"></div>
     </div>
   </section>
-  <section class="slide teams" data-loc="" data-notes="저희 정도현장 팀은 여덟 명입니다. 팀장 희승, 그리고 여준, 경태, 영진, 지호, 정윤, 탁, 다운입니다.">
+  <section class="slide teams" data-loc="" data-notes="저희 정도현장 팀은 여덟 명입니다. 팀장이자 PM인 희승이 유속계 프로그램과 시료 · 먼지 화면, 전체 통합을 맡았고, 여준은 현장 서버, 경태와 영진은 풍동 CSV를 계산하는 실험 PC 도구, 안지호와 정윤은 사진 판독, 최용탁과 다운은 데이터 선별과 병합을 맡았습니다. 12월 11일 미팅 뒤에는 안지호가 판독 모델 개선을, 최용탁이 엔진 · API · 빌드 같은 백엔드를 맡았습니다.">
 <div class="hd a" style="--d:0"><h2>정도현장 팀을,<br><em>소개합니다</em></h2></div>
-    <div class="team"><div class="tm tm--lead a" style="--d:150"><i>희</i><b>희승</b><span>팀장</span></div><div class="tm a" style="--d:220"><i>여</i><b>여준</b><span>팀원</span></div><div class="tm a" style="--d:290"><i>경</i><b>경태</b><span>팀원</span></div><div class="tm a" style="--d:360"><i>영</i><b>영진</b><span>팀원</span></div><div class="tm a" style="--d:430"><i>지</i><b>지호</b><span>팀원</span></div><div class="tm a" style="--d:500"><i>정</i><b>정윤</b><span>팀원</span></div><div class="tm a" style="--d:570"><i>탁</i><b>탁</b><span>팀원</span></div><div class="tm a" style="--d:640"><i>다</i><b>다운</b><span>팀원</span></div></div>
+    <div class="team"><div class="tm tm--lead a" style="--d:150"><i>희</i><div class="tm__t"><b>희승</b><p>팀장 · PM</p><span>유속계 프로그램 · 시료 · 먼지 화면 · 전체 통합</span><small>@didgmltmd</small></div></div><div class="tm a" style="--d:220"><i>여</i><div class="tm__t"><b>여준</b><p>현장 서버</p><span>백엔드 서버</span><small>@Agheel</small></div></div><div class="tm a" style="--d:290"><i>경</i><div class="tm__t"><b>경태</b><p>실험 PC 도구</p><span>풍동 CSV 판별 · 계산</span><small>@newwwwwb</small></div></div><div class="tm a" style="--d:360"><i>영</i><div class="tm__t"><b>영진</b><p>실험 PC 도구</p><span>풍동 CSV 계산 · 엑셀 출력</span><small>@aengjins</small></div></div><div class="tm a" style="--d:430"><i>지</i><div class="tm__t"><b>안지호</b><p>사진 판독</p><span>판독 모델 개선 · LCD 평가</span><small>@anyway3</small></div></div><div class="tm a" style="--d:500"><i>정</i><div class="tm__t"><b>정윤</b><p>사진 판독</p><span>사진 판독 모듈</span><small>@arabene</small></div></div><div class="tm a" style="--d:570"><i>용</i><div class="tm__t"><b>최용탁</b><p>선별 · 백엔드</p><span>엔진 · API · 빌드</span><small>@Destiny-star03</small></div></div><div class="tm a" style="--d:640"><i>다</i><div class="tm__t"><b>다운</b><p>선별 · 병합</p><span>데이터 선별 · 병합 모듈</span><small>@dawoon-1</small></div></div></div>
     <p class="team__s a" style="--d:800">연암공과대학교 · 2026 캡스톤디자인</p>
   </section>
   <section class="slide tocs" data-loc="" data-notes="오늘은 과제 두 개로 나눠 말씀드리겠습니다. 과제 1은 한인규 연구원님의 시료채취 · 먼지, 과제 2는 홍남선 연구원님의 유속계입니다. 과제마다 연구원님의 요청, 저희가 처음 만든 것, 미팅에서 들은 요구사항의 반영, 최종본과 시연 순서이고, 마지막에 현장에서 달라지는 것을 정리하겠습니다.">
