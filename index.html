@@ -113,11 +113,11 @@ html.still .caret { opacity: 1; }
 html.still .xl__c.fill { background: rgba(255, 143, 46, .12); }
 
 /* 목차 */
-.toc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
+.toc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
 .toc__c { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 60px 48px 66px; min-height: 600px; display: flex; flex-direction: column; }
 .toc__c i { font-style: normal; font-size: 84px; font-weight: 700; color: var(--acc); line-height: 1; }
-.toc__c b { font-size: 52px; margin-top: auto; }
-.toc__c span { font-size: 25px; color: var(--t3); margin-top: 14px; }
+.toc__c b { font-size: 42px; margin-top: auto; }
+.toc__c span { font-size: 23px; color: var(--t3); margin-top: 14px; }
 
 /* 반복 */
 .rep { display: flex; align-items: center; gap: 48px; }
@@ -292,10 +292,10 @@ html.still .g27 i { background: #ffe2c6; border-color: var(--acc); }
 .vw video { width: 100%; height: 100%; display: block; }
 
 /* 숫자 */
-.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin-top: 10px; }
-.nm { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 52px 42px; min-height: 580px; display: flex; flex-direction: column; }
-.nm b { font-size: 120px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
-.nm b small { font-size: 52px; }
+.nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px; margin-top: 10px; }
+.nm { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 52px 42px; min-height: 560px; display: flex; flex-direction: column; padding: 46px 34px; }
+.nm b { font-size: 80px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.nm b small { font-size: 40px; }
 .nm p { margin-top: auto; font-size: 34px; font-weight: 700; }
 .nm span { font-size: 23px; color: var(--t3); margin-top: 12px; }
 .nm--acc { background: var(--accbg); border-color: rgba(255, 143, 46, .45); }
@@ -337,6 +337,23 @@ html.still .rows__g i { background: #ffe2c6; border-color: var(--acc); }
 .why h1 img { width: 112px; height: 112px; border-radius: 26px; }
 .why__t { margin-top: 56px; font-size: 92px; font-weight: 700; line-height: 1.22; letter-spacing: -.02em; }
 
+
+/* 유속계 */
+.fw { display: flex; align-items: center; gap: 30px; }
+.fw .arw { width: 70px; }
+.fw__csv, .fw__doc { display: flex; flex-direction: column; gap: 14px; width: 470px; flex: none; }
+.fw__csv > div, .fw__doc > div { display: flex; align-items: center; gap: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; }
+.fw__csv .ft, .fw__doc .ft { width: 70px; height: 62px; font-size: 18px; }
+.fw__csv b, .fw__doc b { font-size: 28px; }
+.fw__doc > div { padding: 22px 18px; }
+.fw__doc .ft { height: 74px; }
+.fw__calc { flex: 1; background: var(--ktl8); border-radius: 22px; padding: 56px 36px; text-align: center; }
+.fw__calc b { display: block; font-size: 48px; }
+.fw__calc span { display: block; margin-top: 16px; font-size: 25px; color: var(--blue3); }
+.ft--doc { background: #2b5797; }
+.four { display: grid; grid-template-columns: repeat(2, 490px); justify-content: center; gap: 14px 90px; margin-top: -30px; }
+.four .six__c p { margin-top: 10px; }
+
 /* 발표자 노트(N) · 고치기(E) */
 .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(6, 20, 33, .96); color: #e6f0f8; font-size: 20px; line-height: 1.6; padding: 22px 34px; border-top: 2px solid var(--acc); display: none; z-index: 50; }
 .notes.open { display: block; }
@@ -357,9 +374,9 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
       <div class="cv__r a" style="--d:380"><img src="assets/ui/x05_read.jpg" alt="정도현장 판독 화면"></div>
     </div>
   </section>
-  <section class="slide tocs" data-loc="" data-notes="오늘 순서입니다. 먼저 이 프로그램을 왜 만들었는지, 그래서 무엇을 만들었는지, 가장 어려웠던 OCR을 어떻게 연구했는지, 그리고 시연과 결과 숫자 순서로 말씀드리겠습니다.">
+  <section class="slide tocs" data-loc="" data-notes="오늘 순서입니다. 먼저 이 프로그램을 왜 만들었는지, 시료채취 · 먼지 프로그램, 그 안에서 가장 어려웠던 OCR, 유속계 프로그램, 그리고 시연과 결과 숫자 순서로 말씀드리겠습니다.">
 <div class="hd a" style="--d:0"><h2>목차</h2></div>
-    <div class="toc"><div class="toc__c a" style="--d:150"><i>01</i><b>왜 만들었나</b><span>현장에서 옮겨 적는 일</span></div><div class="toc__c a" style="--d:260"><i>02</i><b>만든 것</b><span>정도현장의 구조와 기능</span></div><div class="toc__c a" style="--d:370"><i>03</i><b>OCR</b><span>사진 속 숫자를 읽는 방법</span></div><div class="toc__c a" style="--d:480"><i>04</i><b>결과</b><span>시연과 숫자</span></div></div>
+    <div class="toc"><div class="toc__c a" style="--d:150"><i>01</i><b>왜 만들었나</b><span>현장에서 하던 일</span></div><div class="toc__c a" style="--d:260"><i>02</i><b>시료채취 · 먼지</b><span>사진을 넣으면 엑셀까지</span></div><div class="toc__c a" style="--d:370"><i>03</i><b>OCR</b><span>사진 속 숫자를 읽는 방법</span></div><div class="toc__c a" style="--d:480"><i>04</i><b>유속계</b><span>풍동 CSV가 오면 서류까지</span></div><div class="toc__c a" style="--d:590"><i>05</i><b>결과</b><span>시연과 숫자</span></div></div>
   </section>
   <section class="slide fields" data-loc="01  왜 만들었나" data-notes="먼저 정도검사 현장입니다. 연구원님은 현장에서 장비마다 형식승인표, 증명서, 그리고 측정 중인 장비 화면을 사진으로 남깁니다. 모두 실제 현장 사진입니다.">
 <div class="hd a" style="--d:0"><h2>현장에서는,<br><em>장비 화면을 사진으로 남깁니다</em></h2></div>
@@ -395,18 +412,22 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
       </div>
     </div>
   </section>
-  <section class="slide whys" data-loc="01  왜 만들었나" data-notes="그래서 정도현장을 만들었습니다. 목표는 하나입니다. 사진을 넣으면, 사람이 옮겨 적지 않아도 기록이 끝나게 하는 것. 사람은 옮겨 적는 대신 확인만 하도록요.">
+  <section class="slide fwhys" data-loc="01  왜 만들었나" data-notes="유속계는 일이 조금 다릅니다. 장비를 설치하면서 시험실 안에서 증명서와 외관 사진을 찍고, 밖으로 나와 풍동을 돌리면 시험이 끝날 때 CSV 6개가 나옵니다. 이 6개로 반복성, 직선성, 설치방향 민감도를 계산해 판정하고, 성적서, 시험일지, 로우 데이터 압축, Claydox에 넣을 엑셀 한 줄까지 만들어야 합니다.">
+<div class="hd a" style="--d:0"><h2>유속계는, 풍동 시험이 끝나면<br><em>CSV 6개로 서류를 만들어야 합니다</em></h2></div>
+    <div class="fw"><div class="fw__csv"><div class="a" style="--d:150"><span class="ft ft--csv">CSV</span><b>반복성 · 요약</b></div><div class="a" style="--d:220"><span class="ft ft--csv">CSV</span><b>반복성 · source</b></div><div class="a" style="--d:290"><span class="ft ft--csv">CSV</span><b>직선성 · 요약</b></div><div class="a" style="--d:360"><span class="ft ft--csv">CSV</span><b>직선성 · source</b></div><div class="a" style="--d:430"><span class="ft ft--csv">CSV</span><b>민감도 · 요약</b></div><div class="a" style="--d:500"><span class="ft ft--csv">CSV</span><b>민감도 · source</b></div></div><div class="arw" data-step="1" style="--d:0"><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg></div><div class="fw__calc" data-step="1" style="--d:120"><b>계산 · 판정</b><span>반복성 · 직선성 · 설치방향 민감도</span></div><div class="arw" data-step="2" style="--d:0"><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg></div><div class="fw__doc"><div data-step="2" style="--d:120"><span class="ft ft--doc">DOC</span><b>성적서</b></div><div data-step="2" style="--d:210"><span class="ft ft--xl">XL</span><b>시험일지</b></div><div data-step="2" style="--d:300"><span class="ft ft--zip">ZIP</span><b>rawdata 압축</b></div><div data-step="2" style="--d:390"><span class="ft ft--xl">XL</span><b>Claydox 엑셀 한 줄</b></div></div></div>
+  </section>
+  <section class="slide whys" data-loc="01  왜 만들었나" data-notes="그래서 정도현장을 만들었습니다. 목표는 하나입니다. 사진과 CSV를 넣으면, 사람이 옮겨 적지 않아도 기록과 서류가 끝나게 하는 것. 사람은 옮겨 적는 대신 확인만 하도록요. 시료채취 · 먼지 프로그램과 유속계 프로그램, 두 가지를 만들었습니다.">
     <div class="why">
       <p class="why__k a" style="--d:0">그래서 만들었습니다</p>
       <h1 class="a" style="--d:150"><img src="assets/icon.svg" alt="">정도현장</h1>
       <p class="why__t a" style="--d:320">사진을 넣으면,<br><em>기록이 끝나게</em></p>
     </div>
   </section>
-  <section class="slide prin" data-loc="02  만든 것" data-notes="만들면서 세 가지를 지켰습니다. 첫째, 모든 처리는 이 PC 안에서 인터넷 없이 합니다. 둘째, 확실하지 않으면 값을 넣지 않고 멈춥니다. 틀린 값이 들어가는 것보다 빈칸이 낫기 때문입니다. 셋째, 기록부와 사진에서 실제로 쓰는 칸만 읽습니다.">
+  <section class="slide prin" data-loc="01  왜 만들었나" data-notes="만들면서 세 가지를 지켰습니다. 첫째, 모든 처리는 이 PC 안에서 인터넷 없이 합니다. 둘째, 확실하지 않으면 값을 넣지 않고 멈춥니다. 틀린 값이 들어가는 것보다 빈칸이 낫기 때문입니다. 셋째, 기록부와 사진에서 실제로 쓰는 칸만 읽습니다.">
 <div class="hd a" style="--d:0"><h2>만들면서 지킨,<br><em>세 가지 원칙</em></h2></div>
     <div class="prs"><div class="pr" data-step="1"><div class="pr__i"><svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="22" rx="3"/><path d="M3 38h42M18 31l-2 7M30 31l2 7"/></svg></div><b>이 PC 안에서</b><span>인터넷 없이 · 사진이 밖으로 나가지 않아요</span></div><div class="pr" data-step="2"><div class="pr__i"><svg viewBox="0 0 48 48"><path d="M17 4h14l13 13v14L31 44H17L4 31V17z"/><path d="M16 24h16"/></svg></div><b>모르면 멈춤</b><span>틀린 값보다 빈칸 · 사람이 확인</span></div><div class="pr" data-step="3"><div class="pr__i"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.5"/></svg></div><b>필요한 칸만</b><span>기록부 · 사진에서 쓰는 칸만 읽어요</span></div></div>
   </section>
-  <section class="slide archs" data-loc="02  만든 것" data-notes="프로그램 구조입니다. 왼쪽으로 장비 사진, 기록부 PDF, 접수번호와 수량이 들어옵니다. 가운데 정도현장이 세부번호를 만들고, 사진을 읽고, 멈춘 칸은 사람이 확인하고, 연구원님 엑셀 수식으로 계산합니다. 오른쪽으로 결과 엑셀, CSV, 세부번호별 사진 압축이 나옵니다. 이 모든 과정이 노트북 한 대 안에서 인터넷 없이 돌아갑니다.">
+  <section class="slide archs" data-loc="02  시료채취 · 먼지" data-notes="프로그램 구조입니다. 왼쪽으로 장비 사진, 기록부 PDF, 접수번호와 수량이 들어옵니다. 가운데 정도현장이 세부번호를 만들고, 사진을 읽고, 멈춘 칸은 사람이 확인하고, 연구원님 엑셀 수식으로 계산합니다. 오른쪽으로 결과 엑셀, CSV, 세부번호별 사진 압축이 나옵니다. 이 모든 과정이 노트북 한 대 안에서 인터넷 없이 돌아갑니다.">
 <div class="hd a" style="--d:0"><h2>노트북 한 대 안에서,<br><em>인터넷 없이</em></h2></div>
     <div class="arch">
       <div class="arch__col" data-step="1"><p class="arch__lab">넣는 것</p><div class="in"><div class="in__t"><img src="assets/raw/p3.jpg" alt=""></div><b>장비 사진</b></div><div class="in"><div class="in__t"><img src="assets/ui/k02_read.jpg" alt="" style="object-position:38% 35%;object-fit:cover"></div><b>기록부 PDF</b></div><div class="in"><div class="in__t"><b class="num">26-037969-01<br><small>× 수량</small></b></div><b>접수번호 + 수량</b></div></div>
@@ -416,32 +437,32 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
       <div class="arch__col" data-step="3" style="--d:120"><p class="arch__lab">나오는 것</p><div class="out"><span class="ft ft--xl">XL</span><b>결과 엑셀</b></div><div class="out"><span class="ft ft--csv">CSV</span><b>CSV</b></div><div class="out"><span class="ft ft--zip">ZIP</span><b>세부번호별 사진 압축</b></div></div>
     </div>
   </section>
-  <section class="slide sixs" data-loc="02  만든 것" data-notes="연구원님께서 직접 정리해 주신 업무 6단계입니다. 프로그램 실행, 접수번호와 수량 입력, 세부번호마다 사진 넣기, OCR과 승인정보, 육안 검토와 수정, 출력. 프로그램 화면을 이 순서 그대로 만들었습니다. 아래는 모두 실제 프로그램 화면입니다.">
+  <section class="slide sixs" data-loc="02  시료채취 · 먼지" data-notes="연구원님께서 직접 정리해 주신 업무 6단계입니다. 프로그램 실행, 접수번호와 수량 입력, 세부번호마다 사진 넣기, OCR과 승인정보, 육안 검토와 수정, 출력. 프로그램 화면을 이 순서 그대로 만들었습니다. 아래는 모두 실제 프로그램 화면입니다.">
 <div class="hd a" style="--d:0"><h2>연구원님의 6단계,<br><em>화면도 그 순서 그대로</em></h2></div>
     <div class="six"><div class="six__c" data-step="1" style="--d:0"><img src="assets/ui/x01_list.jpg" alt=""><p><i>1</i>프로그램 실행</p></div><div class="six__c" data-step="1" style="--d:120"><img src="assets/ui/x02_new.jpg" alt=""><p><i>2</i>접수번호 + 수량</p></div><div class="six__c" data-step="1" style="--d:240"><img src="assets/ui/x04_room.jpg" alt=""><p><i>3</i>세부번호마다 사진</p></div><div class="six__c" data-step="2" style="--d:0"><img src="assets/ui/x05_read.jpg" alt=""><p><i>4</i>OCR + 승인정보</p></div><div class="six__c" data-step="2" style="--d:120"><img src="assets/ui/x06_stop.jpg" alt=""><p><i>5</i>육안 검토 · 수정</p></div><div class="six__c" data-step="2" style="--d:240"><img src="assets/ui/x09_done.jpg" alt=""><p><i>6</i>출력</p></div></div>
   </section>
-  <section class="slide feat" data-loc="02  만든 것" data-notes="실제 화면으로 보겠습니다. 새 시험에서 종류를 고르고 대표 접수번호와 수량만 넣으면 세부번호가 미리 보입니다. 시작하면 왼쪽에 기록부, 세부번호 -1부터 -N, 최종 출력이 차례로 생기고, 방마다 사진 폴더를 넣습니다. 사진은 사람이 고른 방에만 들어갑니다.">
+  <section class="slide feat" data-loc="02  시료채취 · 먼지" data-notes="실제 화면으로 보겠습니다. 새 시험에서 종류를 고르고 대표 접수번호와 수량만 넣으면 세부번호가 미리 보입니다. 시작하면 왼쪽에 기록부, 세부번호 -1부터 -N, 최종 출력이 차례로 생기고, 방마다 사진 폴더를 넣습니다. 사진은 사람이 고른 방에만 들어갑니다.">
 <div class="hd a" style="--d:0"><h2>접수번호 하나로,<br><em>세부번호가 한 번에</em></h2></div>
     <div class="two">
       <div class="two__c"><div class="scr " data-step="1" style="--d:150;width:820px;height:461px"><img src="assets/ui/x02_new.jpg" alt=""><span class="mk" data-step="1" style="--d:400;left:326px;top:178px;width:203px;height:29px"><i>1</i></span><span class="mk" data-step="1" style="--d:400;left:326px;top:211px;width:201px;height:34px"><i>2</i></span></div><div class="cos"><div class="co" data-step="1" style="--d:200"><i>1</i><div><b>종류 고르기</b><span>시료채취 · 먼지</span></div></div><div class="co" data-step="1" style="--d:310"><i>2</i><div><b>접수번호 + 수량</b><span>-1 ~ -N 이 미리 보여요</span></div></div></div></div>
       <div class="two__c"><div class="scr " data-step="2" style="--d:150;width:820px;height:461px"><img src="assets/ui/x04_room.jpg" alt=""><span class="mk" data-step="2" style="--d:400;left:109px;top:53px;width:97px;height:76px"><i>3</i></span><span class="mk" data-step="2" style="--d:400;left:247px;top:119px;width:533px;height:246px"><i>4</i></span></div><div class="cos"><div class="co" data-step="2" style="--d:200"><i>3</i><div><b>세부번호 방</b><span>기록부 · -1 … -N · 최종 출력</span></div></div><div class="co" data-step="2" style="--d:310"><i>4</i><div><b>방마다 사진 폴더</b><span>고른 방에만 들어가요</span></div></div></div></div>
     </div>
   </section>
-  <section class="slide feat" data-loc="02  만든 것" data-notes="사진 폴더를 넣자마자 이 PC 안에서 읽습니다. 프로그램이 찾은 숫자 위치가 사진 위에 표시되고, 오른쪽 엑셀 한 줄에 값이 바로 들어갑니다. 모르는 칸은 비워 두고 멈춥니다. 이번 사진에는 기록부가 없어서 직전 정도검사일이 멈췄고, 증명서 사진을 크게 보고 2024.04.30을 직접 넣었습니다. 손으로 넣은 값에는 표시가 남습니다.">
+  <section class="slide feat" data-loc="02  시료채취 · 먼지" data-notes="사진 폴더를 넣자마자 이 PC 안에서 읽습니다. 프로그램이 찾은 숫자 위치가 사진 위에 표시되고, 오른쪽 엑셀 한 줄에 값이 바로 들어갑니다. 모르는 칸은 비워 두고 멈춥니다. 이번 사진에는 기록부가 없어서 직전 정도검사일이 멈췄고, 증명서 사진을 크게 보고 2024.04.30을 직접 넣었습니다. 손으로 넣은 값에는 표시가 남습니다.">
 <div class="hd a" style="--d:0"><h2>사진을 넣으면 바로 읽고,<br><em>모르면 멈춥니다</em></h2></div>
     <div class="two">
       <div class="two__c"><div class="scr " data-step="1" style="--d:150;width:820px;height:461px"><img src="assets/ui/x05_read.jpg" alt=""><span class="mk" data-step="1" style="--d:400;left:398px;top:295px;width:101px;height:32px"><i>1</i></span><span class="mk" data-step="1" style="--d:400;left:618px;top:152px;width:195px;height:274px"><i>2</i></span></div><div class="cos"><div class="co" data-step="1" style="--d:200"><i>1</i><div><b>찾은 숫자 위치</b><span>사진 위에 바로 표시</span></div></div><div class="co" data-step="1" style="--d:310"><i>2</i><div><b>엑셀 한 줄로</b><span>사진과 같은 값 6칸</span></div></div></div></div>
       <div class="two__c"><div class="scr " data-step="2" style="--d:150;width:820px;height:461px"><img src="assets/ui/x06_stop.jpg" alt=""><span class="mk" data-step="2" style="--d:400;left:380px;top:210px;width:100px;height:15px"><i>3</i></span><span class="mk" data-step="2" style="--d:400;left:618px;top:276px;width:192px;height:28px"><i>4</i></span></div><div class="cos"><div class="co" data-step="2" style="--d:200"><i>3</i><div><b>멈춘 칸</b><span>증명서 사진을 크게 보고</span></div></div><div class="co" data-step="2" style="--d:310"><i>4</i><div><b>사람이 직접 입력</b><span>손으로 넣은 값은 표시가 남아요</span></div></div></div></div>
     </div>
   </section>
-  <section class="slide feat" data-loc="02  만든 것" data-notes="기기 메뉴입니다. 기록부 PDF를 넣으면 쪽마다 제조번호, 제작사, 형식승인번호, 검사일을 읽어 카드로 보여 줍니다. 번호를 확인하고 한 번에 등록하면 기기 여러 대가 들어갑니다. 기기를 열면 직전 · 최초 정도검사일과 이력이 나오고, 각 날짜가 기록부 몇 쪽에서 왔는지 바로 열어 볼 수 있습니다.">
+  <section class="slide feat" data-loc="02  시료채취 · 먼지" data-notes="기기 메뉴입니다. 기록부 PDF를 넣으면 쪽마다 제조번호, 제작사, 형식승인번호, 검사일을 읽어 카드로 보여 줍니다. 번호를 확인하고 한 번에 등록하면 기기 여러 대가 들어갑니다. 기기를 열면 직전 · 최초 정도검사일과 이력이 나오고, 각 날짜가 기록부 몇 쪽에서 왔는지 바로 열어 볼 수 있습니다.">
 <div class="hd a" style="--d:0"><h2>기록부를 넣으면,<br><em>기기가 등록됩니다</em></h2></div>
     <div class="two">
       <div class="two__c"><div class="scr " data-step="1" style="--d:150;width:820px;height:461px"><img src="assets/ui/k02_read.jpg" alt=""><span class="mk" data-step="1" style="--d:400;left:281px;top:167px;width:314px;height:47px"><i>1</i></span><span class="mk" data-step="1" style="--d:400;left:413px;top:356px;width:108px;height:24px"><i>2</i></span></div><div class="cos"><div class="co" data-step="1" style="--d:200"><i>1</i><div><b>쪽마다 읽은 값</b><span>제조번호 · 제작사 · 형식승인번호</span></div></div><div class="co" data-step="1" style="--d:310"><i>2</i><div><b>한 번에 등록</b><span>8쪽 → 기기 8대</span></div></div></div></div>
       <div class="two__c"><div class="scr " data-step="2" style="--d:150;width:820px;height:461px"><img src="assets/ui/k04_detail.jpg" alt=""><span class="mk" data-step="2" style="--d:400;left:126px;top:120px;width:667px;height:57px"><i>3</i></span><span class="mk" data-step="2" style="--d:400;left:126px;top:212px;width:667px;height:55px"><i>4</i></span></div><div class="cos"><div class="co" data-step="2" style="--d:200"><i>3</i><div><b>직전 · 최초 정도검사</b><span>2026-12-02 · 2019-12-06</span></div></div><div class="co" data-step="2" style="--d:310"><i>4</i><div><b>날짜마다 기록부 쪽</b><span>원본 쪽을 바로 열어요</span></div></div></div></div>
     </div>
   </section>
-  <section class="slide feat" data-loc="02  만든 것" data-notes="최종 출력입니다. 출력 전에 엑셀 줄 수, 사진 장수, 빈칸으로 나가는 칸 수를 먼저 보여 줍니다. 양식은 help 자료 순서와 Claydox 화면 순서 중에서 고르고, 사진은 세부번호마다 300KB나 500KB로 줄여 압축합니다. 허용 오차와 적부는 연구원님 엑셀 수식을 그대로 넣어서, 엑셀에서 값을 고치면 판정도 따라 바뀝니다. 실제 엑셀이 계산한 값과 프로그램 계산을 1,703줄 대조했고 모두 같았습니다.">
+  <section class="slide feat" data-loc="02  시료채취 · 먼지" data-notes="최종 출력입니다. 출력 전에 엑셀 줄 수, 사진 장수, 빈칸으로 나가는 칸 수를 먼저 보여 줍니다. 양식은 help 자료 순서와 Claydox 화면 순서 중에서 고르고, 사진은 세부번호마다 300KB나 500KB로 줄여 압축합니다. 허용 오차와 적부는 연구원님 엑셀 수식을 그대로 넣어서, 엑셀에서 값을 고치면 판정도 따라 바뀝니다. 실제 엑셀이 계산한 값과 프로그램 계산을 1,703줄 대조했고 모두 같았습니다.">
 <div class="hd a" style="--d:0"><h2>출력은,<br><em>연구원님 엑셀 수식 그대로</em></h2></div>
     <div class="two two--wide">
       <div class="two__c"><div class="scr " data-step="1" style="--d:150;width:1040px;height:585px"><img src="assets/ui/x08_output.jpg" alt=""><span class="mk" data-step="1" style="--d:400;left:294px;top:139px;width:452px;height:57px"><i>1</i></span><span class="mk" data-step="1" style="--d:400;left:335px;top:278px;width:290px;height:23px"><i>2</i></span><span class="mk" data-step="1" style="--d:400;left:335px;top:346px;width:183px;height:23px"><i>3</i></span></div></div>
@@ -484,21 +505,55 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
     <div class="sks"><div class="sk" data-step="1" style="--d:0"><p>원본 사진 → 앱이 화면 찾기</p><div class="sk__bar"><span class="sk__a" style="flex:429"><b>429</b> 자동 입력 · 71.5%</span><span class="sk__h" style="flex:171"><b>171</b> 사람 확인</span></div><div class="sk__w"><b>0</b><span>오답</span></div></div><div class="sk" data-step="1" style="--d:160"><p>LCD를 미리 잘라서 넣기</p><div class="sk__bar"><span class="sk__a" style="flex:449"><b>449</b> 자동 입력 · 74.8%</span><span class="sk__h" style="flex:151"><b>151</b> 사람 확인</span></div><div class="sk__w"><b>0</b><span>오답</span></div></div></div>
     <div class="zero" data-step="2"><b>0</b><span>자동으로 넣은 값 중<br>틀린 값</span></div>
   </section>
-  <section class="slide vid" data-loc="04  결과" data-notes="시연 영상입니다. 실제 설치 파일을 실행하고, 실제 현장 사진 8장으로 처음부터 끝까지 진행했습니다. 접수번호와 수량으로 시험을 만들고, 세부번호 -1에 사진 폴더를 넣으면 바로 이 PC에서 읽습니다. 장비 화면 숫자 여섯 칸은 사진과 같은 값으로 들어갔고, 기록부가 없어 멈춘 직전 검사일은 증명서 사진을 보고 직접 넣었습니다. 확인하고 최종 출력을 누르면 엑셀, CSV, 사진 압축이 만들어집니다.">
+  <section class="slide sixs" data-loc="04  유속계" data-notes="유속계 프로그램입니다. 연구원님이 미팅에서 말씀하신 실제 순서 그대로 네 단계입니다. 장비를 설치하며 사진을 먼저 찍고, 밖에서 기기번호로 지난 기록을 불러오고, 풍동 CSV가 오면 계산 · 판정하고, 서류 넷을 만들면 끝납니다. 아래는 모두 실제 프로그램 화면이고, 카메라 그림과 CSV는 시연용으로 지어낸 자료입니다.">
+<div class="hd a" style="--d:0"><h2>유속계도,<br><em>연구원님이 말씀하신 순서 그대로</em></h2></div>
+    <div class="four"><div class="six__c" data-step="1" style="--d:0"><img src="assets/ui/fl_photo.jpg" alt=""><p><i>1</i>사진</p></div><div class="six__c" data-step="1" style="--d:140"><img src="assets/ui/fl_info.jpg" alt=""><p><i>2</i>기기 정보</p></div><div class="six__c" data-step="2" style="--d:0"><img src="assets/ui/fl_csv.jpg" alt=""><p><i>3</i>풍동 결과</p></div><div class="six__c" data-step="2" style="--d:140"><img src="assets/ui/fl_docs.jpg" alt=""><p><i>4</i>서류</p></div></div>
+  </section>
+  <section class="slide feat" data-loc="04  유속계" data-notes="첫 단계는 사진입니다. 노트북에 연결한 웹캠으로 프로그램 화면 안에서 바로 찍습니다. 왼쪽에 현장 점검표 여섯 칸이 있고, 지금 찍을 칸이 카메라 판에 크게 보입니다. 리모컨 아래 단추를 누르면 찍고 다음 칸으로, 위 단추는 방금 칸을 다시 찍습니다. 여섯 장이 다 있으면 성적서의 구조확인과 표시사항이 적합으로 채워집니다. 화면 속 유속계 그림은 시연용으로 지어낸 자료입니다.">
+<div class="hd a" style="--d:0"><h2>웹캠으로,<br><em>프로그램 화면 안에서 바로 찍습니다</em></h2></div>
+    <div class="two two--wide">
+      <div class="two__c"><div class="scr " data-step="1" style="--d:150;width:1040px;height:585px"><img src="assets/ui/fl_photo.jpg" alt=""><span class="mk" data-step="1" style="--d:400;left:140px;top:109px;width:198px;height:247px"><i>1</i></span><span class="mk" data-step="1" style="--d:400;left:354px;top:83px;width:676px;height:416px"><i>2</i></span><span class="mk" data-step="1" style="--d:400;left:715px;top:551px;width:186px;height:26px"><i>3</i></span></div></div>
+      <div class="two__c"><div class="cos"><div class="co" data-step="1" style="--d:200"><i>1</i><div><b>현장 점검표 6칸</b><span>유속계 · 형식승인표 · 증명서 · 채취부 1 · 2 · 소프트웨어 버전</span></div></div><div class="co" data-step="1" style="--d:310"><i>2</i><div><b>지금 찍을 칸을 크게</b><span>무엇을 찍는지 화면에 보여요</span></div></div><div class="co" data-step="1" style="--d:420"><i>3</i><div><b>리모컨 ▼ 찍고 다음</b><span>▲ 방금 칸 다시 찍기</span></div></div></div></div>
+    </div>
+  </section>
+  <section class="slide feat" data-loc="04  유속계" data-notes="풍동 결과입니다. 풍동 PC에서 넘어온 CSV를 정해진 폴더에서 4초마다 확인하고, 이 시험의 CSV 6개가 들어오면 저절로 계산해 허용 기준과 맞춰 봅니다. 반복성 2.0%, 직선성 5.0%, 설치방향 민감도 4.0% 이하가 기준입니다. 값을 누르면 계산에 쓴 원자료 표가 그대로 보여서 근거를 바로 확인할 수 있습니다.">
+<div class="hd a" style="--d:0"><h2>CSV 6개가 들어오면,<br><em>저절로 계산하고 판정합니다</em></h2></div>
+    <div class="two two--wide">
+      <div class="two__c"><div class="scr " data-step="1" style="--d:150;width:1040px;height:585px"><img src="assets/ui/fl_csv.jpg" alt=""><span class="mk" data-step="1" style="--d:400;left:146px;top:170px;width:200px;height:87px"><i>1</i></span><span class="mk" data-step="1" style="--d:400;left:357px;top:73px;width:683px;height:86px"><i>2</i></span><span class="mk" data-step="1" style="--d:400;left:369px;top:170px;width:658px;height:325px"><i>3</i></span></div></div>
+      <div class="two__c"><div class="cos"><div class="co" data-step="1" style="--d:200"><i>1</i><div><b>폴더를 4초마다</b><span>CSV 6개가 오면 저절로 넣어요</span></div></div><div class="co" data-step="1" style="--d:310"><i>2</i><div><b>세 시험 · 종합 판정</b><span>반복성 · 직선성 · 민감도를 허용 기준과</span></div></div><div class="co" data-step="1" style="--d:420"><i>3</i><div><b>근거 표 그대로</b><span>값을 누르면 원자료가 보여요</span></div></div></div></div>
+    </div>
+  </section>
+  <section class="slide feat" data-loc="04  유속계" data-notes="마지막은 서류입니다. 성적서는 직전 성적서와 같은 3쪽 Word 양식으로 만들고 PDF도 함께 만듭니다. 시험일지는 연구원님 계산용 엑셀 양식에 채우고, 로우 데이터 CSV 6개는 하나로 압축하고, Claydox에 넣을 엑셀 한 줄을 만듭니다. 이 넷이 다 되면 시험이 끝납니다. 계산은 실제 견본 CSV와 실제 양식으로 연구원님 엑셀이 계산한 값과 14칸 모두 같은지 맞춰 봤습니다.">
+<div class="hd a" style="--d:0"><h2>서류 넷이,<br><em>한 번에 만들어집니다</em></h2></div>
+    <div class="two two--wide">
+      <div class="two__c"><div class="scr " data-step="1" style="--d:150;width:1040px;height:585px"><img src="assets/ui/fl_docs.jpg" alt=""><span class="mk" data-step="1" style="--d:400;left:148px;top:146px;width:879px;height:52px"><i>1</i></span><span class="mk" data-step="1" style="--d:400;left:257px;top:220px;width:662px;height:300px"><i>2</i></span></div></div>
+      <div class="two__c"><div class="cos"><div class="co" data-step="1" style="--d:200"><i>1</i><div><b>서류 넷</b><span>성적서 · 시험일지 · rawdata 압축 · Claydox 엑셀 한 줄</span></div></div><div class="co" data-step="1" style="--d:310"><i>2</i><div><b>성적서 3쪽 미리 보기</b><span>Word · PDF — 직전 성적서와 같은 양식</span></div></div></div>
+        <div class="kpi" data-step="2"><b data-count="14">14</b><span>칸 모두 일치<br><small>연구원님 계산용 엑셀 ↔ 프로그램 계산</small></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide feat" data-loc="04  유속계" data-notes="과거 데이터 조회입니다. 기기번호만 넣으면 그 기기의 지난 검사가 나옵니다. 검사를 고르면 세 시험 결과, 만든 서류, 현장 사진까지 한 화면에서 보고, 서류를 누르면 그 파일이 바로 열립니다. 회사 내부 접수 엑셀을 한 번 넣어 두면 이 PC 밖에서 한 지난 검사도 함께 나옵니다.">
+<div class="hd a" style="--d:0"><h2>기기번호 하나로,<br><em>지난 검사가 다 나옵니다</em></h2></div>
+    <div class="two two--wide">
+      <div class="two__c"><div class="scr " data-step="1" style="--d:150;width:1040px;height:585px"><img src="assets/ui/fl_hist.jpg" alt=""><span class="mk" data-step="1" style="--d:400;left:140px;top:109px;width:224px;height:39px"><i>1</i></span><span class="mk" data-step="1" style="--d:400;left:382px;top:144px;width:635px;height:49px"><i>2</i></span><span class="mk" data-step="1" style="--d:400;left:382px;top:239px;width:474px;height:216px"><i>3</i></span></div></div>
+      <div class="two__c"><div class="cos"><div class="co" data-step="1" style="--d:200"><i>1</i><div><b>검사 이력</b><span>기기 DB · 이 PC 시험을 최근 순으로</span></div></div><div class="co" data-step="1" style="--d:310"><i>2</i><div><b>결과 세 값</b><span>반복성 · 직선성 · 민감도</span></div></div><div class="co" data-step="1" style="--d:420"><i>3</i><div><b>서류 · 사진</b><span>누르면 그 파일이 열려요</span></div></div></div></div>
+    </div>
+  </section>
+  <section class="slide vid" data-loc="05  결과" data-notes="시연 영상입니다. 실제 설치 파일을 실행하고, 실제 현장 사진 8장으로 처음부터 끝까지 진행했습니다. 접수번호와 수량으로 시험을 만들고, 세부번호 -1에 사진 폴더를 넣으면 바로 이 PC에서 읽습니다. 장비 화면 숫자 여섯 칸은 사진과 같은 값으로 들어갔고, 기록부가 없어 멈춘 직전 검사일은 증명서 사진을 보고 직접 넣었습니다. 확인하고 최종 출력을 누르면 엑셀, CSV, 사진 압축이 만들어집니다.">
     <div class="vt a"><h2>시연 ① <em>실제 현장 사진</em>으로, 처음부터 출력까지</h2><span>실제 설치 파일 · 1분 29초</span></div>
     <div class="vw a" style="--d:150"><video src="videos/sampling.webm" poster="videos/sampling.jpg" data-autoplay muted playsinline controls preload="auto"></video></div>
   </section>
-  <section class="slide vid" data-loc="04  결과" data-notes="두 번째 시연은 기기 메뉴입니다. 실제 기록부 스캔 PDF 8쪽, 장비 여덟 대 분량을 넣었습니다. 쪽마다 제조번호, 제작사, 형식승인번호, 검사일을 읽고, 확실하지 않은 칸은 비워 둡니다. 번호를 확인하고 한 번에 등록하면 기기 여덟 대가 직전 정도검사일과 함께 목록에 들어가고, 기기를 누르면 이력과 기록부 원본 쪽을 바로 볼 수 있습니다.">
+  <section class="slide vid" data-loc="05  결과" data-notes="두 번째 시연은 기기 메뉴입니다. 실제 기록부 스캔 PDF 8쪽, 장비 여덟 대 분량을 넣었습니다. 쪽마다 제조번호, 제작사, 형식승인번호, 검사일을 읽고, 확실하지 않은 칸은 비워 둡니다. 번호를 확인하고 한 번에 등록하면 기기 여덟 대가 직전 정도검사일과 함께 목록에 들어가고, 기기를 누르면 이력과 기록부 원본 쪽을 바로 볼 수 있습니다.">
     <div class="vt a"><h2>시연 ② <em>실제 기록부</em>로, 기기 등록</h2><span>실제 설치 파일 · 54초</span></div>
     <div class="vw a" style="--d:150"><video src="videos/kiki.webm" poster="videos/kiki.jpg" data-autoplay muted playsinline controls preload="auto"></video></div>
   </section>
-  <section class="slide numss" data-loc="04  결과" data-notes="결과를 숫자로 정리하겠습니다. 실사진 600칸에서 자동으로 넣은 값 중 틀린 값은 없었고, 74.8%를 자동으로 채웠습니다. 기록부는 실제 스캔 63칸에서 56칸을 맞게 읽고 7칸은 보류했으며 틀린 칸은 없었습니다. 출력 계산은 실제 Excel이 계산한 값과 1,703줄 모두 같았습니다.">
+  <section class="slide numss" data-loc="05  결과" data-notes="결과를 숫자로 정리하겠습니다. 실사진 600칸에서 자동으로 넣은 값 중 틀린 값은 없었고, 74.8%를 자동으로 채웠습니다. 기록부는 실제 스캔 63칸에서 56칸을 맞게 읽고 7칸은 보류했으며 틀린 칸은 없었습니다. 출력 계산은 실제 Excel이 계산한 값과 1,703줄 모두 같았습니다. 유속계는 실제 견본 CSV와 실제 양식으로 연구원님 계산용 엑셀과 14칸 모두 같았습니다.">
 <div class="hd a" style="--d:0"><h2>숫자로 확인했습니다</h2></div>
-    <div class="nums"><div class="nm nm--acc" data-step="1" style="--d:0"><b>0<small></small></b><p>자동 입력 중 오답</p><span>실사진 600칸</span></div><div class="nm" data-step="1" style="--d:140"><b>74.8<small>%</small></b><p>자동 입력</p><span>나머지는 사람이 확인</span></div><div class="nm nm--acc" data-step="2" style="--d:0"><b>0<small></small></b><p>기록부 틀린 칸</p><span>63칸 · 맞음 56 · 보류 7</span></div><div class="nm" data-step="2" style="--d:140"><b>1,703<small></small></b><p>엑셀 수식 일치</p><span>실제 Excel 계산과 대조한 줄</span></div></div>
+    <div class="nums"><div class="nm nm--acc" data-step="1" style="--d:0"><b>0<small></small></b><p>자동 입력 중 오답</p><span>실사진 600칸</span></div><div class="nm" data-step="1" style="--d:140"><b>74.8<small>%</small></b><p>자동 입력</p><span>나머지는 사람이 확인</span></div><div class="nm nm--acc" data-step="2" style="--d:0"><b>0<small></small></b><p>기록부 틀린 칸</p><span>63칸 · 맞음 56 · 보류 7</span></div><div class="nm" data-step="2" style="--d:140"><b>1,703<small></small></b><p>엑셀 수식 일치</p><span>시료 · 먼지 · 실제 Excel과 대조한 줄</span></div><div class="nm" data-step="2" style="--d:280"><b>14<small>칸</small></b><p>유속계 계산 일치</p><span>연구원님 계산용 엑셀과 대조</span></div></div>
   </section>
-  <section class="slide changes" data-loc="04  결과" data-notes="현장에서 달라지는 것은 세 가지입니다. 사진을 보고 옮겨 적던 일이, 프로그램이 채운 값을 확인하는 일로 바뀝니다. 잘못 옮겨 적어 숨어 있던 실수 대신, 모르는 칸은 빈칸으로 드러납니다. 그리고 사진 정리와 압축은 세부번호별로 자동으로 됩니다.">
+  <section class="slide changes" data-loc="05  결과" data-notes="현장에서 달라지는 것은 세 가지입니다. 사진을 보고 옮겨 적던 일이, 프로그램이 채운 값을 확인하는 일로 바뀝니다. 잘못 옮겨 적어 숨어 있던 실수 대신, 모르는 칸은 빈칸으로 드러납니다. 그리고 사진 정리와 압축, 유속계 서류는 프로그램이 자동으로 만듭니다.">
 <div class="hd a" style="--d:0"><h2>현장에서 달라지는,<br><em>세 가지</em></h2></div>
-    <div class="chs"><div class="ch" data-step="1"><div class="pr__i"><svg viewBox="0 0 48 48"><rect x="14" y="14" width="26" height="28" rx="3"/><path d="M34 14V8a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v26a2 2 0 0 0 2 2h4"/><path d="M20 24h14M20 31h10"/></svg></div><s>옮겨 적기</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>확인만</b></div><div class="ch" data-step="2"><div class="pr__i"><svg viewBox="0 0 48 48"><path d="M3 24s8-14 21-14 21 14 21 14-8 14-21 14S3 24 3 24z"/><circle cx="24" cy="24" r="6"/></svg></div><s>숨어 있던 실수</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>빈칸으로 드러남</b></div><div class="ch" data-step="3"><div class="pr__i"><svg viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z"/><path d="M30 4v10h10M22 10h4M22 16h4M22 22h4M21 28h6v7h-6z"/></svg></div><s>사진 정리</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>세부번호별 자동 압축</b></div></div>
+    <div class="chs"><div class="ch" data-step="1"><div class="pr__i"><svg viewBox="0 0 48 48"><rect x="14" y="14" width="26" height="28" rx="3"/><path d="M34 14V8a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v26a2 2 0 0 0 2 2h4"/><path d="M20 24h14M20 31h10"/></svg></div><s>옮겨 적기</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>확인만</b></div><div class="ch" data-step="2"><div class="pr__i"><svg viewBox="0 0 48 48"><path d="M3 24s8-14 21-14 21 14 21 14-8 14-21 14S3 24 3 24z"/><circle cx="24" cy="24" r="6"/></svg></div><s>숨어 있던 실수</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>빈칸으로 드러남</b></div><div class="ch" data-step="3"><div class="pr__i"><svg viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z"/><path d="M30 4v10h10M22 10h4M22 16h4M22 22h4M21 28h6v7h-6z"/></svg></div><s>사진 · 서류 정리</s><svg viewBox="0 0 48 48"><path d="M6 24h34M28 12l12 12-12 12"/></svg><b>자동으로</b></div></div>
   </section>
   <section class="slide open close" data-loc="" data-notes="앞에서 사람이 한 칸씩 옮겨 적던 그 사진, 그 칸입니다. 이제는 사진 폴더를 넣으면 여섯 칸이 사진과 같은 값으로 채워지고, 사람은 확인만 하면 됩니다.">
 <div class="hd a" style="--d:0"><h2>이제는,<br><em>사진을 넣으면 끝납니다</em></h2></div>
