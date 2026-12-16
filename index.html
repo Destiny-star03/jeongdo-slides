@@ -374,7 +374,7 @@ html.still .rows__g i { background: #ffe2c6; border-color: var(--acc); }
 .four .six__c p { margin-top: 10px; }
 
 
-/* 기승전결 장 */
+/* 요청 · 처음 판 · 줄인 것 · 피드백 장 */
 .rqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 10px; }
 .rqc { background: var(--card); border: 1px solid var(--line2); border-radius: 22px; padding: 60px 48px; min-height: 600px; display: flex; flex-direction: column; }
 .rqc > i { font-style: normal; width: 64px; height: 64px; border-radius: 50%; background: var(--acc); color: #10263b; font-size: 32px; font-weight: 700; display: grid; place-items: center; }
@@ -451,6 +451,16 @@ html.still .rows__g i { background: #ffe2c6; border-color: var(--acc); }
 .otl--acc .otl__h i { background: var(--acc); }
 .otl--acc em { color: #10263b; background: var(--acc); }
 
+/* 목차 — 보통 목차처럼 */
+.tocs { justify-content: center; }
+.tc { display: grid; grid-template-columns: 420px 1fr; gap: 60px; align-items: start; }
+.tc__h { font-size: 96px; font-weight: 700; letter-spacing: -.02em; padding-top: 10px; }
+.tc__l { list-style: none; border-top: 2px solid var(--line2); }
+.tc__l li { display: flex; align-items: baseline; gap: 44px; padding: 34px 10px; border-bottom: 1px solid var(--line2); }
+.tc__l i { font-style: normal; font-size: 56px; font-weight: 700; color: var(--acc); width: 90px; flex: none; font-variant-numeric: tabular-nums; }
+.tc__l b { display: block; font-size: 46px; line-height: 1.2; }
+.tc__l span { display: block; margin-top: 12px; font-size: 26px; color: var(--t2); }
+
 /* 두 과제 */
 .tp { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .tp__c { background: var(--card); border: 1px solid var(--line2); border-radius: 24px; padding: 44px 48px; }
@@ -517,9 +527,10 @@ body.editing [data-ed] { outline: 2px dashed var(--acc); outline-offset: 4px; }
     </div>
   </section>
   <section class="slide tocs" data-loc="" data-notes="오늘은 과제 두 개로 나눠 말씀드리겠습니다. 과제 1은 한인규 연구원님의 시료채취 · 먼지, 과제 2는 홍남선 연구원님의 유속계입니다. 과제마다 연구원님의 요청, 저희가 처음 만든 것, 미팅에서 함께 줄이고 바꾼 과정, 최종본과 시연 순서이고, 마지막에 두 과제를 함께 정리하겠습니다.">
-<div class="hd a" style="--d:0"><h2>목차</h2></div>
-    <div class="tp"><div class="tp__c a" style="--d:150"><span class="tp__k">과제 1</span><b>시료채취 · 먼지</b><p>한인규 연구원님</p><ol><li><i>기</i>요청</li><li><i>승</i>처음 만든 것 · OCR 연구</li><li><i>전</i>함께 줄인 것</li><li><i>결</i>최종본 · 시연 · 숫자</li></ol></div><div class="tp__c a" style="--d:310"><span class="tp__k">과제 2</span><b>유속계</b><p>홍남선 연구원님</p><ol><li><i>기</i>요청</li><li><i>승</i>처음 만든 것</li><li><i>전</i>함께 줄인 것</li><li><i>결</i>최종본 · 시연</li></ol></div></div>
-    <div class="tp__end a" style="--d:520"><i>마무리</i>두 과제 공통 — 달라지는 것 · 피드백</div>
+    <div class="tc">
+      <h2 class="tc__h a">목차</h2>
+      <ol class="tc__l"><li class="a" style="--d:150"><i>01</i><div><b>만들면서 지킨 원칙</b><span>두 과제 공통</span></div></li><li class="a" style="--d:270"><i>02</i><div><b>과제 1 · 시료채취 · 먼지</b><span>한인규 연구원님 — 요청 · 처음 만든 것 · OCR 연구 · 함께 줄인 것 · 최종본과 시연</span></div></li><li class="a" style="--d:390"><i>03</i><div><b>과제 2 · 유속계</b><span>홍남선 연구원님 — 요청 · 처음 만든 것 · 함께 줄인 것 · 최종본과 시연</span></div></li><li class="a" style="--d:510"><i>04</i><div><b>마무리</b><span>달라지는 것 · 피드백</span></div></li></ol>
+    </div>
   </section>
   <section class="slide prin" data-loc="두 과제 공통" data-notes="만들면서 세 가지를 지켰습니다. 첫째, 모든 처리는 이 PC 안에서 인터넷 없이 합니다. 둘째, 확실하지 않으면 값을 넣지 않고 멈춥니다. 틀린 값이 들어가는 것보다 빈칸이 낫기 때문입니다. 셋째, 기록부와 사진에서 실제로 쓰는 칸만 읽습니다.">
 <div class="hd a" style="--d:0"><h2>만들면서 지킨,<br><em>세 가지 원칙</em></h2></div>
