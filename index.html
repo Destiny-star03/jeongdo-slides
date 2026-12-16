@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정도현장 최신판 발표</title>
+<style>
+/* =====================================================================
+   글꼴 — 앱과 같은 Pretendard(SIL OFL 1.1, fonts/Pretendard-OFL.txt). 인터넷 없이 열린다.
+   ===================================================================== */
+@font-face { font-family: "Pretendard"; font-weight: 400; font-display: block; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-display: block; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-display: block; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
+
+/* =====================================================================
+   토큰 — 정도현장 앱 ui/src/styles/jd/tokens.css 값을 그대로 옮김
+   (모눈 용지 · 명판 머리줄 · 칸 상태 색 · 움직임 곡선)
+   ===================================================================== */
+:root {
+  color-scheme: light;
+  --ink-1:#fbfcfd; --ink-2:#f4f6f9; --ink-3:#ecf0f4; --ink-4:#e2e7ee; --ink-5:#d5dce5; --ink-6:#c3ccd8;
+  --ink-7:#a7b3c2; --ink-8:#7f8b9b; --ink-9:#5f6b7b; --ink-10:#4b5665; --ink-11:#343e4b; --ink-12:#141c27;
+  --ktl-1:#f2f7fb; --ktl-2:#e6f0f8; --ktl-3:#d2e4f2; --ktl-4:#b8d3ea; --ktl-5:#93bcde; --ktl-6:#5f9bcb;
+  --ktl-7:#1f74ad; --ktl-8:#005e9a; --ktl-9:#004f83; --ktl-10:#00426d; --ktl-11:#003458; --ktl-12:#0b2338;
+
+  --text: var(--ink-12); --text-2: var(--ink-10); --text-3: var(--ink-9); --text-off: var(--ink-7);
+  --line: var(--ink-4); --line-grid: var(--ink-5); --line-strong: var(--ink-6);
+  --accent: var(--ktl-8); --accent-text: var(--ktl-9); --accent-soft: var(--ktl-1); --accent-soft-2: var(--ktl-2); --accent-line: var(--ktl-4);
+
+  --done:#17784a; --done-bg:#e8f5ee; --done-line:#b9e0c9; --done-flash: rgb(23 120 74 / .22);
+  --check:#9a5800; --check-bg:#fdf3e1; --check-line:#efd09a; --check-mark:#b86e00;
+  --retake:#bf3329; --retake-bg:#fcecea; --retake-line:#f1c1bb; --retake-tint:#fff7f6;
+
+  --head-bg: var(--ktl-11); --head-text:#fff; --head-text-2: rgb(255 255 255 / .76); --head-text-3: rgb(255 255 255 / .56);
+  --head-line: rgb(255 255 255 / .18); --head-mark: var(--ktl-4); --head-done:#7fd1a5;
+
+  --layer-app: var(--ink-2); --layer-sheet:#fff; --layer-sunken: var(--ink-3); --layer-band: var(--ktl-1);
+  --photo:#0e141b; --photo-2:#18202a; --photo-3:#232d39; --roi: var(--ktl-5);
+  --xl-yellow:#fff3bf;
+
+  --r-1:4px; --r-2:6px; --r-3:8px; --r-5:12px;
+  --font: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+
+  /* 움직임 — 앱 곡선 그대로, 발표용으로 시간만 늘림 */
+  --ease-std: cubic-bezier(.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(.05, .7, .1, 1);
+  --ease-exit: cubic-bezier(.3, 0, .8, .15);
+  --t-enter: 560ms; --t-base: 380ms; --t-flash: 520ms;
+
+  --stage-bg: var(--ink-12);
+  --slide-bg: var(--layer-app);
+  --head-h: 76px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* =====================================================================
+   고정 16:9 무대 (frontend-slides viewport-base.css 전체)
+   ===================================================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; background: #fff; }
+  .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+  .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* =====================================================================
+   바탕 — 앱의 모눈 용지(8px 가는 선 · 40px 굵은 선). 그라데이션 없이 SVG 무늬만.
+   ===================================================================== */
+body { font-family: var(--font); color: var(--text); font-feature-settings: "tnum" 0; -webkit-font-smoothing: antialiased; }
+.deck-stage { font-family: var(--font); }
+.slide { padding-top: var(--head-h); }
+.slide::before {
+  content: ""; position: absolute; inset: var(--head-h) 0 0 0; pointer-events: none; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='%23d5dce5'%3E%3Crect width='40' height='1'/%3E%3Crect width='1' height='40'/%3E%3C/g%3E%3Cg fill='%23e2e7ee'%3E%3Crect y='8' width='40' height='1'/%3E%3Crect y='16' width='40' height='1'/%3E%3Crect y='24' width='40' height='1'/%3E%3Crect y='32' width='40' height='1'/%3E%3Crect x='8' width='1' height='40'/%3E%3Crect x='16' width='1' height='40'/%3E%3Crect x='24' width='1' height='40'/%3E%3Crect x='32' width='1' height='40'/%3E%3C/g%3E%3C/svg%3E");
+}
+.slide > .body { position: relative; height: calc(1080px - var(--head-h)); padding: 56px 104px 64px; display: flex; flex-direction: column; }
+.tnum { font-feature-settings: "tnum" 1; }
+
+/* =====================================================================
+   머리줄 — 앱과 같은 네이비 명판 머리줄. 무대 위에 늘 떠 있고 단계 레일이 발표 진행을 보인다.
+   ===================================================================== */
+.head { position: absolute; left: 0; top: 0; width: 1920px; height: var(--head-h); z-index: 50; background: var(--head-bg); color: var(--head-text); display: flex; align-items: center; }
+.head__plate { height: 100%; background: #fff; display: flex; align-items: center; padding: 0 22px; }
+.head__plate img { height: 34px; width: auto; display: block; }
+.head__app { display: flex; align-items: center; gap: 14px; padding: 0 28px; font-weight: 700; font-size: 24px; letter-spacing: -.01em; }
+.head__app img { width: 34px; height: 34px; }
+.head__app small { font-weight: 400; font-size: 20px; color: var(--head-text-2); }
+.rail { margin-left: auto; display: flex; align-items: center; gap: 0; height: 100%; }
+.rail__step { display: flex; align-items: center; gap: 12px; font-size: 20px; color: var(--head-text-3); transition: color var(--t-base) var(--ease-std); }
+.rail__dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--head-line); display: grid; place-items: center; font-size: 14px; font-weight: 700; transition: all var(--t-base) var(--ease-std); }
+.rail__seg { width: 76px; height: 2px; margin: 0 18px; background: var(--head-line); position: relative; overflow: hidden; }
+.rail__seg i { position: absolute; inset: 0; background: var(--head-done); transform: scaleX(0); transform-origin: left; transition: transform var(--t-enter) var(--ease-std); }
+.rail__step.is-done { color: var(--head-text-2); }
+.rail__step.is-done .rail__dot { background: var(--head-done); border-color: var(--head-done); color: var(--ktl-11); }
+.rail__step.is-now { color: var(--head-text); font-weight: 600; }
+.rail__step.is-now .rail__dot { border-color: var(--head-mark); box-shadow: 0 0 0 4px rgb(184 211 234 / .25); color: var(--head-text); }
+.rail__seg.is-done i { transform: scaleX(1); }
+.head__page { padding: 0 32px 0 48px; font-size: 22px; color: var(--head-text-2); font-feature-settings: "tnum" 1; }
+.head__page b { color: var(--head-text); font-weight: 700; }
+.progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--head-mark); transform-origin: left; transition: transform var(--t-enter) var(--ease-std); width: 100%; }
+
+/* =====================================================================
+   글자 · 부품 — 앱의 판 · 칩 · 칸 모양
+   ===================================================================== */
+.eyebrow { font-size: 24px; font-weight: 600; color: var(--accent-text); display: flex; align-items: center; gap: 12px; letter-spacing: .02em; }
+.eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--accent); border-radius: 2px; }
+h2 { font-size: 58px; font-weight: 700; letter-spacing: -.025em; line-height: 1.18; margin-top: 14px; }
+h2 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 28px; color: var(--text-2); margin-top: 14px; line-height: 1.5; }
+.sheet { background: var(--layer-sheet); border: 1px solid var(--line); border-radius: var(--r-3); }
+.sheet--sunken { background: var(--layer-sunken); border-color: var(--line); }
+.label { font-size: 20px; font-weight: 600; color: var(--text-3); letter-spacing: .02em; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: var(--r-1); font-size: 21px; font-weight: 600; border: 1px solid var(--line); background: var(--ink-1); color: var(--text-2); white-space: nowrap; }
+.chip--done { background: var(--done-bg); border-color: var(--done-line); color: var(--done); }
+.chip--check { background: var(--check-bg); border-color: var(--check-line); color: var(--check); }
+.chip--retake { background: var(--retake-bg); border-color: var(--retake-line); color: var(--retake); }
+.chip--accent { background: var(--accent-soft-2); border-color: var(--accent-line); color: var(--accent-text); }
+.chip--dark { background: var(--ktl-11); border-color: var(--ktl-11); color: #fff; }
+.kbd { display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: var(--r-1); border: 1px solid var(--line-strong); border-bottom-width: 3px; background: #fff; font-size: 20px; font-weight: 700; color: var(--text-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 26px; border-radius: var(--r-2); background: var(--accent); color: #fff; font-size: 22px; font-weight: 600; }
+.btn--ghost { background: #fff; color: var(--text); border: 1px solid var(--line-strong); }
+.muted { color: var(--text-3); }
+.foot { position: absolute; left: 104px; right: 104px; bottom: 26px; font-size: 18px; color: var(--text-3); display: flex; gap: 24px; }
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: -.12em; }
+
+/* 엑셀 한 줄 — 앱의 칸(머리글 띠 + 값) */
+.xl { display: grid; border: 1px solid var(--line-grid); border-radius: var(--r-2); overflow: hidden; background: #fff; }
+.xl__h { background: var(--layer-band); color: var(--ink-10); font-size: 19px; font-weight: 600; padding: 12px 16px; border-right: 1px solid var(--line-grid); border-bottom: 1px solid var(--line-grid); white-space: nowrap; }
+.xl__v { position: relative; font-size: 25px; font-weight: 600; padding: 18px 16px; border-right: 1px solid var(--line-grid); font-feature-settings: "tnum" 1; white-space: nowrap; min-height: 72px; }
+.xl__h:last-child, .xl__v:last-child { border-right: 0; }
+.xl__col { letter-spacing: .04em; font-size: 16px; color: var(--ink-8); background: var(--layer-sunken); padding: 6px 16px; border-right: 1px solid var(--line-grid); border-bottom: 1px solid var(--line-grid); text-align: center; }
+
+/* 칸 상태(앱 SPEC 6장) — 주황 삼각 = 맞춰 볼 칸, 주황 밑줄 = 넣을 칸, 연필 = 고침, 빨강 = 막힘 */
+.st-check::before { content: ""; position: absolute; right: 0; top: 0; border-style: solid; border-width: 0 14px 14px 0; border-color: transparent var(--check-mark) transparent transparent; }
+.st-need::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 10px; height: 3px; background: var(--check-mark); border-radius: 2px; }
+.st-block { box-shadow: inset 0 0 0 2px var(--retake); background: var(--retake-tint); }
+.st-done { color: var(--done); }
+
+/* =====================================================================
+   움직임 — 슬라이드가 보일 때(.visible) 시작. transform · opacity 만.
+   data 대신 style="--d:밀리초" 로 늦춤을 준다.
+   ===================================================================== */
+@keyframes up { from { opacity: 0; transform: translateY(22px); } }
+@keyframes down { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes left { from { opacity: 0; transform: translateX(-36px); } }
+@keyframes right { from { opacity: 0; transform: translateX(36px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes outfade { to { opacity: 0; } }
+@keyframes dim { to { opacity: .38; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.86); } 70% { opacity: 1; transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes scalex { from { transform: scaleX(0); } }
+@keyframes scaley { from { transform: scaleY(0); } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes press { 0%, 100% { transform: scale(1); } 40% { transform: scale(.9); background: var(--accent-soft-2); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(0 94 154 / .35); } 100% { box-shadow: 0 0 0 18px rgb(0 94 154 / 0); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes travel { from { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } to { transform: translateX(var(--dist)); opacity: 0; } }
+
+.slide.visible .a-up     { animation: up var(--t-enter) var(--ease-enter) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-down   { animation: down var(--t-enter) var(--ease-enter) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-left   { animation: left var(--t-enter) var(--ease-enter) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-right  { animation: right var(--t-enter) var(--ease-enter) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-fade   { animation: fade var(--t-enter) var(--ease-std) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-pop    { animation: pop 460ms var(--ease-enter) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-out    { animation: out var(--t-base) var(--ease-exit) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-dim    { animation: dim var(--t-base) var(--ease-std) forwards; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-outfade{ animation: outfade var(--t-base) var(--ease-exit) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-x      { animation: scalex 700ms var(--ease-std) both; transform-origin: left center; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-y      { animation: scaley 700ms var(--ease-std) both; transform-origin: center bottom; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-type   { animation: type 900ms steps(14, end) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-draw   { stroke-dasharray: var(--len, 400); stroke-dashoffset: var(--len, 400); animation: draw 700ms var(--ease-std) forwards; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-shake  { animation: shake 420ms var(--ease-std) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slide.visible .a-pulse  { animation: pulse 900ms var(--ease-std) 3 both; animation-delay: calc(var(--d, 0) * 1ms); }
+/* 값 칸 번쩍 — 앱 mo-fill(옅은 파랑 덮개가 빠짐) */
+.fl { position: relative; }
+.fl::after { content: ""; position: absolute; inset: 0; background: var(--accent-soft-2); opacity: 0; pointer-events: none; }
+.fl--ok::after { background: var(--done-flash); }
+.fl--bad::after { background: var(--retake-bg); }
+.slide.visible .fl::after { animation: flash var(--t-flash) var(--ease-std) both; animation-delay: calc(var(--f, var(--d, 0)) * 1ms); }
+/* 펼쳐진 상태로 바로 보기(인쇄 · PDF) */
+@media print { .slide * { animation: none !important; } }
+/* ?still — 움직임 없이 끝 모습(점검 · PDF용) */
+html.still .slide *, html.still .slide *::before, html.still .slide *::after { animation: none !important; transition: none !important; }
+html.still .a-out, html.still .a-outfade { display: none; }
+html.still .a-dim { opacity: .38; }
+html.still .a-draw { stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }
+html.still .pkg--one { display: none; }
+html.still .head * { transition: none !important; }
+html.still .pipe__pkt, html.still .shutter, html.still .fl::after { opacity: 0 !important; }
+
+/* =====================================================================
+   1 · 표지
+   ===================================================================== */
+.cover .body { justify-content: center; padding-top: 40px; }
+.cover__mark { display: flex; align-items: center; gap: 22px; }
+.cover__mark img { width: 84px; height: 84px; }
+.cover__mark span { font-size: 30px; font-weight: 600; color: var(--accent-text); }
+.cover h1 { font-size: 104px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; margin-top: 34px; }
+.cover h1 em { font-style: normal; color: var(--accent); }
+.cover .lede { font-size: 34px; margin-top: 26px; }
+.cover__row { margin-top: 70px; width: 1500px; }
+.cover__row .xl { grid-template-columns: 300px 220px 240px 230px 200px 1fr; }
+.cover__meta { position: absolute; right: 104px; top: 96px; text-align: right; font-size: 24px; color: var(--text-2); line-height: 1.7; }
+.cover__meta b { color: var(--text); }
+
+/* =====================================================================
+   2 · 순서
+   ===================================================================== */
+.toc { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.toc__card { padding: 36px 34px 40px; min-height: 420px; position: relative; overflow: hidden; }
+.toc__num { font-size: 88px; font-weight: 700; color: var(--ktl-3); line-height: 1; font-feature-settings: "tnum" 1; }
+.toc__card h3 { font-size: 36px; font-weight: 700; margin-top: 26px; letter-spacing: -.02em; }
+.toc__card p { font-size: 23px; color: var(--text-2); margin-top: 16px; line-height: 1.55; }
+.toc__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); }
+
+/* =====================================================================
+   3 · 정도현장이란(흐름)
+   ===================================================================== */
+.pipe { position: relative; margin-top: 90px; height: 330px; }
+.pipe__line { position: absolute; left: 190px; right: 190px; top: 96px; height: 4px; background: var(--line-strong); border-radius: 2px; }
+.pipe__line i { position: absolute; inset: 0; background: var(--accent); border-radius: 2px; }
+.pipe__pkt { position: absolute; left: 172px; top: 84px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--ktl-3); --dist: 1340px; opacity: 0; }
+.slide.visible .pipe__pkt { animation: travel 2600ms var(--ease-std) 1800ms both; }
+.pipe__nodes { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
+.pipe__node { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pipe__ico { width: 196px; height: 196px; border-radius: 28px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; position: relative; }
+.pipe__ico svg { width: 92px; height: 92px; }
+.pipe__node h3 { font-size: 32px; font-weight: 700; margin-top: 30px; }
+.pipe__node p { font-size: 22px; color: var(--text-2); margin-top: 10px; line-height: 1.5; }
+.facts { display: flex; gap: 18px; margin-top: 76px; justify-content: center; }
+.facts .chip { height: 52px; font-size: 24px; padding: 0 22px; }
+
+/* =====================================================================
+   4 · 0.1.8(저번 판)
+   ===================================================================== */
+.split { display: grid; grid-template-columns: 860px 1fr; gap: 64px; margin-top: 44px; align-items: start; }
+.win { overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 48px rgb(11 35 56 / .10); }
+.win__head { height: 58px; background: var(--head-bg); display: flex; align-items: center; color: #fff; }
+.win__plate { height: 100%; background: #fff; padding: 0 14px; display: flex; align-items: center; }
+.win__plate img { height: 22px; }
+.win__menu { display: flex; gap: 4px; padding-left: 16px; }
+.win__menu span { font-size: 19px; padding: 8px 14px; border-radius: var(--r-2); color: var(--head-text-2); }
+.win__menu span.on { color: #fff; box-shadow: inset 0 -3px 0 var(--head-mark); border-radius: 0; }
+.win__body { padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; background: var(--layer-app); flex: 1; }
+.win__row { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-2); padding: 16px 20px; font-size: 22px; }
+.win__row .muted { margin-left: auto; font-size: 19px; }
+.win__plus { border: 1px dashed var(--line-strong); color: var(--text-3); justify-content: center; background: transparent; }
+.issues { display: flex; flex-direction: column; gap: 18px; }
+.issue { display: grid; grid-template-columns: 30px 1fr; gap: 18px; align-items: start; padding: 22px 26px; position: relative; }
+.issue b { font-size: 27px; font-weight: 700; display: block; }
+.issue span { font-size: 21px; color: var(--text-2); display: block; margin-top: 6px; line-height: 1.5; }
+.tri { width: 0; height: 0; border-style: solid; border-width: 0 22px 22px 0; border-color: transparent var(--check-mark) transparent transparent; margin-top: 6px; }
+
+/* =====================================================================
+   5 · 연구원 요구사항
+   ===================================================================== */
+.voices { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.voice { padding: 30px 34px 34px; }
+.voice__who { display: flex; align-items: center; gap: 16px; }
+.voice__av { width: 64px; height: 64px; border-radius: 50%; background: var(--ktl-11); color: #fff; display: grid; place-items: center; font-size: 28px; font-weight: 700; }
+.voice__who b { font-size: 30px; }
+.voice__who span { font-size: 21px; color: var(--text-3); display: block; }
+.voice ul { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.voice li { font-size: 24px; padding: 14px 18px; background: var(--ink-1); border: 1px solid var(--line); border-radius: var(--r-2); display: flex; gap: 14px; align-items: baseline; }
+.voice li small { margin-left: auto; font-size: 18px; color: var(--text-3); white-space: nowrap; }
+.quote { margin-top: 22px; padding: 22px 26px; border-left: 5px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--r-2) var(--r-2) 0; font-size: 27px; font-weight: 600; color: var(--ktl-10); }
+.quote small { display: block; font-size: 19px; font-weight: 400; color: var(--text-3); margin-top: 6px; }
+
+/* =====================================================================
+   6 · 한눈에 비교 표
+   ===================================================================== */
+.cmp { margin-top: 34px; display: grid; grid-template-columns: 250px 1fr 80px 1fr; font-size: 25px; }
+.cmp__h { font-size: 21px; font-weight: 600; color: var(--text-3); padding: 0 22px 12px; }
+.cmp__h--new { color: var(--accent-text); }
+.cmp__r { display: contents; }
+.cmp__r > div { padding: 15px 22px; border-top: 1px solid var(--line); display: flex; align-items: center; min-height: 72px; }
+.cmp__k { font-weight: 700; }
+.cmp__old { color: var(--text-3); position: relative; }
+.cmp__arr { justify-content: center; color: var(--accent); }
+.cmp__arr svg { width: 36px; height: 20px; }
+.cmp__new { font-weight: 600; background: #fff; }
+.cmp__new.fl::after { background: var(--accent-soft-2); }
+
+/* =====================================================================
+   7 · 9단계 → 6단계
+   ===================================================================== */
+.old9 { display: flex; gap: 10px; margin-top: 34px; align-items: center; }
+.old9 span { font-size: 19px; padding: 10px 14px; border-radius: var(--r-2); background: var(--ink-3); color: var(--text-3); border: 1px solid var(--line); white-space: nowrap; }
+.old9 b { font-size: 20px; color: var(--text-3); margin-right: 8px; white-space: nowrap; }
+.steps6 { margin-top: 46px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; position: relative; }
+.steps6__track { position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 35px; height: 4px; background: var(--line-strong); }
+.steps6__track i { position: absolute; inset: 0; background: var(--done); }
+.st6 { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 14px; position: relative; }
+.st6__dot { width: 74px; height: 74px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); display: grid; place-items: center; font-size: 30px; font-weight: 700; color: var(--accent); position: relative; z-index: 1; }
+.st6 h4 { font-size: 27px; margin-top: 22px; font-weight: 700; line-height: 1.3; }
+.st6 p { font-size: 20px; color: var(--text-2); margin-top: 10px; line-height: 1.5; }
+.st6 .card { margin-top: 18px; width: 100%; padding: 14px; font-size: 19px; color: var(--text-2); text-align: left; line-height: 1.45; min-height: 128px; }
+
+/* =====================================================================
+   8 · 새 시험 · 세부번호 방
+   ===================================================================== */
+.newtest { display: grid; grid-template-columns: 760px 1fr; gap: 70px; margin-top: 40px; }
+.dlg { padding: 34px 38px 38px; box-shadow: 0 24px 60px rgb(11 35 56 / .12); }
+.dlg h3 { font-size: 32px; font-weight: 700; }
+.fld { margin-top: 26px; }
+.fld .label { display: block; margin-bottom: 10px; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-2); overflow: hidden; }
+.seg span { font-size: 23px; padding: 12px 30px; }
+.seg span.on { background: var(--accent); color: #fff; font-weight: 600; }
+.inp { height: 64px; border: 1px solid var(--line-strong); border-radius: var(--r-2); display: flex; align-items: center; padding: 0 20px; font-size: 28px; font-weight: 600; font-feature-settings: "tnum" 1; background: #fff; position: relative; }
+.inp--focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ktl-3); }
+.stepper { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line-strong); border-radius: var(--r-2); overflow: hidden; }
+.stepper b { width: 120px; text-align: center; font-size: 34px; font-feature-settings: "tnum" 1; }
+.stepper span { width: 64px; height: 64px; display: grid; place-items: center; background: var(--ink-2); font-size: 22px; color: var(--text-2); border-left: 1px solid var(--line); }
+.stepper span.up { position: relative; }
+.slide.visible .stepper span.up { animation: press 260ms var(--ease-std) 4; animation-delay: 1500ms; }
+.dlg__go { margin-top: 34px; display: flex; gap: 14px; }
+.slide.visible .dlg__go .btn:last-child { animation: press 300ms var(--ease-std) both; animation-delay: 2700ms; }
+.rooms { display: flex; flex-direction: column; gap: 12px; }
+.rooms__head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+.rooms__head b { font-size: 26px; }
+.rooms__head span { font-size: 21px; }
+.room { display: grid; grid-template-columns: 300px 1fr 150px; align-items: center; gap: 18px; height: 78px; padding: 0 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-2); font-size: 26px; font-weight: 600; font-feature-settings: "tnum" 1; }
+.room__pg { display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--done); font-weight: 600; }
+.room__pg svg { width: 28px; height: 34px; }
+.room .chip { justify-self: end; }
+.pdfpile { display: flex; align-items: center; gap: 14px; font-size: 22px; color: var(--text-2); margin-top: 10px; }
+
+/* =====================================================================
+   9 · 사진은 고른 방에만
+   ===================================================================== */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 40px; }
+.ba__p { padding: 28px 32px 32px; position: relative; min-height: 560px; }
+.ba__tag { display: flex; align-items: center; gap: 14px; }
+.ba__tag b { font-size: 28px; }
+.ba svg.map { width: 100%; height: 300px; margin-top: 14px; }
+.ba__note { font-size: 22px; color: var(--text-2); line-height: 1.5; margin-top: 6px; }
+.dupe { width: 640px; margin: 4px 0 16px auto; padding: 18px 24px; box-shadow: 0 18px 44px rgb(11 35 56 / .16); border-left: 4px solid var(--check-mark); }
+.dupe b { font-size: 25px; display: block; }
+.dupe p { font-size: 20px; color: var(--text-2); margin-top: 10px; line-height: 1.5; }
+
+/* =====================================================================
+   10 · 읽을 것만 읽는다
+   ===================================================================== */
+.read { display: grid; grid-template-columns: 640px 1fr; gap: 64px; margin-top: 36px; }
+.cut { display: flex; flex-direction: column; gap: 16px; }
+.cut__i { padding: 22px 26px; position: relative; }
+.cut__i b { font-size: 27px; position: relative; display: inline-block; }
+.cut__i b::after { content: ""; position: absolute; left: -4px; right: -4px; top: 54%; height: 3px; background: var(--retake); transform-origin: left; }
+.slide.visible .cut__i b::after { animation: scalex 520ms var(--ease-std) both; animation-delay: calc(var(--d, 0) * 1ms + 420ms); }
+.cut__i span { display: block; font-size: 20px; color: var(--text-3); margin-top: 6px; }
+.rec { padding: 26px 30px; position: relative; }
+.rec__title { font-size: 22px; font-weight: 700; text-align: center; letter-spacing: .3em; color: var(--text-2); }
+.rec__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 16px; border: 1px solid var(--line-strong); }
+.rec__grid div { font-size: 19px; padding: 10px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--text-2); position: relative; }
+.rec__grid div:nth-child(3n) { border-right: 0; }
+.rec__grid div i { font-style: normal; display: block; font-size: 22px; font-weight: 600; color: var(--text); margin-top: 2px; font-feature-settings: "tnum" 1; }
+.roi { position: absolute; inset: -3px; border: 3px solid var(--accent); border-radius: 3px; pointer-events: none; }
+.rec__tbl { margin-top: 18px; border: 1px solid var(--line-strong); }
+.rec__tr { display: grid; grid-template-columns: 70px 220px 1fr; font-size: 19px; height: 40px; align-items: center; border-bottom: 1px solid var(--line); position: relative; color: var(--text-2); font-feature-settings: "tnum" 1; }
+.rec__tr:last-child { border-bottom: 0; }
+.rec__tr > span { padding: 0 12px; }
+.rec__tr.mid { color: var(--ink-7); }
+.rec__tr.mid::after { content: ""; position: absolute; inset: 0; background: var(--ink-3); opacity: .8; }
+.score { display: flex; gap: 18px; margin-top: 26px; }
+.score__c { flex: 1; padding: 18px 22px; display: flex; align-items: baseline; gap: 14px; }
+.score__c b { font-size: 54px; font-weight: 700; font-feature-settings: "tnum" 1; line-height: 1; }
+.score__c span { font-size: 21px; color: var(--text-2); }
+
+/* =====================================================================
+   11 · LCD 판독 모델
+   ===================================================================== */
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 46px; }
+.met { padding: 30px 30px 32px; }
+.met h4 { font-size: 25px; font-weight: 700; }
+.met h4 small { display: block; font-size: 19px; color: var(--text-3); font-weight: 400; margin-top: 4px; }
+.bars { display: flex; align-items: flex-end; gap: 34px; height: 300px; margin-top: 26px; padding: 0 12px; border-bottom: 2px solid var(--line-strong); }
+.bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar__v { font-size: 34px; font-weight: 700; font-feature-settings: "tnum" 1; margin-bottom: 10px; }
+.bar__b { width: 100%; border-radius: 6px 6px 0 0; background: var(--ink-6); }
+.bar--new .bar__b { background: var(--accent); }
+.bar--new .bar__v { color: var(--accent); }
+.bar__l { display: flex; gap: 34px; padding: 12px 12px 0; }
+.bar__l span { flex: 1; text-align: center; font-size: 19px; color: var(--text-3); }
+.met__d { margin-top: 18px; font-size: 22px; font-weight: 600; }
+.met__d.good { color: var(--done); }
+
+/* =====================================================================
+   12 · 틀린 값보다 빈칸
+   ===================================================================== */
+.rule { margin-top: 60px; }
+.rule .xl { grid-template-columns: repeat(6, 1fr); }
+.rule .xl__v { min-height: 86px; display: flex; align-items: center; }
+.lay { position: relative; display: block; width: 100%; height: 34px; }
+.lay > span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 70px; }
+.lg { padding: 24px 26px; display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: center; }
+.lg__cell { position: relative; width: 76px; height: 56px; border: 1px solid var(--line-grid); background: #fff; border-radius: 3px; display: grid; place-items: center; font-size: 20px; font-weight: 600; }
+.lg b { font-size: 24px; display: block; }
+.lg span { font-size: 19px; color: var(--text-2); display: block; margin-top: 4px; line-height: 1.45; }
+.okbar { margin-top: 30px; display: flex; align-items: center; gap: 22px; }
+
+/* =====================================================================
+   13 · 허용 오차 · 적부(엑셀 수식)
+   ===================================================================== */
+.xlwin { margin-top: 38px; overflow: hidden; box-shadow: 0 18px 48px rgb(11 35 56 / .10); }
+.xlwin__bar { display: flex; align-items: center; height: 60px; border-bottom: 1px solid var(--line); background: #fff; }
+.xlwin__ref { width: 110px; text-align: center; font-size: 21px; font-weight: 600; border-right: 1px solid var(--line); height: 100%; display: grid; place-items: center; color: var(--text-2); }
+.xlwin__fx { padding: 0 18px; font-style: italic; color: var(--text-3); font-size: 22px; border-right: 1px solid var(--line); height: 100%; display: grid; place-items: center; }
+.xlwin__f { padding: 0 22px; font-size: 24px; font-family: Consolas, "Cascadia Mono", monospace; color: var(--text); position: relative; flex: 1; height: 100%; }
+.xlwin__f > span { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+.xlwin .xl { border: 0; border-radius: 0; grid-template-columns: 300px 190px 200px 200px 220px 210px 1fr; }
+.xl__v.sel { box-shadow: inset 0 0 0 3px var(--done); }
+.calc__notes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; margin-top: 34px; }
+.cn { padding: 26px 28px; }
+.cn b { font-size: 27px; display: block; }
+.cn p { font-size: 21px; color: var(--text-2); margin-top: 10px; line-height: 1.5; }
+.cn .big { font-size: 50px; font-weight: 700; color: var(--done); font-feature-settings: "tnum" 1; line-height: 1.1; }
+
+/* =====================================================================
+   14 · 유속계(노트북 한 대 · 웹캠)
+   ===================================================================== */
+.flow { display: grid; grid-template-columns: 1fr 640px; gap: 60px; margin-top: 30px; }
+.old { display: flex; width: max-content; align-items: center; gap: 16px; padding: 18px 24px; position: relative; margin-top: 26px; }
+.old > span { font-size: 22px; color: var(--text-3); white-space: nowrap; }
+.old .x { position: absolute; left: 160px; right: 24px; top: 50%; height: 3px; background: var(--retake); transform-origin: left; }
+.rig { position: relative; height: 560px; margin-top: 22px; }
+.mon { position: absolute; left: 330px; top: 0; width: 640px; }
+.mon__scr { height: 380px; background: var(--photo); border-radius: 14px; border: 10px solid var(--ink-11); padding: 18px; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; }
+.mon__top { display: flex; justify-content: space-between; color: #fff; font-size: 21px; font-weight: 600; }
+.mon__top i { font-style: normal; color: var(--ink-6); font-weight: 400; }
+.mon__view { position: relative; border-radius: 6px; background: var(--photo-2); overflow: hidden; }
+.mon__view::before, .mon__view::after { content: ""; position: absolute; width: 60px; height: 60px; border: 4px solid var(--roi); }
+.mon__view::before { left: 26px; top: 22px; border-right: 0; border-bottom: 0; }
+.mon__view::after { right: 26px; bottom: 22px; border-left: 0; border-top: 0; }
+.shutter { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.slide.visible .shutter { animation: flash 300ms var(--ease-std) 6 both; animation-delay: 1400ms; animation-duration: 650ms; }
+.slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.slot { height: 42px; border-radius: 4px; background: var(--photo-3); border: 1px solid rgb(255 255 255 / .12); position: relative; overflow: hidden; }
+.slot i { position: absolute; inset: 0; background: var(--done); opacity: .85; }
+.mon__stand { width: 120px; height: 40px; margin: 0 auto; background: var(--ink-7); }
+.mon__base { width: 260px; height: 12px; margin: 0 auto; border-radius: 6px; background: var(--ink-7); }
+.lap { position: absolute; left: 0; top: 150px; width: 290px; }
+.lap__scr { height: 180px; border-radius: 10px 10px 0 0; border: 8px solid var(--ink-11); background: var(--layer-app); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.lap__scr .h { height: 16px; background: var(--head-bg); border-radius: 2px; }
+.lap__scr .r { height: 12px; background: #fff; border: 1px solid var(--line); border-radius: 2px; }
+.lap__base { height: 16px; background: var(--ink-8); border-radius: 0 0 12px 12px; margin: 0 -18px; }
+.cam { position: absolute; left: 990px; top: 90px; width: 90px; height: 90px; }
+.cam svg { width: 90px; height: 90px; }
+.remote { position: absolute; left: 150px; top: 400px; width: 120px; height: 190px; border-radius: 40px; background: var(--ink-12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.remote span { width: 64px; height: 50px; border-radius: 14px; background: var(--ink-10); color: #fff; display: grid; place-items: center; font-size: 22px; }
+.slide.visible .remote .nx { animation: press 650ms var(--ease-std) 6 both; animation-delay: 1400ms; }
+.cable { position: absolute; }
+.flow__pts { display: flex; flex-direction: column; gap: 16px; }
+.fp { padding: 22px 26px; display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; }
+.fp__n { width: 54px; height: 54px; border-radius: 12px; background: var(--accent-soft-2); color: var(--accent); display: grid; place-items: center; }
+.fp__n svg { width: 30px; height: 30px; }
+.fp b { font-size: 26px; display: block; }
+.fp span { font-size: 20px; color: var(--text-2); display: block; margin-top: 6px; line-height: 1.5; }
+
+/* =====================================================================
+   15 · 설치 파일 둘
+   ===================================================================== */
+.inst { position: relative; height: 270px; margin-top: 40px; }
+.pkg { position: absolute; top: 40px; width: 560px; padding: 30px 34px; display: flex; gap: 24px; align-items: center; }
+.pkg__i { width: 100px; height: 100px; border-radius: 22px; display: grid; place-items: center; flex: none; }
+.pkg__i svg { width: 56px; height: 56px; }
+.pkg b { font-size: 32px; display: block; }
+.pkg span { font-size: 21px; color: var(--text-2); display: block; margin-top: 6px; line-height: 1.5; }
+.pkg--one { left: 576px; }
+.pkg--one .pkg__i { background: var(--ink-6); }
+.pkg--a { left: 120px; }
+.pkg--b { left: 1032px; }
+.pkg--a .pkg__i, .pkg--b .pkg__i { background: var(--accent); }
+@keyframes fromL { from { opacity: 0; transform: translateX(456px) scale(.9); } }
+@keyframes fromR { from { opacity: 0; transform: translateX(-456px) scale(.9); } }
+.slide.visible .pkg--a { animation: fromL 800ms var(--ease-enter) 1300ms both; }
+.slide.visible .pkg--b { animation: fromR 800ms var(--ease-enter) 1300ms both; }
+.slide.visible .pkg--one { animation: up 500ms var(--ease-enter) 200ms both, outfade 400ms var(--ease-exit) 1100ms forwards; }
+.itbl { display: grid; grid-template-columns: 300px 1fr 1fr; font-size: 23px; }
+.itbl > div { padding: 16px 22px; border-top: 1px solid var(--line); }
+.itbl .k { font-weight: 700; color: var(--text-2); }
+.itbl .hd { font-weight: 700; font-size: 25px; color: var(--accent-text); border-top: 0; }
+
+/* =====================================================================
+   16 · 요구사항 → 반영
+   ===================================================================== */
+.trace { margin-top: 28px; display: grid; grid-template-columns: 70px 92px 1fr 1fr 260px; font-size: 22px; }
+.trace > div { padding: 0 16px; height: 57px; display: flex; align-items: center; border-top: 1px solid var(--line); }
+.trace .th { font-size: 19px; font-weight: 600; color: var(--text-3); border-top: 0; height: 44px; }
+.trace .who { font-weight: 700; }
+.trace .who span { width: 40px; height: 40px; border-radius: 50%; background: var(--ktl-11); color: #fff; display: grid; place-items: center; font-size: 19px; }
+.trace .who span.a { background: var(--ktl-7); }
+.trace .ck svg { width: 34px; height: 34px; }
+.trace .req { font-weight: 600; }
+.trace .done { color: var(--text-2); }
+.trace .ref { color: var(--text-3); font-size: 19px; font-feature-settings: "tnum" 1; }
+
+/* =====================================================================
+   17 · 검증 · 역할
+   ===================================================================== */
+.vgrid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; margin-top: 60px; }
+.vn { min-height: 230px; }
+.vnums { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.vn { padding: 26px 28px; }
+.vn b { font-size: 60px; font-weight: 700; line-height: 1; font-feature-settings: "tnum" 1; color: var(--accent); }
+.vn b small { font-size: 26px; color: var(--text-2); font-weight: 600; margin-left: 6px; }
+.vn p { font-size: 21px; color: var(--text-2); margin-top: 12px; line-height: 1.45; }
+.roles { display: flex; flex-direction: column; gap: 18px; }
+.role { padding: 24px 28px; display: grid; grid-template-columns: 70px 1fr; gap: 20px; align-items: center; }
+.role__av { width: 70px; height: 70px; border-radius: 50%; background: var(--accent-soft-2); color: var(--accent); display: grid; place-items: center; font-size: 26px; font-weight: 700; }
+.role b { font-size: 27px; display: block; }
+.role span { font-size: 20px; color: var(--text-2); display: block; margin-top: 4px; line-height: 1.5; }
+.role--me { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-line); }
+.role--me .role__av { background: var(--accent); color: #fff; }
+
+/* =====================================================================
+   18 · 남은 일
+   ===================================================================== */
+.tl { position: relative; margin-top: 56px; display: grid; grid-template-columns: repeat(6, 1fr); }
+.tl__line { position: absolute; left: 0; right: 0; top: 17px; height: 4px; background: var(--line-strong); }
+.tl__line i { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: var(--done); }
+.tl__i { position: relative; padding-right: 20px; }
+.tl__d { width: 38px; height: 38px; border-radius: 50%; background: var(--done); border: 4px solid var(--layer-app); position: relative; }
+.tl__i.next .tl__d { background: #fff; border: 4px solid var(--accent); }
+.tl__i b { display: block; font-size: 24px; margin-top: 16px; font-feature-settings: "tnum" 1; color: var(--text-3); }
+.tl__i span { display: block; font-size: 23px; margin-top: 6px; font-weight: 600; line-height: 1.4; }
+.todo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 64px; }
+.td { padding: 26px 28px; }
+.td .chip { margin-bottom: 14px; }
+.td b { font-size: 26px; display: block; }
+.td p { font-size: 20px; color: var(--text-2); margin-top: 8px; line-height: 1.5; }
+
+/* =====================================================================
+   19 · 마무리
+   ===================================================================== */
+.end .body { justify-content: center; align-items: center; text-align: center; }
+.end h1 { font-size: 132px; font-weight: 700; letter-spacing: -.04em; }
+.end .lede { font-size: 34px; }
+.end__row { margin-top: 64px; display: flex; gap: 16px; justify-content: center; }
+.end__src { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; font-size: 17px; color: var(--text-3); }
+
+/* =====================================================================
+   발표자 노트(N) · 화면 밖 조작부
+   ===================================================================== */
+.notes { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 100%); width: min(1100px, 96vw); max-height: 42vh; overflow: auto; background: #fff; color: var(--text); border-radius: 12px 12px 0 0; padding: 18px 24px 22px; font: 17px/1.65 var(--font); box-shadow: 0 -12px 40px rgb(0 0 0 / .35); z-index: 2000; visibility: hidden; transition: transform .28s var(--ease-std), visibility 0s .28s; }
+.notes.open { transform: translate(-50%, 0); visibility: visible; transition: transform .28s var(--ease-std); }
+.notes h5 { font-size: 13px; color: var(--accent-text); letter-spacing: .08em; margin-bottom: 6px; }
+.nav { display: flex; gap: 8px; opacity: 0; transition: opacity .2s; }
+.deck-viewport:hover ~ .deck-controls .nav, .deck-controls:hover .nav { opacity: 1; }
+.nav button { width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .25); background: rgb(20 28 39 / .7); color: #fff; font-size: 20px; cursor: pointer; }
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 14px; left: 14px; z-index: 10001; width: 44px; height: 44px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font-size: 18px; opacity: 0; pointer-events: none; transition: opacity .3s ease; cursor: pointer; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.editing [data-editable] { outline: 2px dashed var(--accent-line); outline-offset: 4px; }
+
+/* =====================================================================
+   연구원별 판 — 요구사항 카드 · 시연 영상 · 단계 상태 · 판정 막대
+   ===================================================================== */
+.reqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+.rq { padding: 22px 24px; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; min-height: 150px; }
+.rq__n { width: 46px; height: 46px; border-radius: 50%; background: var(--ktl-11); color: #fff; display: grid; place-items: center; font-size: 21px; font-weight: 700; font-feature-settings: "tnum" 1; }
+.rq b { font-size: 25px; display: block; line-height: 1.35; letter-spacing: -.01em; }
+.rq span { font-size: 19px; color: var(--text-2); display: block; margin-top: 8px; line-height: 1.5; }
+.rq small { display: inline-block; margin-top: 10px; font-size: 16px; color: var(--text-3); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; background: var(--ink-1); }
+.reqs--a .rq__n { background: var(--ktl-7); }
+.vid .body { padding: 26px 104px 30px; }
+.vid__top { display: flex; align-items: baseline; gap: 22px; }
+.vid__top h2 { font-size: 40px; margin-top: 0; }
+.vid__top .chip { margin-left: auto; }
+.vidwrap { margin: 18px auto 0; width: 1536px; height: 864px; border-radius: 10px; overflow: hidden; background: var(--photo); box-shadow: 0 24px 60px rgb(11 35 56 / .22); position: relative; }
+.vidwrap video { width: 100%; height: 100%; max-width: none; max-height: none; display: block; object-fit: contain; }
+.vidwrap__hint { position: absolute; right: 14px; top: 12px; font-size: 16px; color: #fff; background: rgb(0 0 0 / .45); border-radius: 6px; padding: 4px 10px; }
+.st7 { margin-top: 50px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; position: relative; }
+.st7__track { position: absolute; left: calc(100% / 14); right: calc(100% / 14); top: 30px; height: 4px; background: var(--line-strong); }
+.st7__track i { position: absolute; left: 0; top: 0; bottom: 0; width: 66.6%; background: var(--done); }
+.s7 { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+.s7__dot { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-weight: 700; background: #fff; border: 3px solid var(--line-strong); color: var(--text-3); position: relative; z-index: 1; }
+.s7.is-done .s7__dot { background: var(--done); border-color: var(--done); color: #fff; }
+.s7 h4 { font-size: 25px; margin-top: 18px; }
+.s7 .sheet { margin-top: 14px; padding: 14px 16px; width: 100%; min-height: 168px; text-align: left; font-size: 18px; color: var(--text-2); line-height: 1.5; }
+.s7 .chip { margin-top: 12px; }
+.gauges { margin-top: 44px; display: flex; flex-direction: column; gap: 22px; }
+.gg { padding: 26px 32px; display: grid; grid-template-columns: 300px 1fr 200px; gap: 34px; align-items: center; }
+.gg b { font-size: 30px; display: block; }
+.gg span.s { font-size: 19px; color: var(--text-2); display: block; margin-top: 6px; line-height: 1.45; }
+.gg__bar { position: relative; height: 26px; border-radius: 13px; background: var(--ink-3); }
+.gg__fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 13px; background: var(--done); }
+.gg__lim { position: absolute; top: -12px; bottom: -12px; width: 3px; background: var(--retake); }
+.gg__lim i { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 17px; color: var(--retake); white-space: nowrap; font-weight: 600; }
+.gg__v { font-size: 46px; font-weight: 700; color: var(--done); font-feature-settings: "tnum" 1; text-align: right; }
+.gg__v small { font-size: 22px; margin-left: 4px; }
+.gg__v em { display: block; font-style: normal; font-size: 20px; font-weight: 600; }
+.trace .later { color: var(--check); }
+.thanks { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 30px; flex: 1; }
+.thanks h1 { font-size: 110px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05; }
+.thanks .lede { font-size: 30px; }
+
+.part .body { justify-content: center; }
+.part__no { font-size: 200px; font-weight: 700; line-height: .9; color: var(--ktl-3); letter-spacing: -.04em; font-feature-settings: "tnum" 1; }
+.part__no small { display: block; font-size: 30px; letter-spacing: .3em; color: var(--accent-text); font-weight: 700; margin-bottom: 10px; }
+.part__who { display: flex; align-items: center; gap: 26px; margin-top: 40px; }
+.part__who .voice__av { width: 92px; height: 92px; font-size: 40px; flex: none; }
+.part h1 { font-size: 88px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.part h1 em { font-style: normal; color: var(--accent); }
+.part .lede { font-size: 30px; margin-top: 26px; }
+.part__chips { display: flex; gap: 14px; margin-top: 44px; }
+.part__chips .chip { height: 50px; font-size: 23px; padding: 0 20px; }
+.part__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--accent); }
+.agenda { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 56px; }
+.ag { padding: 40px 44px 48px; position: relative; overflow: hidden; }
+.ag__no { font-size: 24px; font-weight: 700; letter-spacing: .25em; color: var(--accent-text); }
+.ag h3 { font-size: 44px; font-weight: 700; margin-top: 18px; letter-spacing: -.02em; }
+.ag p { font-size: 24px; color: var(--text-2); margin-top: 14px; line-height: 1.55; }
+.ag ul { list-style: none; margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+.ag li { font-size: 24px; display: flex; gap: 14px; align-items: center; }
+.ag li i { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft-2); color: var(--accent); display: grid; place-items: center; font-style: normal; font-size: 16px; font-weight: 700; flex: none; }
+.ag__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--accent); }
+</style>
+</head>
+<body>
+<!-- 공용 SVG 기호 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 36 20"><path d="M2 10h30M24 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="17" cy="20" r="4" fill="currentColor"/><path d="M8 36l11-11 8 8 6-6 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-page" viewBox="0 0 28 34"><path d="M3 2h15l7 7v23H3z" fill="#fff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 15h12M8 21h12M8 27h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 5v7M24 5v7M30 5v7M18 36v7M24 36v7M30 36v7M5 18h7M5 24h7M5 30h7M36 18h7M36 24h7M36 30h7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M19 24l4 4 7-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 48 48"><path d="M3 24s8-14 21-14 21 14 21 14-8 14-21 14S3 24 3 24z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="6" fill="currentColor"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 17h36M6 28h36M18 6v36M30 6v36" stroke="currentColor" stroke-width="2.4"/><rect x="18" y="28" width="12" height="14" fill="currentColor" opacity=".35"/></symbol>
+    <symbol id="i-check" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--done-bg)" stroke="var(--done)" stroke-width="2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 48 40"><path d="M3 7a3 3 0 0 1 3-3h12l5 5h19a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="currentColor"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 48 48"><rect x="4" y="13" width="30" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 21l10-6v18l-10-6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 48 48"><path d="M6 15l18-9 18 9v18l-18 9-18-9z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M6 15l18 9 18-9M24 24v18" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 48 48"><path d="M5 18h26a6 6 0 1 0-6-6M5 26h34a6 6 0 1 1-6 6M5 34h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-open" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 20h20M14 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+  <header class="head" aria-label="발표 진행">
+    <div class="head__plate"><img src="assets/ktl-signature-h-96.png" alt="KTL"></div>
+    <div class="head__app"><img src="assets/jeongdo-app-icon.svg" alt="">정도현장 <small>캡스톤 디자인 발표</small></div>
+    <nav class="rail" id="rail">
+      <div class="rail__step" data-sec="0"><span class="rail__dot">1</span>시작</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="1"><span class="rail__dot">2</span>PART 1 시료 · 먼지</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="2"><span class="rail__dot">3</span>PART 2 유속계</div><div class="rail__seg"><i></i></div><div class="rail__step" data-sec="3"><span class="rail__dot">4</span>마무리</div>
+    </nav>
+    <div class="head__page" id="page"><b>01</b> / 21</div>
+    <div class="progress" id="progress"></div>
+  </header>
+
+  <section class="slide cover" data-sec="0" data-notes="안녕하세요. 정도현장 팀 최용탁입니다. 오늘은 정도현장 최신판을 두 파트로 나눠 말씀드리겠습니다. 파트 1은 시료채취기 · 먼지측정기를 맡으신 연구원 B님, 파트 2는 유속계를 맡으신 연구원 A님의 요구사항과 시연입니다.">
+    <div class="body">
+      <div class="cover__meta a-fade" style="--d:200">캡스톤 디자인 · <b>2026. 12.</b><br>발표 <b>최용탁</b> · 백엔드</div>
+      <h1 class="a-up" style="--d:220">정도현장<br><em>현장 정도검사 자동 기록 프로그램</em></h1>
+      <p class="lede a-up" style="--d:340">PART 1 연구원 B · 시료채취 · 먼지 &nbsp;|&nbsp; PART 2 연구원 A · 유속계</p>
+      <div class="cover__row a-up" style="--d:520">
+        <div class="xl">
+          <div class="xl__h">세부접수번호</div><div class="xl__h">제조번호</div><div class="xl__h">형식승인번호</div><div class="xl__h">측정 유량</div><div class="xl__h">유량 정확성</div><div class="xl__h">적부</div>
+          <div class="xl__v fl" style="--f:900"><span class="a-fade" style="--d:900">26-000000-01-1</span></div>
+          <div class="xl__v fl" style="--f:1150"><span class="a-fade" style="--d:1150">SN-000000</span></div>
+          <div class="xl__v fl" style="--f:1400"><span class="a-fade" style="--d:1400">제0000-000호</span></div>
+          <div class="xl__v fl" style="--f:1650"><span class="a-fade" style="--d:1650">16.60 L/min</span></div>
+          <div class="xl__v fl" style="--f:1900"><span class="a-fade" style="--d:1900">0.4 %</span></div>
+          <div class="xl__v fl fl--ok st-done" style="--f:2250"><span class="a-pop" style="--d:2250">적 합</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="0" data-notes="발표는 두 파트입니다. 연구원님마다 맡은 장비와 일하는 방식이 달라서 프로그램도 둘로 나눴고, 각 파트에서 요구사항, 흐름, 시연 영상, 반영 내용을 차례로 보여 드리겠습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">순서</div>
+      <h2 class="a-up" style="--d:80">연구원님마다 일이 달라, <em>두 파트</em>로 나눴어요</h2>
+      <div class="agenda">
+        <div class="sheet ag a-up" style="--d:250"><div class="ag__no">PART 1</div><h3>연구원 B · 시료채취 · 먼지</h3><p>12/11 미팅 · 12/15 6단계 정리 기준</p>
+          <ul><li><i>1</i>요구사항 9개</li><li><i>2</i>6단계 흐름 · 시연 영상 2분 10초</li><li><i>3</i>요구사항별 반영 · 반영표</li></ul><div class="ag__bar a-x" style="--d:800"></div></div>
+        <div class="sheet ag a-up" style="--d:400"><div class="ag__no">PART 2</div><h3>연구원 A · 유속계</h3><p>12/8 요청서 · 12/11 미팅 기준</p>
+          <ul><li><i>1</i>요구사항 9개</li><li><i>2</i>요청서 단계 흐름 · 시연 영상 1분 33초</li><li><i>3</i>요구사항별 반영 · 반영표</li></ul><div class="ag__bar a-x" style="--d:1000; background:var(--ktl-7)"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide part" data-sec="1" data-notes="파트 1, 시료채취기와 먼지측정기를 맡으신 연구원 B님입니다.">
+    <div class="body">
+      <div class="part__no a-left" style="--d:100"><small>PART</small>01</div>
+      <div class="part__who a-up" style="--d:300"><div class="voice__av" style="background:var(--ktl-11)">B</div><h1>연구원 B · <em>시료채취 · 먼지</em></h1></div>
+      <p class="lede a-up" style="--d:450">시료채취기 · 먼지측정기 정도검사 — 기록부가 기준, 사람이 넣은 대로, 완전 자동화하지 않기</p>
+      <div class="part__chips"><span class="chip chip--done a-up" style="--d:700">요구사항 9개 모두 반영</span><span class="chip chip--accent a-up" style="--d:800">시연 영상 2분 10초</span><span class="chip  a-up" style="--d:900">정도현장 시료 · 먼지</span></div>
+      <div class="part__bar a-x" style="--d:500"></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-notes="연구원 B님께 받은 요구사항 아홉 가지입니다. 핵심은 기록부가 기준이라는 것, 사진은 사람이 넣은 대로 간다는 것, 그리고 완전 자동화하지 않고 사람이 확인할 자리를 남긴다는 것입니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 1 · 요구사항</div>
+      <h2 class="a-up" style="--d:80">연구원 B님이 말씀하신 <em>아홉 가지</em></h2>
+      <div class="reqs ">
+<div class="sheet rq a-up" style="--d:250"><div class="rq__n">1</div><div><b>접수번호 + 수량으로 세부번호를 한 번에</b><span>대표 접수번호와 대수만 넣으면 -1 ~ -N</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:340"><div class="rq__n">2</div><div><b>기록부가 기준</b><span>장비 표기보다 기록부 정보가 우선</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:430"><div class="rq__n">3</div><div><b>기록부는 필요한 칸만</b><span>위쪽 기본 정보 + 최초 · 직전 검사일</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:520"><div class="rq__n">4</div><div><b>사진은 사람이 세부번호마다</b><span>자동 짝짓기 없이 넣은 대로</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:610"><div class="rq__n">5</div><div><b>QR · 형식승인표 · 증명서 판독 빼기</b><span>시료 · 먼지에서는 쓰지 않음</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:700"><div class="rq__n">6</div><div><b>완전 자동화하지 않기</b><span>사람이 확인 · 입력할 자리를 남김</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:790"><div class="rq__n">7</div><div><b>잘못 넣은 것은 지우기</b><span>사진 · 기록부 스캔 · 세부번호</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:880"><div class="rq__n">8</div><div><b>허용 오차 · 적부까지 출력</b><span>시료 30열 · 먼지항목 시트 기준</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:970"><div class="rq__n">9</div><div><b>세부번호별 사진 압축</b><span>엑셀 + 300KB · 500KB 사진 zip</span><small>12/15 6단계</small></div></div>
+</div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-notes="12월 15일에 연구원 B님이 직접 정리해 주신 6단계입니다. '군더더기 없이 이렇게 깔끔한 구성이 좋겠다'고 하셔서, 화면을 이 순서 그대로 만들었습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 1 · 흐름</div>
+      <h2 class="a-up" style="--d:80">연구원 B님이 정리한 <em>6단계 그대로</em> 화면을 만들었어요</h2>
+      <div class="steps6" style="margin-top:70px">
+        <div class="steps6__track"><i class="a-x" style="--d:900"></i></div>
+        <div class="st6 a-up" style="--d:300"><div class="st6__dot">1</div><h4>프로그램 실행</h4><div class="sheet card">시험 목록이 첫 화면</div></div>
+        <div class="st6 a-up" style="--d:420"><div class="st6__dot">2</div><h4>접수번호 + 수량</h4><div class="sheet card">대표 접수번호와 대수만 넣으면 세부번호 방이 생겨요</div></div>
+        <div class="st6 a-up" style="--d:540"><div class="st6__dot">3</div><h4>세부번호마다 사진</h4><div class="sheet card">-1 ~ -N 방에 사진 폴더 넣기 · 기록부 PDF 는 쪽 차례대로</div></div>
+        <div class="st6 a-up" style="--d:660"><div class="st6__dot">4</div><h4>OCR + 승인정보</h4><div class="sheet card">넣자마자 이 PC 에서 읽고, 형식 · 승인일은 승인정보 엑셀로 제안</div></div>
+        <div class="st6 a-up" style="--d:780"><div class="st6__dot">5</div><h4>육안 검토 · 수정</h4><div class="sheet card">멈춘 칸만 사진 보고 넣기, 두 번호 확인 후 [이 장비 맞음]</div></div>
+        <div class="st6 a-up" style="--d:900"><div class="st6__dot">6</div><h4>출력</h4><div class="sheet card">결과 엑셀 · CSV + 세부번호별 사진 zip</div></div>
+      </div>
+      <div class="quote a-up" style="--d:1400; margin-top:56px; width:1100px">“군더더기 없이 이렇게 깔끔한 구성이 좋겠다” <small>연구원 B · 6단계 흐름 정리(12/15)</small></div>
+    </div>
+  </section>
+
+  <section class="slide vid" data-sec="1" data-notes="시연 영상입니다. 지어낸 시험 자료로 실제 앱을 처음부터 끝까지 돌렸습니다. 접수번호와 수량으로 시험을 만들고, 기록부 PDF를 넣으면 쪽 차례대로 세부번호에 붙습니다. 세부번호마다 사진 폴더를 넣으면 바로 읽고, 흐리게 찍힌 칸은 멈춥니다. 사람이 사진을 보고 넣은 뒤 두 번호를 확인하고, 마지막에 엑셀과 세부번호별 사진 압축이 나옵니다.">
+    <div class="body">
+      <div class="vid__top a-up"><div class="eyebrow">PART 1 · 시연</div><h2>6단계를 처음부터 끝까지</h2><span class="chip chip--accent">2분 10초 · 지어낸 시연 자료</span></div>
+      <div class="vidwrap a-up" style="--d:150">
+        <video src="videos/sampling.webm" data-autoplay muted playsinline controls preload="auto"></video>
+        <span class="vidwrap__hint">K 재생 · 멈춤</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-notes="요구사항 1번과 2번입니다. 대표 접수번호와 수량만 넣으면 세부번호 방이 한 번에 생기고, 기록부 PDF를 넣으면 넣은 순서대로 한 쪽씩 붙습니다. 쪽 수와 수량이 다르면 남은 방과 쪽을 알려 줍니다. 이 부분의 엔진 API를 제가 맡았습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 1 · 2</div>
+      <h2 class="a-up" style="--d:80">접수번호 하나 + 수량 = <em>세부번호 방 N개</em>, 기록부는 쪽 차례대로</h2>
+      <div class="newtest">
+        <div class="sheet dlg a-up" style="--d:250">
+          <h3>새 시험</h3>
+          <div class="fld"><span class="label">종류</span><div class="seg"><span class="on">시료채취</span><span>먼지</span></div></div>
+          <div class="fld"><span class="label">대표 접수번호</span><div class="inp inp--focus"><span class="a-type" style="--d:600">26-000000-01</span></div></div>
+          <div class="fld"><span class="label">세부 수량</span><div class="stepper"><b class="tnum" data-from="1" data-count="5" data-delay="1500" data-dur="1000">1</b><span class="up">▲</span><span>▼</span></div></div>
+          <div class="dlg__go"><span class="btn btn--ghost">취소</span><span class="btn">시작</span></div>
+        </div>
+        <div class="rooms">
+          <div class="rooms__head a-fade" style="--d:2800"><b>세부번호 방</b><span class="muted">기록부 PDF 5쪽 → 넣은 순서대로 한 쪽씩</span></div>
+          <div class="room a-pop" style="--d:2950"><span>26-000000-01-1</span><span class="room__pg a-left" style="--d:3700"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 1쪽</span><span class="chip">사진 전</span></div>
+          <div class="room a-pop" style="--d:3050"><span>26-000000-01-2</span><span class="room__pg a-left" style="--d:3850"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 2쪽</span><span class="chip">사진 전</span></div>
+          <div class="room a-pop" style="--d:3150"><span>26-000000-01-3</span><span class="room__pg a-left" style="--d:4000"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 3쪽</span><span class="chip">사진 전</span></div>
+          <div class="room a-pop" style="--d:3250"><span>26-000000-01-4</span><span class="room__pg a-left" style="--d:4150"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 4쪽</span><span class="chip">사진 전</span></div>
+          <div class="room a-pop" style="--d:3350"><span>26-000000-01-5</span><span class="room__pg a-left" style="--d:4300"><svg style="color:var(--done)"><use href="#i-page"/></svg>기록부 5쪽</span><span class="chip">사진 전</span></div>
+          <div class="pdfpile a-up" style="--d:4600"><span class="chip chip--done">쪽 수와 수량이 다르면 남은 방 · 쪽을 알려요</span><span class="chip chip--accent">제조번호는 기록부 기준</span></div>
+        </div>
+      </div>
+      <div class="foot a-fade" style="--d:4800"><span>#8 대표 접수번호 + 수량 (PR #23) · #9 기록부 순서대로 · 기록부 제조번호 기준 (PR #24 · #30) · 6단계 화면 (PR #36)</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-notes="요구사항 3번과 5번입니다. 기록부는 위쪽 기본 정보 다섯 칸과 최초 · 직전 검사일만 읽고, 가운데 날짜는 읽지 않습니다. QR 조회와 형식승인표 · 증명서 사진 판독은 시료 · 먼지에서 껐습니다. 기록부 9쪽 63칸으로 재 보니 56칸 맞음, 7칸 보류, 틀린 값은 0칸이었습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 3 · 5</div>
+      <h2 class="a-up" style="--d:80">기록부는 <em>필요한 칸만</em>, 쓰지 않는 판독은 껐어요</h2>
+      <div class="read">
+        <div class="cut">
+          <div class="sheet cut__i a-left" style="--d:250"><b>QR 조회 (성적서 QR)</b><span>시료 · 먼지에서 끔 — 기능 깃발 qr 기본 꺼짐</span></div>
+          <div class="sheet cut__i a-left" style="--d:400"><b>형식승인표 사진 판독</b><span>형식 · 승인일은 승인정보 엑셀에서 제안</span></div>
+          <div class="sheet cut__i a-left" style="--d:550"><b>증명서(필증) 사진 판독</b><span>기본 끔 — 사진은 증빙으로만</span></div>
+          <div class="sheet cut__i a-left" style="--d:700"><b>기록부 가운데 검사 날짜</b><span>첫 줄 · 마지막 기입 줄만 읽음</span></div>
+          <div class="sheet cut__i a-left" style="--d:850"><b>성적서 검증 메뉴</b><span>유속계 프로그램으로 옮김</span></div>
+        </div>
+        <div>
+          <div class="sheet rec a-up" style="--d:400">
+            <div class="rec__title">정 도 검 사 기 록 부</div>
+            <div class="rec__grid">
+              <div>제조번호<i>SN-000000</i><span class="roi a-pop" style="--d:1300"></span></div>
+              <div>형식승인번호<i>제0000-000호</i><span class="roi a-pop" style="--d:1420"></span></div>
+              <div>형식승인일<i>0000. 00. 00.</i><span class="roi a-pop" style="--d:1540"></span></div>
+              <div>제작회사<i>○○○</i><span class="roi a-pop" style="--d:1660"></span></div>
+              <div>형식<i>XX-000</i><span class="roi a-pop" style="--d:1780"></span></div>
+              <div>기기명 · 비고<i class="muted">읽지 않음</i></div>
+            </div>
+            <div class="rec__tbl">
+              <div class="rec__tr"><span>1</span><span>0000. 00. 00.</span><span>최초 정도검사</span><span class="roi a-pop" style="--d:1950"></span></div>
+              <div class="rec__tr mid a-fade" style="--d:1100"><span>2</span><span>0000. 00. 00.</span><span>읽지 않음</span></div>
+              <div class="rec__tr mid a-fade" style="--d:1150"><span>3</span><span>0000. 00. 00.</span><span>읽지 않음</span></div>
+              <div class="rec__tr mid a-fade" style="--d:1200"><span>4</span><span>0000. 00. 00.</span><span>읽지 않음</span></div>
+              <div class="rec__tr"><span>5</span><span>0000. 00. 00.</span><span>직전 정도검사</span><span class="roi a-pop" style="--d:2100"></span></div>
+            </div>
+          </div>
+          <div class="score">
+            <div class="sheet score__c a-up" style="--d:2400"><b class="st-done" data-count="56" data-delay="2500">0</b><span>맞음</span></div>
+            <div class="sheet score__c a-up" style="--d:2500"><b style="color:var(--check)" data-count="7" data-delay="2600">0</b><span>보류(빈칸 · 사람 확인)</span></div>
+            <div class="sheet score__c a-up" style="--d:2600"><b style="color:var(--retake)">0</b><span>틀림 — 기록부 9쪽 · 63칸</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot a-fade" style="--d:2800"><span>#12 QR · 증명서 판독 끄기 (PR #28 · #36) · #4 기록부 판독 범위 (PR #33, 안지호) · 비공개 실자료 9쪽 평가</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-notes="요구사항 4번과 7번입니다. 사진은 사람이 고른 세부번호에만 들어가고, 폴더 이름으로 자동 배정하지 않습니다. 이미 넣은 사진을 다시 넣으면 어디에 있는지 알려 주고, 잘못 넣은 사진 · 기록부 스캔 · 세부번호는 지울 수 있습니다. 세부번호를 지워도 세부 접수번호는 바뀌지 않습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 4 · 7</div>
+      <h2 class="a-up" style="--d:80">사진은 <em>사람이 고른 세부번호에만</em>, 잘못 넣으면 지워요</h2>
+      <div class="ba">
+        <div class="sheet ba__p a-up" style="--d:200">
+          <div class="ba__tag"><span class="chip chip--accent">넣기</span><b>세부번호를 고르고 사진 폴더를 넣어요</b></div>
+          <svg class="map" viewBox="0 0 760 330">
+            <g font-family="Pretendard" font-size="22" font-weight="600">
+              <g class="a-fade" style="--d:600"><rect x="20" y="26" width="300" height="60" rx="6" fill="#fff" stroke="#d5dce5" stroke-width="2"/><text x="42" y="64" fill="#4b5665">-1 · 사진 12장 ✓</text></g>
+              <g class="a-fade" style="--d:650"><rect x="20" y="136" width="300" height="60" rx="6" fill="#f2f7fb" stroke="#005e9a" stroke-width="3"/><text x="42" y="174" fill="#004f83">-2 · 고른 방</text></g>
+              <g class="a-fade" style="--d:700"><rect x="20" y="246" width="300" height="60" rx="6" fill="#fff" stroke="#d5dce5" stroke-width="2"/><text x="42" y="284" fill="#5f6b7b">-3 · 사진 전</text></g>
+              <g class="a-right" style="--d:1100"><use href="#i-folder" x="560" y="130" width="84" height="70" style="color:var(--ktl-6)"/><text x="530" y="236" fill="#4b5665">[사진 폴더 고르기]</text></g>
+              <path class="a-draw" style="--d:1500;--len:240" d="M550 166 L 340 166" stroke="#005e9a" stroke-width="4" fill="none" marker-end="url(#mkB)"/>
+              <defs><marker id="mkB" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e9a"/></marker></defs>
+            </g>
+          </svg>
+          <p class="ba__note a-up" style="--d:1900"><span class="chip chip--done">원칙</span>&nbsp; 사진 ↔ 장비 <b>자동 짝짓기 없음</b> — 넣은 대로 가요</p>
+        </div>
+        <div class="sheet ba__p a-up" style="--d:350">
+          <div class="ba__tag"><span class="chip chip--check">확인</span><b>겹치거나 잘못 넣은 사진</b></div>
+          <div class="sheet dupe a-pop" style="--d:1300; margin-top:26px; width:100%"><b>이미 넣은 사진이에요</b><p>같은 사진 2장 · 세부접수번호 <strong class="tnum">-1</strong>에 있어요<br>출력한 시험의 사진도 다시 넣지 못하게 막아요</p></div>
+          <div class="sheet dupe a-pop" style="--d:1900; width:100%; border-left-color: var(--retake)"><b>세부번호 -3 을 지울까요?</b><p>사진 · 기록부 쪽이 함께 지워져요 · 뒤 순번만 당기고<br>세부 접수번호는 그대로예요(접수에 등록된 번호)</p></div>
+          <p class="ba__note a-up" style="--d:2400"><span class="chip chip--done">지우기</span>&nbsp; 사진 · 기록부 스캔 · 세부번호 · 출력한 시험까지</p>
+        </div>
+      </div>
+      <div class="foot a-fade" style="--d:2600"><span>#10 고른 방에만 (PR #25) · #11 지우기 API (PR #26) · 중복 사진 창 (PR #36) · 지우기 번호 규칙 12/14 결정 (PR #30)</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-notes="요구사항 6번, 완전 자동화하지 않는다를 저희는 '틀린 값을 넣느니 빈칸으로 멈춘다'로 이해했습니다. 확실하지 않으면 값을 넣지 않고 주황 밑줄로 멈춥니다. 사람이 넣고, 두 번호를 확인하고, 이 장비 맞음을 눌러야 끝납니다. 장비 화면 600칸에서 틀린 값을 자동으로 넣은 칸은 0칸이었습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 6</div>
+      <h2 class="a-up" style="--d:80">완전 자동화하지 않는다 — <em>틀린 값보다 빈칸</em></h2>
+      <div class="rule a-up" style="--d:250">
+        <div class="xl">
+          <div class="xl__h">제조번호</div><div class="xl__h">형식승인번호</div><div class="xl__h">직전 검사일</div><div class="xl__h">허용정밀오차 1</div><div class="xl__h">허용정밀오차 3</div><div class="xl__h">유량변동률 2</div>
+          <div class="xl__v fl" style="--f:600"><span class="lay"><span class="a-fade" style="--d:600">SN-000000</span></span></div>
+          <div class="xl__v fl st-check" style="--f:750"><span class="lay"><span class="a-fade" style="--d:750">제0000-000호</span></span></div>
+          <div class="xl__v fl" style="--f:900"><span class="lay"><span class="a-fade" style="--d:900">0000. 00. 00.</span></span></div>
+          <div class="xl__v fl" style="--f:1050"><span class="lay"><span class="a-fade" style="--d:1050">1.0412</span></span></div>
+          <div class="xl__v st-need a-fade" style="--d:1200"><span class="lay"><span class="a-out muted" style="--d:2100">숫자가 흐리게 읽혔어요</span><span class="a-fade" style="--d:2300">1.0402 ✎</span></span></div>
+          <div class="xl__v st-need a-fade" style="--d:1350"><span class="lay"><span class="a-out muted" style="--d:2500">자릿수 · 단위가 달라요</span><span class="a-fade" style="--d:2700">1.0421 ✎</span></span></div>
+        </div>
+        <div class="okbar"><span class="btn a-pop" style="--d:3100">이 장비 맞음</span><span class="chip chip--done a-pop" style="--d:3300">두 번호 확인 2/2 · 다음 세부번호로</span><span class="muted a-fade" style="--d:3300; font-size:22px">빈칸에서 Enter → 다음 빈칸</span></div>
+      </div>
+      <div class="legend">
+        <div class="sheet lg a-up" style="--d:1500"><div class="lg__cell st-need"></div><div><b>넣을 칸</b><span>못 읽었거나 확신이 없으면 비우고 주황 밑줄</span></div></div>
+        <div class="sheet lg a-up" style="--d:1600"><div class="lg__cell st-check">값</div><div><b>맞춰 볼 칸</b><span>읽었지만 사진과 한 번 더 대조</span></div></div>
+        <div class="sheet lg a-up" style="--d:1700"><div class="lg__cell">✎</div><div><b>사람이 고친 칸</b><span>다시 읽어도 사람 값이 이겨요</span></div></div>
+        <div class="sheet lg a-up" style="--d:1800"><div class="lg__cell" style="color:var(--done)">0</div><div><b>자동 오답 0칸</b><span>장비 화면 600칸 · 기록부 63칸에서</span></div></div>
+      </div>
+      <div class="foot a-fade" style="--d:2000"><span>기록부 판독 (PR #33) · 장비 화면 판독 PP-OCRv6 Small (PR #35, 안지호) · 비공개 LCD 648장 중 채점 600칸, 정답 초안 기준</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-notes="요구사항 8번과 9번입니다. 최종 출력에 허용 오차 계산과 적부가 들어갑니다. 연구원님 결과 엑셀의 수식을 그대로 옮겨 엑셀 수식으로 쓰기 때문에, 엑셀에서 측정값을 고치면 판정도 따라 바뀝니다. 실제 엑셀로 계산해 시료 503줄, 먼지 1,200줄이 엔진 계산과 모두 같았습니다. 사진은 세부번호마다 300KB나 500KB로 줄여 압축합니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 1 · 반영 · 요구사항 8 · 9</div>
+      <h2 class="a-up" style="--d:80">허용 오차 · 적부는 <em>엑셀 수식으로</em>, 사진은 세부번호별 압축</h2>
+      <div class="sheet xlwin a-up" style="--d:250">
+        <div class="xlwin__bar"><div class="xlwin__ref">N2</div><div class="xlwin__fx">fx</div><div class="xlwin__f"><span class="a-fade" style="--d:600">=ROUND(ABS(16.67-M2)/16.67*100, 1)</span></div></div>
+        <div class="xl">
+          <div class="xl__col">A</div><div class="xl__col">L</div><div class="xl__col">M</div><div class="xl__col">N</div><div class="xl__col">O</div><div class="xl__col">P</div><div class="xl__col">Q</div>
+          <div class="xl__h">세부접수번호</div><div class="xl__h">측정 항목</div><div class="xl__h">측정 유량</div><div class="xl__h">유량 정확성 %</div><div class="xl__h">유량 적부</div><div class="xl__h">스팬 드리프트 %</div><div class="xl__h">최종 적부</div>
+          <div class="xl__v">26-000000-02-1</div>
+          <div class="xl__v">PM-10</div>
+          <div class="xl__v fl" style="--f:2000"><span class="lay"><span class="a-outfade" style="--d:2000">16.60</span><span class="a-fade" style="--d:2050">16.20</span></span></div>
+          <div class="xl__v fl sel" style="--f:2350"><span class="lay"><span class="a-outfade" style="--d:2350">0.4</span><span class="a-fade" style="--d:2400">2.8</span></span></div>
+          <div class="xl__v fl fl--bad" style="--f:2650"><span class="lay"><span class="a-outfade st-done" style="--d:2650">적 합</span><span class="a-fade" style="--d:2700; color:var(--retake)">부적합</span></span></div>
+          <div class="xl__v">1.2</div>
+          <div class="xl__v fl fl--bad" style="--f:2950"><span class="lay"><span class="a-outfade st-done" style="--d:2950">적 합</span><span class="a-pop" style="--d:3000; color:var(--retake)">부적합</span></span></div>
+        </div>
+      </div>
+      <div class="calc__notes">
+        <div class="sheet cn a-up" style="--d:900"><b>연구원님 시트 수식 그대로</b><p>시료 7칸(측정범위 · 최소측정값 · 정밀오차 · 변동률 · 최종) · 먼지 6칸(스팬 · 반복성 · 직선성 · 유량 정확성 · 공시험)</p></div>
+        <div class="sheet cn a-up" style="--d:1050"><span class="big" data-count="1703" data-delay="1300">0</span><p>실제 Excel 계산과 엔진 계산이 <b>모두 같았던 줄</b> (시료 503 · 먼지 1,200, 경계값 포함)</p></div>
+        <div class="sheet cn a-up" style="--d:1200"><b>출력 = 엑셀 + 사진 묶음</b><p>결과 엑셀 · CSV · 근거 파일 + <b>사진\세부번호.zip</b> (300KB · 500KB · 원본 중 선택, EXIF 유지)</p></div>
+      </div>
+      <div class="foot a-fade" style="--d:1400"><span>#13 먼지 허용 오차 · 적부 (PR #29) · 엑셀 수식 · 사진 zip (PR #36) · 판정은 반올림 전 값, 기준과 같으면 적합</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-notes="연구원 B님 요구사항 아홉 가지를 어디에 반영했는지 정리한 표입니다. 모두 이슈와 PR로 추적되고, 12월 16일 기준으로 PR은 리뷰 중입니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 1 · 반영표</div>
+      <h2 class="a-up" style="--d:80">요구사항 9개 → <em>9개 모두 반영</em> <span class="chip chip--check" style="vertical-align:middle; margin-left:12px">PR 리뷰 · 병합 대기(12/16)</span></h2>
+      <div class="trace">
+<div class="th"></div><div class="th">#</div><div class="th">요구사항</div><div class="th">이렇게 반영했어요</div><div class="th">이슈 · PR</div>
+<div class="ck"><svg class="a-pop" style="--d:300"><use href="#i-check"/><path class="a-draw" style="--d:400;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>1</span></div><div class="req a-left" style="--d:300">접수번호 + 수량</div><div class="done a-left" style="--d:350">세부번호 방 N개 한 번에, 수량 바꾸기</div><div class="ref a-fade" style="--d:400">#8 · PR #23 · #36</div>
+<div class="ck"><svg class="a-pop" style="--d:390"><use href="#i-check"/><path class="a-draw" style="--d:490;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>2</span></div><div class="req a-left" style="--d:390">기록부가 기준</div><div class="done a-left" style="--d:440">제조번호: 고친 값 → 기록부 → 친 번호</div><div class="ref a-fade" style="--d:490">#9 · PR #24 · #30</div>
+<div class="ck"><svg class="a-pop" style="--d:480"><use href="#i-check"/><path class="a-draw" style="--d:580;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>3</span></div><div class="req a-left" style="--d:480">기록부는 필요한 칸만</div><div class="done a-left" style="--d:530">기본 정보 + 최초 · 직전 검사일</div><div class="ref a-fade" style="--d:580">#4 · PR #33</div>
+<div class="ck"><svg class="a-pop" style="--d:570"><use href="#i-check"/><path class="a-draw" style="--d:670;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>4</span></div><div class="req a-left" style="--d:570">사진은 사람이 세부번호마다</div><div class="done a-left" style="--d:620">고른 세부번호에만, 중복 사진 알림</div><div class="ref a-fade" style="--d:670">#10 · PR #25 · #36</div>
+<div class="ck"><svg class="a-pop" style="--d:660"><use href="#i-check"/><path class="a-draw" style="--d:760;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>5</span></div><div class="req a-left" style="--d:660">QR · 증명서 판독 빼기</div><div class="done a-left" style="--d:710">기능 깃발로 끔, 칸은 기록부 · 승인 DB</div><div class="ref a-fade" style="--d:760">#12 · PR #28 · #36</div>
+<div class="ck"><svg class="a-pop" style="--d:750"><use href="#i-check"/><path class="a-draw" style="--d:850;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>6</span></div><div class="req a-left" style="--d:750">완전 자동화하지 않기</div><div class="done a-left" style="--d:800">불확실하면 빈칸 보류 · 자동 오답 0</div><div class="ref a-fade" style="--d:850">PR #33 · #35</div>
+<div class="ck"><svg class="a-pop" style="--d:840"><use href="#i-check"/><path class="a-draw" style="--d:940;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>7</span></div><div class="req a-left" style="--d:840">잘못 넣은 것 지우기</div><div class="done a-left" style="--d:890">사진 · 기록부 스캔 · 세부번호</div><div class="ref a-fade" style="--d:940">#11 · PR #26</div>
+<div class="ck"><svg class="a-pop" style="--d:930"><use href="#i-check"/><path class="a-draw" style="--d:1030;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>8</span></div><div class="req a-left" style="--d:930">허용 오차 · 적부</div><div class="done a-left" style="--d:980">시료 · 먼지 모두 엑셀 수식으로</div><div class="ref a-fade" style="--d:1030">#13 · PR #29 · #36</div>
+<div class="ck"><svg class="a-pop" style="--d:1020"><use href="#i-check"/><path class="a-draw" style="--d:1120;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>9</span></div><div class="req a-left" style="--d:1020">세부번호별 사진 압축</div><div class="done a-left" style="--d:1070">300KB · 500KB · 원본 중 선택</div><div class="ref a-fade" style="--d:1120">PR #36</div>
+</div>
+    </div>
+  </section>
+
+  <section class="slide part" data-sec="2" data-notes="파트 2, 유속계를 맡으신 연구원 A님입니다.">
+    <div class="body">
+      <div class="part__no a-left" style="--d:100"><small>PART</small>02</div>
+      <div class="part__who a-up" style="--d:300"><div class="voice__av" style="background:var(--ktl-7)">A</div><h1>연구원 A · <em>유속계</em></h1></div>
+      <p class="lede a-up" style="--d:450">유속계 정도검사 — 노트북 한 대 · 프로그램 하나, 웹캠으로 바로 촬영, 풍동 CSV 바로 판정</p>
+      <div class="part__chips"><span class="chip chip--done a-up" style="--d:700">요구사항 9개 중 6개 반영</span><span class="chip chip--check a-up" style="--d:800">3개 다음 판</span><span class="chip chip--accent a-up" style="--d:900">시연 영상 1분 33초</span></div>
+      <div class="part__bar a-x" style="--d:500"></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="2" data-notes="연구원 A님께 받은 요구사항입니다. 가장 큰 것은 라즈베리파이 접수대와 여러 모듈 대신 노트북 한 대와 프로그램 하나로 끝내는 것, 그리고 사진을 휴대폰으로 옮기지 않고 노트북 웹캠으로 바로 찍는 것입니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 2 · 요구사항</div>
+      <h2 class="a-up" style="--d:80">연구원 A님이 말씀하신 <em>아홉 가지</em></h2>
+      <div class="reqs reqs--a">
+<div class="sheet rq a-up" style="--d:250"><div class="rq__n">1</div><div><b>노트북 한 대 · 프로그램 하나</b><span>라즈베리파이 접수대 · 여러 모듈 대신</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:340"><div class="rq__n">2</div><div><b>웹캠으로 프로그램 안에서 촬영</b><span>휴대폰으로 찍어 옮기지 않기</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:430"><div class="rq__n">3</div><div><b>현장 점검표 사진 6칸</b><span>유속계 · 형식승인표 · 증명서 · 채취부 1 · 2 · S/W 버전</span><small>12/8 요청서</small></div></div>
+<div class="sheet rq a-up" style="--d:520"><div class="rq__n">4</div><div><b>접수번호로 시험 열기</b><span>접수번호가 풍동 RAWDATA 와 잇는 고리</span><small>12/8 요청서</small></div></div>
+<div class="sheet rq a-up" style="--d:610"><div class="rq__n">5</div><div><b>풍동 CSV 를 엑셀 수식 그대로 판정</b><span>반복성 · 직선성 · 설치방향 민감도</span><small>12/8 요청서</small></div></div>
+<div class="sheet rq a-up" style="--d:700"><div class="rq__n">6</div><div><b>성적서 검증은 유속계 쪽으로</b><span>시료 · 먼지 프로그램에서 옮김</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:790"><div class="rq__n">7</div><div><b>서류 4개 자동 생성</b><span>성적서 · 시험일지 · rawdata.zip · Claydox 한 줄</span><small>12/8 · 12/11</small></div></div>
+<div class="sheet rq a-up" style="--d:880"><div class="rq__n">8</div><div><b>내부 엑셀 2개로 기기 준비</b><span>2024 ~ 2026 세 해를 처음 한 번</span><small>12/11 미팅</small></div></div>
+<div class="sheet rq a-up" style="--d:970"><div class="rq__n">9</div><div><b>발행 후 잠금 · 2차 판</b><span>고칠 때는 사유를 적고 다시</span><small>12/8 요청서</small></div></div>
+</div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="2" data-notes="요청서의 단계를 프로그램 왼쪽 단계 레일로 그대로 옮겼습니다. 이번 판에서는 시험 열기, 확인 · 사진, 풍동 결과까지 동작합니다. 기기 준비 · 기기 찾기는 내부 엑셀 형식을 맞춘 뒤, 서류 만들기와 발행은 성적서 · 시험일지 양식을 받은 뒤 이어서 만듭니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 2 · 흐름</div>
+      <h2 class="a-up" style="--d:80">요청서의 단계를 <em>화면 왼쪽 단계 레일 그대로</em></h2>
+      <div class="st7">
+        <div class="st7__track"><i class="a-x" style="--d:900"></i></div>
+        <div class="s7 a-up" style="--d:300"><div class="s7__dot">1</div><h4>기기 준비</h4><div class="sheet">내부 엑셀 2개로 고객 · 기기 목록 만들기</div><span class="chip chip--check">다음 판</span></div>
+        <div class="s7 a-up" style="--d:400"><div class="s7__dot">2</div><h4>기기 찾기</h4><div class="sheet">기기번호로 회사 · 지난 검사 찾기</div><span class="chip chip--check">다음 판</span></div>
+        <div class="s7 is-done a-up" style="--d:500"><div class="s7__dot">3</div><h4>시험 열기</h4><div class="sheet">접수번호 + 회사명 → 시험 폴더 · 같은 번호면 이어서</div><span class="chip chip--done">동작</span></div>
+        <div class="s7 is-done a-up" style="--d:600"><div class="s7__dot">4</div><h4>확인 · 사진</h4><div class="sheet">웹캠 · 두 번째 모니터 촬영 창 · 리모컨 ▶/◀ · 점검표 6칸 + 추가</div><span class="chip chip--done">동작</span></div>
+        <div class="s7 is-done a-up" style="--d:700"><div class="s7__dot">5</div><h4>풍동 결과</h4><div class="sheet">CSV 6개 → 반복성 · 직선성 · 민감도 계산 · 판정</div><span class="chip chip--done">동작</span></div>
+        <div class="s7 a-up" style="--d:800"><div class="s7__dot">6</div><h4>서류 만들기</h4><div class="sheet">성적서 · 시험일지 · rawdata.zip · Claydox 한 줄</div><span class="chip chip--check">양식 받은 뒤</span></div>
+        <div class="s7 a-up" style="--d:900"><div class="s7__dot">7</div><h4>발행</h4><div class="sheet">확인 후 잠금 · 사유 적고 2차 판</div><span class="chip chip--check">서류 뒤</span></div>
+      </div>
+      <div class="quote a-up" style="--d:1500; margin-top:44px; width:1200px">요청서 6단계: 기기 준비 → 기기 찾기 → 시험 열기 → 확인 · 사진 → 서류 만들기 → 발행 · 잠금 <small>연구원 A · '유속계 자동화 프로그램 요청서'(12/8 메일) — 풍동 결과는 시험 열기의 계산 · 판정을 따로 한 단계로</small></div>
+    </div>
+  </section>
+
+  <section class="slide vid" data-sec="2" data-notes="시연 영상입니다. 지어낸 시험 자료와 시연용 가상 카메라로 실제 앱을 돌렸습니다. 접수번호로 시험을 열고, 점검표 6칸을 차례로 찍습니다. 실제 현장에서는 리모컨 ▶ 한 번이 찍기 한 번입니다. 잘못 찍은 칸은 골라 다시 찍고, 추가 사진도 찍습니다. 마지막으로 풍동 CSV 6개를 넣으면 반복성 · 직선성 · 설치방향 민감도가 바로 판정됩니다.">
+    <div class="body">
+      <div class="vid__top a-up"><div class="eyebrow">PART 2 · 시연</div><h2>시험 열기 → 촬영 → 풍동 판정</h2><span class="chip chip--accent">1분 33초 · 지어낸 시연 자료</span></div>
+      <div class="vidwrap a-up" style="--d:150">
+        <video src="videos/flow.webm" data-autoplay muted playsinline controls preload="auto"></video>
+        <span class="vidwrap__hint">K 재생 · 멈춤</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="2" data-notes="요구사항 1번부터 4번입니다. 노트북 한 대에 웹캠을 연결하고, 두 번째 모니터에 촬영 창을 띄웁니다. 리모컨 ▶를 누를 때마다 점검표 칸을 차례로 찍고, ◀는 방금 칸을 다시 찍습니다. 다시 찍어도 앞 사진은 지우지 않고 보관합니다. 실제 PC에서 모니터 두 대와 USB 웹캠으로 처음부터 끝까지 확인했습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 2 · 반영 · 요구사항 1 · 2 · 3 · 4</div>
+      <h2 class="a-up" style="--d:80">노트북 한 대 · 웹캠 · 리모컨 — <em>시험실 안에서 바로 찍어요</em></h2>
+      <div class="flow" style="margin-top:44px">
+        <div class="rig">
+          <div class="lap a-up" style="--d:300"><div class="lap__scr"><div class="h"></div><div class="r"></div><div class="r"></div><div class="r" style="width:70%"></div><div class="r"></div></div><div class="lap__base"></div></div>
+          <div class="mon a-up" style="--d:400">
+            <div class="mon__scr">
+              <div class="mon__top"><span>촬영 창 · 두 번째 모니터</span><i><b class="tnum" data-from="0" data-count="6" data-delay="1400" data-dur="3900">0</b> / 6 · 현장 점검표</i></div>
+              <div class="mon__view"><div class="shutter"></div></div>
+              <div class="slots">
+                <div class="slot"><i class="a-fade" style="--d:1600"></i></div><div class="slot"><i class="a-fade" style="--d:2250"></i></div><div class="slot"><i class="a-fade" style="--d:2900"></i></div><div class="slot"><i class="a-fade" style="--d:3550"></i></div><div class="slot"><i class="a-fade" style="--d:4200"></i></div><div class="slot"><i class="a-fade" style="--d:4850"></i></div>
+              </div>
+            </div>
+            <div class="mon__stand"></div><div class="mon__base"></div>
+          </div>
+          <div class="remote a-up" style="--d:550"><span class="nx">▶</span><span>◀</span></div>
+          <div class="cam a-pop" style="--d:600; color:var(--ink-11)"><svg width="90" height="90"><use href="#i-cam"/></svg></div>
+        </div>
+        <div class="flow__pts">
+          <div class="sheet fp a-right" style="--d:700"><div class="fp__n"><svg><use href="#i-open"/></svg></div><div><b>접수번호로 시험 열기</b><span>같은 번호면 그 시험을 다시 열어요 · 시험 폴더 자동</span></div></div>
+          <div class="sheet fp a-right" style="--d:850"><div class="fp__n"><svg><use href="#i-cam"/></svg></div><div><b>▶ 찍고 다음 칸 · ◀ 다시 찍기</b><span>점검표 6칸 + 추가 사진 · 앞 사진은 지우지 않고 보관</span></div></div>
+          <div class="sheet fp a-right" style="--d:1000"><div class="fp__n"><svg><use href="#i-sheet"/></svg></div><div><b>사진은 시험 폴더에 바로</b><span>사진\01_유속계.jpg … 추가_01.jpg — 휴대폰 옮기기 없음</span></div></div>
+        </div>
+      </div>
+      <div class="foot a-fade" style="--d:1200"><span>PR #31 웹캠 촬영 (PM) · 실제 PC(모니터 2대 · USB 웹캠)에서 1920×1080 30fps 확인</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="2" data-notes="요구사항 5번입니다. 풍동 PC가 내는 CSV 여섯 개를 넣으면, 연구원님이 주신 계산식 엑셀과 같은 수식으로 반복성 · 직선성 · 설치방향 민감도를 계산하고 허용 기준과 맞춰 판정합니다. 파일 이름은 보지 않고 내용으로 어떤 시험인지 가립니다. 판정은 반올림 전 값으로 합니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 2 · 반영 · 요구사항 5</div>
+      <h2 class="a-up" style="--d:80">풍동 CSV 6개 → <em>계산용 엑셀 수식 그대로</em> 판정</h2>
+      <div class="gauges">
+        <div class="sheet gg a-up" style="--d:250"><div><b>반복성</b><span class="s">측정 유속 5점 표본표준편차 ÷ 최대 유속 × 100 · ZERO · SPAN 중 큰 값</span></div>
+          <div class="gg__bar"><i class="gg__fill a-x" style="--d:700; width:13.3%"></i><span class="gg__lim" style="left:66.6%"><i>기준 2.0 %</i></span></div>
+          <div class="gg__v"><span data-count="0.4" data-dec="1" data-delay="700">0</span><small>%</small><em>적합</em></div></div>
+        <div class="sheet gg a-up" style="--d:400"><div><b>직선성</b><span class="s">|기준 − 측정| ÷ 기준 × 100 최댓값 · 30 % · 70 % 지점 중 큰 값</span></div>
+          <div class="gg__bar"><i class="gg__fill a-x" style="--d:900; width:26.7%"></i><span class="gg__lim" style="left:66.6%"><i>기준 5.0 %</i></span></div>
+          <div class="gg__v"><span data-count="2.0" data-dec="1" data-delay="900">0</span><small>%</small><em>적합</em></div></div>
+        <div class="sheet gg a-up" style="--d:550"><div><b>설치방향 민감도</b><span class="s">각도 · 지점마다 3점 오차 평균의 절댓값 · 10곳 중 큰 값</span></div>
+          <div class="gg__bar"><i class="gg__fill a-x" style="--d:1100; width:16.7%"></i><span class="gg__lim" style="left:66.6%"><i>기준 4.0 %</i></span></div>
+          <div class="gg__v"><span data-count="1.0" data-dec="1" data-delay="1100">0</span><small>%</small><em>적합</em></div></div>
+      </div>
+      <div class="calc__notes" style="margin-top:30px">
+        <div class="sheet cn a-up" style="--d:1300"><b>파일 이름은 보지 않아요</b><p>CSV 내용으로 반복성 · 직선성 · 민감도, 요약 · 원자료를 스스로 가려요</p></div>
+        <div class="sheet cn a-up" style="--d:1400"><b>다른 기기가 섞이면 막아요</b><p>CSV 1행 의뢰 기관(접수번호 + 회사명)이 다르면 계산하지 않고 알려요</p></div>
+        <div class="sheet cn a-up" style="--d:1500"><b>판정은 반올림 전 값</b><p>표시는 소수 첫째 자리 · 실견본 CSV 로 계산식 엑셀과 같은 값을 확인</p></div>
+      </div>
+      <div class="foot a-fade" style="--d:1700"><span>PR #20 풍동 CSV 판정 (PM) · 영상 · 화면 값은 지어낸 CSV 로 낸 결과 · 현장적용계수는 해당없음</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="2" data-notes="요구사항 1번과 6번입니다. 같은 소스에서 설치 파일을 둘로 나눠, 연구원 A님은 유속계 전용 프로그램만 설치합니다. 메뉴는 유속계 · 성적서 검증 · 설정뿐이고, 시료 · 먼지용 큰 판독 모델은 싣지 않습니다. 자료 폴더도 따로라서 서로 섞이지 않습니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 2 · 반영 · 요구사항 1 · 6</div>
+      <h2 class="a-up" style="--d:80">연구원 A님 전용 — <em>정도현장 유속계</em> 설치 파일</h2>
+      <div class="inst">
+        <div class="sheet pkg" style="left:500px; width:720px; animation:none"><div class="pkg__i" style="background:var(--ktl-7)"><svg><use href="#i-box"/></svg></div><div><b>정도현장 유속계</b><span>연구원 A · 따로 설치 · 따로 자료 폴더 · 시료 · 먼지와 나란히 설치돼도 섞이지 않아요</span></div></div>
+      </div>
+      <div class="sheet itbl a-up" style="--d:600; padding: 8px 0; grid-template-columns: 300px 1fr;">
+        <div class="hd"></div><div class="hd">유속계 프로그램</div>
+        <div class="k">메뉴</div><div>유속계 · 성적서 검증 · 설정 (처음 켜면 유속계)</div>
+        <div class="k">성적서 검증</div><div>시료 · 먼지 프로그램에서 옮겨 왔어요 — 연구원 B “저희 쪽 분야는 안 써가지고”</div>
+        <div class="k">판독 모델</div><div>시료 · 먼지용 큰 모델(gguf)은 싣지 않아요</div>
+        <div class="k">꺼진 기능을 부르면</div><div>409 FEATURE_OFF — 다른 업무가 섞이지 않게</div>
+      </div>
+      <div class="foot a-fade" style="--d:900"><span>#14 설치 파일 둘 (PR #32, PM) · 설치 쌍 시험 19개 통과(나란히 설치 · 동시 실행 · 덮어 설치)</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="2" data-notes="연구원 A님 요구사항을 어디에 반영했는지 정리한 표입니다. 여섯 가지는 이번 판에 들어갔고, 서류 만들기와 발행, 내부 엑셀 가져오기 세 가지는 양식과 자료를 받은 뒤 다음 판에서 이어서 만듭니다.">
+    <div class="body">
+      <div class="eyebrow a-up">PART 2 · 반영표</div>
+      <h2 class="a-up" style="--d:80">요구사항 9개 중 <em>6개 반영</em>, 3개는 다음 판 <span class="chip chip--check" style="vertical-align:middle; margin-left:12px">PR 리뷰 · 병합 대기(12/16)</span></h2>
+      <div class="trace">
+<div class="th"></div><div class="th">#</div><div class="th">요구사항</div><div class="th">이렇게 반영했어요</div><div class="th">이슈 · PR</div>
+<div class="ck"><svg class="a-pop" style="--d:300"><use href="#i-check"/><path class="a-draw" style="--d:400;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>1</span></div><div class="req a-left" style="--d:300">노트북 한 대 · 프로그램 하나</div><div class="done a-left" style="--d:350">유속계 전용 설치 파일</div><div class="ref a-fade" style="--d:400">#14 · PR #32</div>
+<div class="ck"><svg class="a-pop" style="--d:390"><use href="#i-check"/><path class="a-draw" style="--d:490;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>2</span></div><div class="req a-left" style="--d:390">웹캠으로 프로그램 안에서 촬영</div><div class="done a-left" style="--d:440">촬영 창 · 리모컨 ▶/◀ · 모니터 2대</div><div class="ref a-fade" style="--d:490">PR #31</div>
+<div class="ck"><svg class="a-pop" style="--d:480"><use href="#i-check"/><path class="a-draw" style="--d:580;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>3</span></div><div class="req a-left" style="--d:480">현장 점검표 사진 6칸</div><div class="done a-left" style="--d:530">6칸 + 추가 사진 · 다시 찍기 · 되돌리기</div><div class="ref a-fade" style="--d:580">PR #31</div>
+<div class="ck"><svg class="a-pop" style="--d:570"><use href="#i-check"/><path class="a-draw" style="--d:670;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>4</span></div><div class="req a-left" style="--d:570">접수번호로 시험 열기</div><div class="done a-left" style="--d:620">시험 폴더 · 같은 번호면 이어서</div><div class="ref a-fade" style="--d:670">PR #31</div>
+<div class="ck"><svg class="a-pop" style="--d:660"><use href="#i-check"/><path class="a-draw" style="--d:760;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>5</span></div><div class="req a-left" style="--d:660">풍동 CSV 를 엑셀 수식 그대로</div><div class="done a-left" style="--d:710">반복성 · 직선성 · 민감도 판정</div><div class="ref a-fade" style="--d:760">PR #20</div>
+<div class="ck"><svg class="a-pop" style="--d:750"><use href="#i-check"/><path class="a-draw" style="--d:850;--len:30" d="M10 17l5 5 9-10" fill="none" stroke="var(--done)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="who"><span>6</span></div><div class="req a-left" style="--d:750">성적서 검증은 유속계로</div><div class="done a-left" style="--d:800">시료 · 먼지 메뉴에서 빼고 유속계에</div><div class="ref a-fade" style="--d:850">PR #32</div>
+<div class="ck"><svg class="a-pop" style="--d:840" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div class="who"><span>7</span></div><div class="req a-left" style="--d:840">서류 4개 자동 생성</div><div class="done a-left later" style="--d:890">성적서 · 시험일지 양식을 받은 뒤</div><div class="ref a-fade" style="--d:940">다음 판</div>
+<div class="ck"><svg class="a-pop" style="--d:930" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div class="who"><span>8</span></div><div class="req a-left" style="--d:930">내부 엑셀 2개로 기기 준비</div><div class="done a-left later" style="--d:980">머리글 구조 파악 · 가져오기는 다음 판</div><div class="ref a-fade" style="--d:1030">다음 판</div>
+<div class="ck"><svg class="a-pop" style="--d:1020" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="var(--check-bg)" stroke="var(--check-mark)" stroke-width="2"/><path d="M17 9v9l5 3" fill="none" stroke="var(--check-mark)" stroke-width="3" stroke-linecap="round"/></svg></div><div class="who"><span>9</span></div><div class="req a-left" style="--d:1020">발행 후 잠금 · 2차 판</div><div class="done a-left later" style="--d:1070">서류 만들기 다음 단계</div><div class="ref a-fade" style="--d:1120">다음 판</div>
+</div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="3" data-notes="두 프로그램 모두 12월 14일부터 16일 사이에 연구원님께 전달합니다. 써 보시고 불편한 점을 알려 주시면 다시 고치겠습니다. 들어 주셔서 감사합니다.">
+    <div class="body">
+      <div class="eyebrow a-up">마무리</div>
+      <div class="thanks">
+        <div>
+          <h1 class="a-up" style="--d:150">써 보시고<br><em style="font-style:normal;color:var(--accent)">알려 주세요</em></h1>
+          <p class="lede a-up" style="--d:300">12/14 ~ 16 새 판 전달 → 연구원님 사용 → 피드백으로 다시 고침</p>
+          <div class="end__row" style="justify-content:flex-start; margin-top:40px; flex-wrap:wrap">
+            <span class="chip chip--done a-up" style="--d:500">PART 1 · 요구사항 9개 반영</span>
+            <span class="chip chip--done a-up" style="--d:600">PART 2 · 6개 반영 · 3개 다음 판</span>
+            <span class="chip chip--accent a-up" style="--d:700">감사합니다 · 질문 받겠습니다</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px">
+          <div class="sheet td a-right" style="--d:500"><span class="chip chip--check">PART 1 · 판독</span><b>기관 확정 정답으로 다시 재기</b><p>새로 찍은 사진으로 기록부 · 장비 화면 정확도 재평가</p></div>
+          <div class="sheet td a-right" style="--d:650"><span class="chip chip--check">PART 2 · 양식</span><b>성적서 · 시험일지 양식 받기</b><p>받으면 서류 만들기 → rawdata.zip · Claydox 한 줄 · 발행 잠금</p></div>
+          <div class="sheet td a-right" style="--d:800"><span class="chip">공통</span><b>PR 순서대로 병합 · 현장 확인</b><p>PM 리뷰 순서에 맞춰 병합, 시험실 촬영 방식은 현장에서 확정</p></div>
+        </div>
+      </div>
+      <div class="end__src a-fade" style="--d:1000">KTL CI: 한국산업기술시험원(www.ktl.re.kr) · 공공누리 제4유형 · 글꼴 Pretendard(SIL OFL 1.1) · 화면과 영상의 번호 · 값 · 업체는 모두 지어낸 예시예요</div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- 화면 밖 조작부 -->
+<div class="deck-controls"><div class="nav"><button id="prev" aria-label="이전">‹</button><button id="next" aria-label="다음">›</button></div></div>
+<aside class="notes" id="notes" aria-live="polite"><h5>발표자 노트 · N</h5><div id="notesText"></div></aside>
+<div class="edit-hotzone" id="hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="고치기 (E)">✎</button>
+
+<script>
+/* =====================================================================
+   슬라이드 진행 — 방향키 · Space · PageUp/Down · 휠 · 밀기
+   N 발표자 노트 · E 글자 고치기 · F 전체 화면 · Home/End
+   ===================================================================== */
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.i = 0; this.lock = false;
+    this.setupScale(); this.setupKeys(); this.setupTouch(); this.setupWheel();
+    document.getElementById('prev').onclick = () => this.go(-1);
+    document.getElementById('next').onclick = () => this.go(1);
+    const start = parseInt((location.hash || '').replace('#', ''), 10);
+    this.show(Number.isFinite(start) ? start - 1 : 0);
+  }
+  setupScale() {
+    const f = () => {
+      const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+      this.stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px, ${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+    };
+    f(); addEventListener('resize', f);
+  }
+  setupKeys() {
+    addEventListener('keydown', e => {
+      if (e.target.isContentEditable) return;
+      const k = e.key;
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); this.go(1); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); this.go(-1); }
+      else if (k === 'Home') this.show(0);
+      else if (k === 'End') this.show(this.slides.length - 1);
+      else if (k === 'n' || k === 'N') document.getElementById('notes').classList.toggle('open');
+      else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+      else if (k === 'r' || k === 'R') this.show(this.i); /* 지금 장 움직임 다시 */
+      else if (k === 'k' || k === 'K') { const v = this.slides[this.i].querySelector('video'); if (v) { v.paused ? v.play().catch(() => {}) : v.pause(); } }
+    });
+  }
+  setupTouch() {
+    let x0 = null;
+    addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) this.go(dx < 0 ? 1 : -1); x0 = null; });
+  }
+  setupWheel() {
+    addEventListener('wheel', e => {
+      if (this.lock || Math.abs(e.deltaY) < 30) return;
+      this.lock = true; this.go(e.deltaY > 0 ? 1 : -1); setTimeout(() => this.lock = false, 700);
+    }, { passive: true });
+  }
+  go(d) { this.show(this.i + d); }
+  show(n) {
+    n = Math.max(0, Math.min(n, this.slides.length - 1));
+    this.i = n;
+    this.slides.forEach((s, j) => { s.classList.remove('active', 'visible'); });
+    const s = this.slides[n];
+    void s.offsetWidth;                      /* 같은 장을 다시 보여도 움직임이 처음부터 */
+    s.classList.add('active', 'visible');
+    /* 머리줄: 쪽 번호 · 진행 막대 · 단계 레일 */
+    const total = this.slides.length;
+    document.getElementById('page').innerHTML = `<b>${String(n + 1).padStart(2, '0')}</b> / ${total}`;
+    document.getElementById('progress').style.transform = `scaleX(${(n + 1) / total})`;
+    const sec = +s.dataset.sec;
+    document.querySelectorAll('.rail__step').forEach(st => {
+      const k = +st.dataset.sec;
+      st.classList.toggle('is-done', k < sec); st.classList.toggle('is-now', k === sec);
+    });
+    document.querySelectorAll('.rail__seg').forEach((sg, k) => sg.classList.toggle('is-done', k < sec));
+    document.getElementById('notesText').textContent = s.dataset.notes || '';
+    try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {}
+    this.counters(s);
+    /* 시연 영상: 그 장에 들어오면 처음부터 재생, 나가면 멈춤 */
+    document.querySelectorAll('video').forEach(v => { if (!s.contains(v)) { try { v.pause(); } catch (e) {} } });
+    s.querySelectorAll('video[data-autoplay]').forEach(v => { try { v.currentTime = 0; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} });
+  }
+  /* 숫자 올라가기 — data-count(끝) · data-from · data-delay · data-dur · data-dec */
+  counters(s) {
+    s.querySelectorAll('[data-count]').forEach(el => {
+      const to = parseFloat(el.dataset.count), from = parseFloat(el.dataset.from || 0);
+      const dec = parseInt(el.dataset.dec || 0, 10), delay = +(el.dataset.delay || 0), dur = +(el.dataset.dur || 1100);
+      const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('ko-KR');
+      el.textContent = fmt(from);
+      clearTimeout(el._t); cancelAnimationFrame(el._r);
+      if (document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(to); return; }
+      el._t = setTimeout(() => {
+        const t0 = performance.now();
+        const step = t => {
+          const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(from + (to - from) * e);
+          if (p < 1) el._r = requestAnimationFrame(step);
+        };
+        el._r = requestAnimationFrame(step);
+      }, delay);
+    });
+  }
+}
+if (/still/.test(location.search)) document.documentElement.classList.add('still');
+const deck = new SlidePresentation();
+
+/* =====================================================================
+   글자 고치기(E) — 고친 내용은 이 브라우저에만 저장, Ctrl+S 로 HTML 내려받기
+   ===================================================================== */
+const editor = {
+  isActive: false,
+  key: 'jeongdo-deck-edits-combined',
+  targets() { return [...document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide li, .slide b, .slide .lede, .slide .card, .slide span.chip')]; },
+  toggleEditMode() {
+    this.isActive = !this.isActive;
+    document.body.classList.toggle('editing', this.isActive);
+    document.getElementById('editToggle').classList.toggle('active', this.isActive);
+    this.targets().forEach((el, i) => { el.contentEditable = this.isActive; el.dataset.eid = i; if (this.isActive) el.setAttribute('data-editable', ''); });
+    if (!this.isActive) this.save();
+  },
+  save() {
+    const data = {}; this.targets().forEach((el, i) => { data[i] = el.innerHTML; });
+    try { localStorage.setItem(this.key, JSON.stringify(data)); } catch (e) {}
+  },
+  load() {
+    let data = null; try { data = JSON.parse(localStorage.getItem(this.key) || 'null'); } catch (e) {}
+    if (!data) return; this.targets().forEach((el, i) => { if (data[i] != null) el.innerHTML = data[i]; });
+  },
+  download() {
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'index.html'; a.click();
+  }
+};
+editor.load();
+const editToggle = document.getElementById('editToggle'), hotzone = document.getElementById('hotzone');
+let hideT = null;
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideT); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideT = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideT));
+editToggle.addEventListener('mouseleave', () => { hideT = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+document.addEventListener('keydown', e => {
+  if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) editor.toggleEditMode();
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); editor.save(); editor.download(); }
+});
+</script>
+</body>
+</html>
